@@ -28,7 +28,7 @@ Plain Markdown has no tag metadata by default. When the destination has an
 established convention, follow it.
 
 Use `YYYY-MM-DD` dates for evidence, gap discovery and resolution, and session
-entries. Keep session entries in chronological order.
+entries.
 
 Use the following sections for new topic notes:
 
@@ -43,10 +43,12 @@ Use the following sections for new topic notes:
 | Log                   | Dated entries recording what was taught or assessed, the user's responses, assistance supplied, and the resulting judgments. |
 
 Keep the current-state sections concise and update them as learning progresses.
-Keep the log as a compact evidence history. Give each entry a heading that names
-the specific topic or activity, not the date or session type. Beneath the
-heading, use a two-column table with Date and Activity headers and one row of
-metadata. Use `YYYY-MM-DD` dates and keep entries in chronological order.
+Keep the log as a compact evidence history. In new topic notes, group log
+entries under "Teaching" and "Assessment." Record checks within a lesson under
+"Teaching." When you add the first entry for a mode, add its heading and a link
+to it at the start of the log. Keep entries in chronological order within each
+mode. Give each entry a heading that names the specific topic or activity. Write
+the date beneath the heading, followed by the session evidence.
 
 When revisiting an activity, distinguish the heading by its purpose, such as
 "Convergence Conditions: Delayed Review." If headings would otherwise be

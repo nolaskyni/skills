@@ -32,13 +32,26 @@
 
 ## Log
 
-### `SESSION-HEADING`
+Browse [teaching sessions](#teaching) or [assessment sessions](#assessment).
 
-| Date           | Activity           |
-| -------------- | ------------------ |
-| `SESSION-DATE` | `SESSION-ACTIVITY` |
+### Teaching
 
-The practice provided the following evidence:
+#### `TEACHING-SESSION-HEADING`
+
+`SESSION-DATE`
+
+Session evidence:
+
+- `TASK-AND-USER-RESPONSE`
+- `ASSISTANCE-AND-SUPPORTED-CONCLUSION`
+
+### Assessment
+
+#### `ASSESSMENT-SESSION-HEADING`
+
+`SESSION-DATE`
+
+Session evidence:
 
 - `TASK-AND-USER-RESPONSE`
 - `ASSISTANCE-AND-SUPPORTED-CONCLUSION`

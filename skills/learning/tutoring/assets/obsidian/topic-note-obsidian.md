@@ -35,13 +35,26 @@ tags:
 
 # Log
 
-## `SESSION-HEADING`
+Browse [[#Teaching|teaching sessions]] or [[#Assessment|assessment sessions]].
 
-| Date                | Activity           |
-| ------------------- | ------------------ |
-| {{date:YYYY-MM-DD}} | `SESSION-ACTIVITY` |
+## Teaching
 
-The practice provided the following evidence:
+### `TEACHING-SESSION-HEADING`
+
+{{date:YYYY-MM-DD}}
+
+Session evidence:
+
+- `TASK-AND-USER-RESPONSE`
+- `ASSISTANCE-AND-SUPPORTED-CONCLUSION`
+
+## Assessment
+
+### `ASSESSMENT-SESSION-HEADING`
+
+{{date:YYYY-MM-DD}}
+
+Session evidence:
 
 - `TASK-AND-USER-RESPONSE`
 - `ASSISTANCE-AND-SUPPORTED-CONCLUSION`
