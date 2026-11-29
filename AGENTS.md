@@ -66,15 +66,22 @@ aim for fewer than 5,000 tokens in its instructions. Move detailed material into
 references that agents read when needed, while keeping the core workflow in
 `SKILL.md`.
 
-Keep skills usable when installed individually. Refer to other skills by name,
-not by relative paths to their directories. For any required companion skill,
-state what it handles and what to do if it is unavailable.
+Keep skills usable when installed individually. In files distributed with a
+skill, refer to other skills by name rather than linking to their directories
+with relative paths. For any required companion skill, state what it handles and
+what to do if it is unavailable. Repository-only files can link to skills by
+relative path.
 
 ## Verify Changes
 
 Use the repository's formatter and linter configurations for changed files.
 Follow [`coding-standards`](skills/programming/coding-standards/SKILL.md) for
 the tools and commands to run.
+
+When you add a skill or change its frontmatter or directory layout, run the
+[specification's validator](https://agentskills.io/specification#validation)
+with `skills-ref validate <skill-directory>`. If the validator is unavailable,
+report that specification validation did not run.
 
 Distinguish structural checks from behavioral tests:
 
@@ -102,11 +109,15 @@ unrelated issues without fixing them unless the user approves.
 
 ## Write Commit Messages
 
-Follow `commit-message-guidelines` for commit messages. When a commit changes
-one skill, use the skill's directory name as the scope, such as
-`docs(coding-standards): add Lua rules`. Use the same scope for the skill's
-README catalog entry. Omit the scope when a commit spans multiple skills or
-changes only repository files, such as AGENTS.md, README, or root configuration.
+Follow the repository's copy of
+[`commit-message-guidelines`](skills/programming/commit-message-guidelines/SKILL.md).
+The following repository rules take precedence over the skill's scope and
+attribution rules:
 
-Don't add agent co-author trailers to commits. The README's "AI Usage" section
-discloses how agents contribute to this repository.
+- When a commit changes one skill, use the skill's directory name as the scope,
+  such as `docs(coding-standards): add Lua rules`. Use the same scope for a
+  change to that skill's README catalog entry. Omit the scope when a commit
+  spans multiple skills or changes only repository files, such as the
+  `AGENTS.md` or `README.md` file or root configuration.
+- Don't add agent co-author trailers to commits. The README's "AI Usage" section
+  discloses how agents contribute to this repository.
