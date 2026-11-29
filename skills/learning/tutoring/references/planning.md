@@ -210,11 +210,12 @@ it. For an existing record, preserve its tag metadata, including its absence,
 unless the user requests a tag change.
 
 Use the path log to record meaningful progress and decisions that change what or
-how the user studies. For a decision, record what changed and why. When a date
-contains multiple entries, use labels such as "Progress" and "Decision" when
-they help distinguish the entries. For placement, links, and date headings, see
-the [`SKILL.md`](../SKILL.md) file's "Maintain Separate Logs" section. Don't add
-a document revision history.
+how the user studies. For a decision, record what changed and why. Give each
+distinct progress update or decision its own bullet while keeping closely
+related details together. When labels help distinguish the entries, start the
+bullets with `**Progress**:` and `**Decision**:`. For placement, links, and date
+headings, see the [`SKILL.md`](../SKILL.md) file's "Maintain Separate Logs"
+section. Don't add a document revision history.
 
 Keep planned work distinct from material covered and understanding demonstrated.
 In progress summaries, identify assistance and unassessed outcomes rather than

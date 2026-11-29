@@ -50,10 +50,12 @@ date headings, follow the "Maintain Separate Logs" section in the
 [`SKILL.md`](../SKILL.md) file.
 
 Record the task, the substance of the user's response, the assistance supplied,
-and the conclusion it supports. Treat checks within a lesson as teaching. When a
-date contains multiple entries, use labels such as "Teaching" and "Assessment"
-when they help distinguish the activities. Don't add an assessment entry merely
-to say no assessment occurred.
+and the conclusion it supports. Treat checks within a lesson as teaching. Give
+each distinct activity, learner response, assistance event, or conclusion its
+own bullet while keeping closely related details together. When labels help
+distinguish the activities, start the bullets with `**Teaching**:` and
+`**Assessment**:`. Don't add an assessment entry merely to say no assessment
+occurred.
 
 Update the same entry as an activity progresses. Add an entry for a later
 session or a distinct activity. Keep explanations in "Key Ideas" or "Examples"

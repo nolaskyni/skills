@@ -177,7 +177,8 @@ and date headings.
 
 Use one `## YYYY-MM-DD` heading per date, with the newest date first. Add a
 later session on the same date to the existing section, in the order it
-happened. For a date with one entry, write a paragraph without an activity
-label. When entries under the same date describe different types of activity,
-use labeled bullets. For multiple entries of the same type, use bullets when
-they help readers distinguish the entries.
+happened. Use a bulleted list for every dated entry. Give each distinct
+activity, learner response, assistance event, or conclusion its own bullet while
+keeping closely related details together. When labels distinguish activities in
+a topic log, use `**Teaching**:` and `**Assessment**:` at the start of their
+bullets. For path logs, use `**Progress**:` and `**Decision**:`.
