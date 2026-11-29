@@ -26,35 +26,9 @@ tags:
 # Open Gaps
 
 - [ ] `GAP-OR-MISCONCEPTION`
-  - **Found**: `YYYY-MM-DD`.
-  - **Evidence**: `[[#SESSION-HEADING]]`.
+
+  Found: `YYYY-MM-DD`. Evidence: `SESSION-REFERENCE`.
 
 # Resume Point
 
 `STOPPING-POINT-AND-NEXT-STEP`
-
-# Log
-
-Browse [[#Teaching|teaching sessions]] or [[#Assessment|assessment sessions]].
-
-## Teaching
-
-### `TEACHING-SESSION-HEADING`
-
-{{date:YYYY-MM-DD}}
-
-Session evidence:
-
-- `TASK-AND-USER-RESPONSE`
-- `ASSISTANCE-AND-SUPPORTED-CONCLUSION`
-
-## Assessment
-
-### `ASSESSMENT-SESSION-HEADING`
-
-{{date:YYYY-MM-DD}}
-
-Session evidence:
-
-- `TASK-AND-USER-RESPONSE`
-- `ASSISTANCE-AND-SUPPORTED-CONCLUSION`

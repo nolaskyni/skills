@@ -209,21 +209,20 @@ metadata by default. When the destination has an established convention, follow
 it. For an existing record, preserve its tag metadata, including its absence,
 unless the user requests a tag change.
 
-Keep the "Revision History" section as a newest-first list of substantive
-changes affecting what the user studies, how they study it, or why the sequence
-changed. Combine the change and reason. When specific supporting evidence is
-available, link to it. Use `YYYY-MM-DD` dates. For multiple entries on the same
-day, repeat the date. When ordering within the day matters, include timestamps;
-otherwise, omit them. Preserve earlier entries.
+Use the path log to record meaningful progress and decisions that change what or
+how the user studies. For a decision, record what changed and why. When a date
+contains multiple entries, use labels such as "Progress" and "Decision" when
+they help distinguish the entries. For placement, links, and date headings, see
+the [`SKILL.md`](../SKILL.md) file's "Maintain Separate Logs" section. Don't add
+a document revision history.
 
 Keep planned work distinct from material covered and understanding demonstrated.
 In progress summaries, identify assistance and unassessed outcomes rather than
 reducing each milestone to a completed checkbox.
 
-Link to the topic records used by teaching and assessment for detailed
-explanations, session logs, and learning evidence. Keep only the summary needed
-to explain the planning decision in the path record. Don't copy the topic logs
-or create empty topic records merely to fill the links section.
+Link to relevant topic records for detailed explanations. When a path decision
+relies on a specific assessment, link to the dated evidence rather than copying
+it. Don't create empty topic records merely to fill the links section.
 
 When no topic record exists, use available conversation evidence and state what
 remains unknown. A missing record doesn't prevent planning.
@@ -253,9 +252,8 @@ time estimates when evidence or goals change. Give the revised next milestone
 the same concrete detail as an initial next milestone, and explain what changed
 and why.
 
-When saving is enabled, update the path's progress summaries and the "Next
-Milestone" section, and add a dated entry to the "Revision History" section for
-substantive changes. Link to supporting topic evidence rather than copying
-session logs. Preserve earlier revision entries, and verify the saved changes as
-the "Find and Update Records" section in the [`SKILL.md`](../SKILL.md) file
-describes.
+When saving is enabled, record meaningful progress or a substantive planning
+decision in the path log. If the entry changes what to do next, update the
+path's progress summary and "Next Milestone" section in the same edit. Preserve
+earlier entries, and verify the saved changes as the "Find and Update Records"
+section in the [`SKILL.md`](../SKILL.md) file describes.

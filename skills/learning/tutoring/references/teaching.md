@@ -118,8 +118,8 @@ exercise.
 
 When the user pauses or stops, briefly identify what was covered, what remains
 uncertain, and where to resume. Honor an explicit request to stop without a
-summary. Save the stopping point as the "Notes" section in
-[`SKILL.md`](../SKILL.md) describes.
+summary. Save the stopping point as the "Notes" section in the
+[`SKILL.md`](../SKILL.md) file describes.
 
 When the user returns, use their current goal, the session context, and the
 topic record to resume rather than restarting setup. If they change topics,
@@ -164,9 +164,9 @@ At the end of a lesson, invite the user to summarize the main ideas from memory.
 Correct and complete their account. For a focused explanation, offer a brief
 check without requiring a closing exercise.
 
-Update the topic record as the "Notes" section in [`SKILL.md`](../SKILL.md)
-describes. Distinguish material covered from understanding demonstrated, and
-preserve unresolved questions and the resume point.
+For topic record updates, follow the "Notes" section in the
+[`SKILL.md`](../SKILL.md) file. Distinguish material covered from understanding
+demonstrated, and preserve unresolved questions and the resume point.
 
 Suggest spaced review across later sessions, for example the next day, a few
 days later, and a week later. Present these as example intervals, not a fixed
@@ -174,10 +174,10 @@ schedule. Leave the user to initiate the review.
 
 When the user returns, read Objectives and Resume Point to establish the goal
 and stopping point. Use Current Understanding and Open Gaps to select review
-material related to that goal. Check the dated Log for the evidence behind those
+material related to that goal. Follow links to dated evidence for those
 judgments, and use Key Ideas and Examples for explanations and source
 references. Ask for recall or application before showing the explanation again.
 Don't require clearing unrelated gaps before continuing.
 
 When the user requests an assessment, switch to the assessment mode as the
-"Choose the Mode" section in [`SKILL.md`](../SKILL.md) describes.
+"Choose the Mode" section in the [`SKILL.md`](../SKILL.md) file describes.

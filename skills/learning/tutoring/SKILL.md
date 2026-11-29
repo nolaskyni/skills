@@ -147,3 +147,37 @@ fails, say so rather than implying that progress was preserved.
 For the structure of a topic record, read the
 [topic records reference](references/topic-records.md). The planning reference
 describes path records.
+
+### Maintain Separate Logs
+
+For new topic and path records, keep learning history in a separate log by
+default in both plain Markdown and Obsidian. Follow the user's choice or the
+destination's established convention when it differs. If an existing record
+keeps its history inline, continue using that history until the user requests
+migration. Don't move it or start a second log for the same record.
+
+Create the log when there is an entry to record. Under `logs/` in the configured
+notes directory, mirror the record's relative path, including its filename. For
+example, the log for `notes/linear-regression.md` is
+`logs/notes/linear-regression.md`. Don't overwrite an unrelated file at the log
+path.
+
+Before creating a log, read the
+[plain Markdown log template](assets/log-markdown.md) or the
+[Obsidian log template](assets/obsidian/log-obsidian.md) for the destination.
+Replace every placeholder. Replace `RECORD-LINK` with the complete link to the
+original topic note or path. In plain Markdown, replace `RECORD-TITLE` with the
+original topic or path title without adding a suffix.
+
+Link the log and the record to each other after the log exists. Follow the
+destination's link conventions. When the destination uses Obsidian wikilinks,
+use paths from the vault root for links between a record and its log and for
+links to dated log entries. Verify that the links resolve to the intended files
+and date headings.
+
+Use one `## YYYY-MM-DD` heading per date, with the newest date first. Add a
+later session on the same date to the existing section, in the order it
+happened. For a date with one entry, write a paragraph without an activity
+label. When entries under the same date describe different types of activity,
+use labeled bullets. For multiple entries of the same type, use bullets when
+they help readers distinguish the entries.

@@ -2,8 +2,8 @@
 
 Teaching and assessment read and update the same topic record. This reference
 describes its structure and what to record in it. To find, create, or verify a
-record, follow the "Find and Update Records" section in
-[`SKILL.md`](../SKILL.md).
+record, follow the "Find and Update Records" section in the
+[`SKILL.md`](../SKILL.md) file.
 
 ## Structure the Topic Record
 
@@ -32,37 +32,36 @@ entries.
 
 Use the following sections for new topic notes:
 
-| Section               | Contents                                                                                                                     |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Objectives            | What the user wants to understand or be able to do.                                                                          |
-| Key Ideas             | Concise explanations, definitions, assumptions, and source references.                                                       |
-| Examples              | Worked examples, applications, diagrams, or derivations covered during learning.                                             |
-| Current Understanding | What the user has demonstrated independently, what required assistance, and what remains unassessed or ungraded.             |
-| Open Gaps             | Demonstrated gaps and misconceptions, with discovery dates and links to the supporting session evidence.                     |
-| Resume Point          | Where the session stopped and the next question, exercise, or concept to revisit.                                            |
-| Log                   | Dated entries recording what was taught or assessed, the user's responses, assistance supplied, and the resulting judgments. |
+| Section               | Contents                                                                                                         |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Objectives            | What the user wants to understand or be able to do.                                                              |
+| Key Ideas             | Concise explanations, definitions, assumptions, and source references.                                           |
+| Examples              | Worked examples, applications, diagrams, or derivations covered during learning.                                 |
+| Current Understanding | What the user has demonstrated independently, what required assistance, and what remains unassessed or ungraded. |
+| Open Gaps             | Demonstrated gaps and misconceptions, with discovery dates and links to the supporting session evidence.         |
+| Resume Point          | Where the session stopped and the next question, exercise, or concept to revisit.                                |
 
 Keep the current-state sections concise and update them as learning progresses.
-Keep the log as a compact evidence history. In new topic notes, group log
-entries under "Teaching" and "Assessment." Record checks within a lesson under
-"Teaching." When you add the first entry for a mode, add its heading and a link
-to it at the start of the log. Keep entries in chronological order within each
-mode. Give each entry a heading that names the specific topic or activity. Write
-the date beneath the heading, followed by the session evidence.
 
-When revisiting an activity, distinguish the heading by its purpose, such as
-"Convergence Conditions: Delayed Review." If headings would otherwise be
-identical, add a trailing date.
+## Record Teaching and Assessment History
 
-Update the same entry as a session or activity progresses. Saving after an
-exercise doesn't require a new entry. Append an entry for a later session or a
-distinct activity.
+Record teaching and assessment in the same topic log. For placement, links, and
+date headings, follow the "Maintain Separate Logs" section in the
+[`SKILL.md`](../SKILL.md) file.
 
-Use concise bullets to record the task, the substance of the user's response,
-assistance supplied, and the supported conclusion. Preserve the distinction
-between independent and assisted performance. Keep explanations in the "Key
-Ideas" or "Examples" section and the next action in the "Resume Point" section
-rather than repeating them in each log entry.
+Record the task, the substance of the user's response, the assistance supplied,
+and the conclusion it supports. Treat checks within a lesson as teaching. When a
+date contains multiple entries, use labels such as "Teaching" and "Assessment"
+when they help distinguish the activities. Don't add an assessment entry merely
+to say no assessment occurred.
+
+Update the same entry as an activity progresses. Add an entry for a later
+session or a distinct activity. Keep explanations in "Key Ideas" or "Examples"
+and the next action in "Resume Point" rather than repeating them in the log.
+
+In the "Current Understanding" section, use the relevant assessment status:
+Independent, Assisted, Unassessed, or Ungraded. Link to the dated evidence when
+available, using descriptive link text such as `Assessment on 2026-11-28`.
 
 For existing notes, map this information to the user's structure rather than
 imposing these headings or reorganizing unrelated content.
@@ -88,5 +87,5 @@ resolution and its date.
 If an agent error affected the record, correct the current understanding and add
 a dated correction explaining which earlier judgment changed.
 
-Update the "Resume Point" section and the relevant log entry. Append a new entry
-for a later session or a distinct activity.
+Update the relevant log entry. If it changes what to do next, update the "Resume
+Point" section in the same edit.
