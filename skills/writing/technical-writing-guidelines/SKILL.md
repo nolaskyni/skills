@@ -9,7 +9,7 @@ description: >-
   docstrings, commit messages, and pull request descriptions.
 ---
 
-# Technical Writing Guidelines
+# Technical writing guidelines
 
 ## Overview
 
@@ -72,7 +72,7 @@ status, how to use it, where to get help, and where to find fuller
 documentation. A repository README must explain what the project does, why it is
 useful, how to start, and where users can get help or contribute.
 
-Include an "AI Usage" section only when the user requests it, the project
+Include an "AI usage" section only when the user requests it, the project
 already discloses AI involvement, or a policy requires the disclosure. Describe
 the actual AI involvement and the actual review or testing process. Don't claim
 human review, validation, or authorship that didn't happen.
@@ -108,7 +108,7 @@ the reader unsure whether an action is required, permitted, or possible. Use
 really is uncertain, and praise the reader only where it helps, such as at the
 end of a long tutorial.
 
-## Word Choice
+## Word choice
 
 Write the shortest phrase that keeps the meaning. Cut filler such as "in order"
 from "in order to," "it's important to note that," and "please note."
@@ -150,7 +150,7 @@ Also follow these rules:
   to name something a tool calls a diff, such as GitHub's "rich diff" or the
   `git diff` command.
 
-## Grammar and Punctuation
+## Grammar and punctuation
 
 - Prefer active voice, and make the doer the subject. Use passive voice only
   when the doer doesn't matter or isn't known.
@@ -221,37 +221,19 @@ or parentheses instead, or rewrite the sentence.
 In prose, write ranges with "to," as in "Python 3.10 to 3.13." In tables and
 other tight spaces, use a hyphen with no spaces, as in "2012-2016."
 
-## Headings and Page Structure
+## Headings and page structure
 
-Write headings in title case, not the sentence case that the Google guide uses:
+Write headings in sentence case. Capitalize the first word and preserve the
+casing of proper names, acronyms, and code identifiers. When quoting an
+interface label or the title of another work, use its original casing.
 
-- Lowercase articles ("a," "an," and "the"), coordinating conjunctions ("and,"
-  "but," "or," "nor," "for," "yet," and "so"), "to" in infinitives, "as," and
-  prepositions of four letters or fewer, such as "at," "by," "from," "in,"
-  "into," "of," "off," "on," "out," "over," "up," and "with."
-- Capitalize every other word, including other conjunctions, such as "If," and
-  prepositions of five letters or more, such as "About," "Before," and
-  "Between."
-- Capitalize the first and last words, the first word after a colon, and a
-  preposition that's part of a phrasal verb, as in "Check In" and "Log In to the
-  Server."
-- Capitalize the word after a hyphen, as in "High-Level," except in "Built-in"
-  and "Plug-in."
-- Keep the spelling of names and code, such as "macOS" or `kebab-case`.
-
-For example: "Install from a Release," "Delete Files from My Bucket," and "What
-If I Lose My Key?"
-
-Start a task heading with a verb, as in "Configure a Remote," not "How to
-Configure a Remote" or "Configuring a Remote." Don't phrase headings as
-questions, such as "Why Tidepool?" Write a statement instead, such as
-"Features." The exception is the entries in an FAQ, which still use title case,
-as in "Does Tidepool Delete Files from My Bucket?" Don't end a heading with a
-period.
+Start a task heading with a verb, as in "Configure a remote." Write statement
+headings such as "Features." FAQ entries can be questions, such as "Does
+Tidepool delete files from my bucket?" Omit the final period in headings.
 
 Give every heading a unique name within its file, so that a reference such as
 the "Examples" section points to one place. When a repeated name feels natural,
-qualify it, as in "Python Examples."
+qualify it, as in "Python examples."
 
 Put text between a heading and its first subheading when readers need help
 understanding what the subsections have in common or choosing among them. Refer
@@ -261,11 +243,11 @@ directly into subheadings when their relationship is clear from the headings
 alone.
 
 Use these sections where they help the reader: an introduction that says what
-the reader will do, a "Before You Begin" section for prerequisites, expected
-output after a step, a "Next Steps" section, an FAQ, and a closing summary.
+the reader will do, a "Before you begin" section for prerequisites, expected
+output after a step, a "Next steps" section, an FAQ, and a closing summary.
 Don't label a summary "TL;DR."
 
-## Lists, Tables, and Procedures
+## Lists, tables, and procedures
 
 Introduce every list, table, and procedure with a complete sentence, unless it
 directly follows a heading that already says what it is. End that sentence with
@@ -304,7 +286,7 @@ Use a note or warning only for something the reader must not miss, and never put
 two in a row. Don't put a step, a prerequisite, or something the reader needs to
 continue inside a note.
 
-## Code in Text and Placeholders
+## Code in text and placeholders
 
 Use code font for anything the reader types, runs, or matches exactly, such as
 commands, flags, filenames, paths, names from code, environment variables, and
@@ -354,24 +336,24 @@ the text. In a template file shown as rendered Markdown, put each placeholder in
 backticks. If a placeholder would need literal angle brackets around it, as an
 email address does, show a filled-in example instead. In a Markdown template,
 describe optional sections in prose rather than marking them with `[...]`. After
-a command with placeholders, explain them as the "Lists, Tables, and Procedures"
+a command with placeholders, explain them as the "Lists, tables, and procedures"
 section describes.
 
-## Cross-References
+## Cross-references
 
 Link to another file with a path relative to the current file. Integrate the
 link into the sentence when it supports the instruction. For a standalone
 reference, introduce the link with "For more information, see":
 
 ```markdown
-For more information, see [Push Data](push-data.md).
+For more information, see [Push data](push-data.md).
 ```
 
 When the link text doesn't show why the destination is relevant, say what it's
 about. Write "about," not "on":
 
 ```markdown
-For more information about remotes, see [Push Data](push-data.md).
+For more information about remotes, see [Push data](push-data.md).
 ```
 
 For link text, use either the destination's exact title, with the title's
@@ -403,7 +385,7 @@ markdownlint flag a link whose file or heading doesn't exist.
 Put the title of a full-length work, such as a book, in italics, as in _The
 Chicago Manual of Style_.
 
-## Final Check
+## Final check
 
 Before presenting a documentation draft for approval, review it against all
 applicable rules in this skill and correct violations. Review intermediate
@@ -438,11 +420,11 @@ report with exit `1` means candidates need review. Treat a missing report, exit
 The report names a rule for each candidate. Review each candidate against the
 matching rule:
 
-- `list-introduction`: the introduction rule in the "Lists, Tables, and
-  Procedures" section
-- `filename-word`: the rule to add "file" after a filename, in the "Code in Text
-  and Placeholders" section
-- `bold-label-colon`: the bold-label rule in the "Lists, Tables, and Procedures"
+- `list-introduction`: the introduction rule in the "Lists, tables, and
+  procedures" section
+- `filename-word`: the rule to add "file" after a filename, in the "Code in text
+  and placeholders" section
+- `bold-label-colon`: the bold-label rule in the "Lists, tables, and procedures"
   section
 
 Correct genuine violations, update the temporary file, and rerun the helper.
@@ -469,7 +451,7 @@ the rest of this skill. Search the prose for the following:
 - "Currently," "soon," and "latest," and "now" or "new" where they describe the
   product or its features
 
-Then check that headings are in title case, unique within the file, and not
+Then check that headings are in sentence case, unique within the file, and not
 questions outside an FAQ, that each list ends every item with a period or none,
 and that placeholders use the right style. Finally, reread the text once for the
 rules that a search can't find, such as active voice and conditions before

@@ -13,7 +13,7 @@ status.
 
 `CURRENT-PROJECT-OR-PACKAGE-STATUS`
 
-## Before You Begin
+## Before you begin
 
 List the prerequisites and access requirements that readers need before
 installation:
@@ -93,7 +93,7 @@ Include contribution expectations and link to the contribution guide.
 For contribution instructions, see the
 [`CONTRIBUTING.md` file](CONTRIBUTING.md).
 
-## AI Usage
+## AI usage
 
 Include this section only when the user requests it, the project already
 discloses AI involvement, or a policy requires it. Describe actual AI
