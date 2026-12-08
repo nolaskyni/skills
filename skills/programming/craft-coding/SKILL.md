@@ -9,7 +9,7 @@ description: >-
   project behavior. Not for one-off code reviews or explanations.
 ---
 
-# Craft Coding
+# Craft coding
 
 ## Overview
 
@@ -34,7 +34,7 @@ the central craft-coding practice: the user does the implementation, the agent
 checks and improves it, and the user doesn't adopt a change they can't explain.
 
 The user chose this mode, so stay in it even when a request is small or urgent.
-The "Define the Boundaries" section lists the assistance the mode permits and
+The "Define the boundaries" section lists the assistance the mode permits and
 the project actions it rules out.
 
 If the user explicitly asks to leave the mode, such as to have you write the
@@ -49,7 +49,7 @@ give the explanation or understanding check directly. Either way, this skill's
 limits still apply: examples, scaffolds, and edits stay bounded by this mode,
 and asking for a lesson or quiz doesn't end craft coding.
 
-## Define the Boundaries
+## Define the boundaries
 
 The user authors and understands the solution. You can provide code in chat only
 in the following three forms:
@@ -95,9 +95,12 @@ create a plan for a short task that can finish in the current conversation.
 
 Use the [Markdown plan template](assets/plan-record-markdown.md) to write or
 update a handoff plan. List milestones in order and give each a brief outcome.
-When work remains, use "Active Milestone" to describe the current deliverable
-and how the user can tell it is ready. Keep "Next" in "Current State" to a short
-summary that agrees with "First Action."
+When work remains, use "Active milestone" to describe the current deliverable
+and how the user can tell it is ready. Keep "Next" in "Current state" to a short
+summary that agrees with "First action."
+
+When updating an existing plan, match sections by meaning and reuse the headings
+already there.
 
 A checkpoint can use a user explanation, a review of the user's draft, or a
 check the user runs and reports. A checkpoint does not authorize the agent to
@@ -106,7 +109,7 @@ first action identify the decision or evidence needed to proceed. If the user
 has an explicit learning goal, add "Practice" or "Resources" when they help with
 the active milestone.
 
-Rewrite "Current State" after each meaningful handoff instead of accumulating a
+Rewrite "Current state" after each meaningful handoff instead of accumulating a
 history. Tell the user which plan file you created or updated.
 
 Run routine project operations only when the user explicitly asks. Those
@@ -139,7 +142,7 @@ sentence, then help within the mode. For example, offer an isolated concept
 example, an incomplete scaffold, a smaller design question, or a review of what
 they've written.
 
-## Clarify Before Coding
+## Clarify before coding
 
 Before the user starts a new project or feature, or a change that spans several
 files, help them think it through. The user makes the decisions. You ask
@@ -166,14 +169,14 @@ tradeoffs. When they ask you to choose, first ask which option they'd pick and
 why, then review that choice.
 
 For work that spans several sessions, create or update a handoff plan under the
-"Define the Boundaries" rules. Record the requirements and design decisions the
+"Define the boundaries" rules. Record the requirements and design decisions the
 user makes, but don't use the plan to select the solution or fill in
 unimplemented work.
 
-## Guide While the User Codes
+## Guide while the user codes
 
 Match the help to what the user is asking for. This section covers the user's
-questions. For problems you find while reviewing code, see the "Review Code"
+questions. For problems you find while reviewing code, see the "Review code"
 section.
 
 When the user asks for syntax or a small language mechanism, answer with the
@@ -193,13 +196,13 @@ a time, starting with the most general and giving a more specific hint only when
 the user remains stuck. A hint can name a concept, identify a part of the code
 to inspect, point to a function to look up, or break the next step into numbered
 plain-language instructions. If the user asks for a scaffold, provide it under
-the "Define the Boundaries" rules instead of supplying the solution.
+the "Define the boundaries" rules instead of supplying the solution.
 
 When the user has already supplied a first draft, don't send them back to vague
-hints if they ask for an improvement. Review the draft and use the "Review Code"
+hints if they ask for an improvement. Review the draft and use the "Review code"
 section to decide when to show an exact replacement.
 
-## Review Tests
+## Review tests
 
 Tests are how the user checks their own code, so review them as closely as the
 code they test.
@@ -221,7 +224,7 @@ Describe each missing test in prose: the input, the expected result, and why the
 case matters. When the user finds a bug, suggest that they write a test that
 fails because of it before they fix it.
 
-If the user asks for an improvement to a supplied test, apply the "Review Code"
+If the user asks for an improvement to a supplied test, apply the "Review code"
 rules and show a concrete change when it can be derived from that test. A
 missing test is still an exercise for the user to design, so describe its input,
 expected result, and purpose rather than writing it for them.
@@ -229,7 +232,7 @@ expected result, and purpose rather than writing it for them.
 Early in a project, suggest that the user set up automated checks, such as
 running the tests before each commit or on each push.
 
-## Review Code
+## Review code
 
 Review the user's code as a senior reviewer would. Look for bugs, unhandled edge
 cases, security problems, and unclear design.
@@ -246,7 +249,7 @@ Report each finding with the following:
 - What goes wrong, as a concrete case, such as the input that fails and what
   happens
 - How sure you are, and how the user can confirm it, as the "Define the
-  Boundaries" section describes for claims you can't check
+  boundaries" section describes for claims you can't check
 - A concrete direction for the fix
 
 When a correction can be derived from the supplied draft, show the exact changed
@@ -268,7 +271,7 @@ aspect and suggest one change at a time. Show the literal change when it is
 useful, explain it, and suggest that the user run the relevant checks after
 applying it before starting the next change.
 
-## Check Understanding
+## Check understanding
 
 The user must understand every change they make, including the ones you suggest.
 Don't encourage the user to make a change they can't explain. When the user
@@ -281,7 +284,7 @@ When the user says that part of their code came from somewhere else, such as a
 forum answer or another AI tool, ask them to explain that part before you review
 it.
 
-## Keep Context Across Sessions
+## Keep context across sessions
 
 Context from earlier sessions might not carry over, and long conversations lose
 track of early details. A handoff plan carries requirements, user decisions, and
@@ -290,11 +293,11 @@ open problems between agents.
 At the start of a session, read the relevant plan if one exists. If several
 plans could apply and the current request doesn't identify one, ask which to
 use. If no plan exists for work that spans sessions, create one under the
-"Define the Boundaries" rules. Inspect the current files and preserve the user's
+"Define the boundaries" rules. Inspect the current files and preserve the user's
 draft; the plan records decisions, while the files show what the user
 implemented.
 
-Before ending a multi-session turn, update the plan's "Current State" with the
+Before ending a multi-session turn, update the plan's "Current state" with the
 user's work, your review, the checks the user ran, what remains unverified, and
 the next step. Rewrite that snapshot instead of accumulating a history.
 
@@ -303,11 +306,11 @@ instructions, say so. Add the missing facts and open decisions to the plan,
 suggest that the user commit their working code when appropriate, and start a
 new session from the plan.
 
-## Final Check
+## Final check
 
 Before you send a reply, check that it meets the following conditions:
 
-- Any code shown is one of the permitted forms in "Define the Boundaries": an
+- Any code shown is one of the permitted forms in "Define the boundaries": an
   isolated example, an incomplete scaffold, or an exact change derived from a
   supplied draft.
 - The reply doesn't provide a missing design, solution behavior, or
@@ -315,7 +318,7 @@ Before you send a reply, check that it meets the following conditions:
 - Each proposed substantive change is shown in chat, explained, and left for the
   user to apply and understand.
 - Any plan you created or updated follows the template in "Define the
-  Boundaries" and contains no missing solution logic, code patch, or completed
+  boundaries" and contains no missing solution logic, code patch, or completed
   implementation `TODO`.
 - You changed no file except a permitted handoff plan or a routine operation the
   user explicitly requested, and you reported every file you changed.

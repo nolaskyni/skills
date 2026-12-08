@@ -23,7 +23,7 @@ comments, so wrap them at 80 characters yourself. When Oxfmt joins a JSDoc
 comment onto one line, the line can be up to 4 characters longer than 80. Leave
 it as Oxfmt writes it.
 
-## File Layout
+## File layout
 
 Name files in `kebab-case`, such as `sensor-monitor.ts`, instead of the
 `snake_case` that the guide uses.
@@ -48,7 +48,7 @@ section of [`coding-standards`](../SKILL.md) describes, such as `sensorID` and
 `sensorId` and `parseCsvLine`. No lint rule checks this, so check each name
 yourself.
 
-## Comments and Documentation
+## Comments and documentation
 
 Write JSDoc comments as the guide describes, with these changes:
 
@@ -74,7 +74,7 @@ Write JSDoc comments as the guide describes, with these changes:
 - Use `undefined` for a missing value, as `Map.get` and optional properties do.
   Use `null` only where an outside API uses it, such as JSON or the DOM.
 
-## Function Signatures
+## Function signatures
 
 - Make the main data inputs, usually one or two, positional. Put every option,
   meaning a parameter that changes how the function works rather than what it
@@ -85,7 +85,7 @@ Write JSDoc comments as the guide describes, with these changes:
 - When a function must match a signature defined elsewhere, such as a callback
   that a library calls with positional arguments, follow that signature instead.
 
-## Records and Classes
+## Records and classes
 
 - Define a record of values as an interface whose properties are all `readonly`.
   `readonly` stops a property from being reassigned, but not an array or object

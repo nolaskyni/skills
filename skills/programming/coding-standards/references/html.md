@@ -22,7 +22,7 @@ doctype as `<!doctype html>`, and void elements with a closing slash, as in
 guide's examples differ. This includes a tag's closing `>` at the start of a
 line, which keeps the browser from showing an extra space.
 
-## Document Structure
+## Document structure
 
 - Write every optional tag: `<html>` with a `lang` attribute, `<head>`,
   `<body>`, and every end tag, such as `</p>` and `</li>`. This replaces the
@@ -33,7 +33,7 @@ line, which keeps the browser from showing an extra space.
   `<meta name="viewport" content="width=device-width, initial-scale=1" />` and
   the `<title>` element.
 
-## Elements and Attributes
+## Elements and attributes
 
 - Use the element made for the purpose. Use `<button>` for an action and `<a>`
   with an `href` attribute for navigation, not a `<div>` element that a script
@@ -42,7 +42,7 @@ line, which keeps the browser from showing an extra space.
 - Give every `<img>` element an `alt` attribute that says what the image shows.
   Write `alt=""` for an image that's only decorative. HTML-validate flags a
   missing `alt`.
-- Name classes as the "Selectors and Names" section of [CSS](css.md) describes.
+- Name classes as the "Selectors and names" section of [CSS](css.md) describes.
 - Use an `id` attribute only where something must refer to the element, such as
   the `for` attribute of a `<label>` element, an `aria-describedby` attribute,
   or a link to a section. Include a hyphen in every `id` value, as the guide
@@ -53,7 +53,7 @@ line, which keeps the browser from showing an extra space.
   network, from a URL with an exact version, and add `integrity` and
   `crossorigin="anonymous"` attributes. HTML-validate checks for `integrity`.
 
-## Style Sheets and Scripts
+## Style sheets and scripts
 
 Keep CSS in `.css` files and JavaScript in script files, and link them from the
 HTML file, as the guide's rule on separation of concerns asks.

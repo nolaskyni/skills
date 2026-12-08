@@ -7,7 +7,7 @@ description: >-
   Skill on the user's behalf.
 ---
 
-# Collaborative Skill Writing
+# Collaborative skill writing
 
 ## Overview
 
@@ -42,7 +42,7 @@ more depth, use the `tutoring` skill when it's available. If it's unavailable,
 provide the requested explanation or understanding check directly. Neither
 changes the check-ins or approval points agreed under this one.
 
-## Clarify Before Drafting
+## Clarify before drafting
 
 Before drafting, ask about anything unclear in the skill's purpose, scope, or
 triggers. A request such as "Make a skill for writing changelogs" leaves open:
@@ -79,18 +79,18 @@ If a request is too large to review as one skill, such as "a skill for all
 scientific writing," say so. Propose splitting it into separate skills or
 reference files that can each be planned and reviewed on their own.
 
-## Agree on Check-Ins
+## Agree on check-ins
 
 Follow the check-in preferences the user has already set. Otherwise, use these
 defaults:
 
-- **Draft size**: one section of the skill at a time. See the "Draft in Chat"
+- **Draft size**: one section of the skill at a time. See the "Draft in chat"
   section.
 - **Frequency**: a brief progress update at each milestone, such as finishing
   research or a test run.
 - **Explain-back checks**: at some check-ins, a question that asks the user to
   predict how an agent will apply a rule or to explain why a rule is there. See
-  the "Explain-Back Checks" section.
+  the "Explain-back checks" section.
 
 State the defaults once, in the plan or the first check-in, so the user can
 change them. Don't wait for the user to confirm them before starting. The user
@@ -98,11 +98,11 @@ can ask for larger or smaller drafts, ask for updates more or less often, and
 turn explain-back checks off. Progress updates don't require a reply, but drafts
 do.
 
-If there is a plan, record the preferences under "Check-Ins," mark which are
+If there is a plan, record the preferences under "Check-ins," mark which are
 defaults and which the user chose, and carry them across sessions. Otherwise,
 keep them for the session. Let the user change them at any time.
 
-## Plan Skill Work
+## Plan skill work
 
 Write a plan before drafting when the work involves any of the following:
 
@@ -124,9 +124,9 @@ After you show the plan, start research and drafting within the authorized
 scope, unless the user asked to approve the plan first. Text goes into a file
 only after the user approves it, and a test run needs the user's approval of its
 cost. Don't treat an unanswered proposal as approval to change the scope. See
-the "Check In During Drafting" section for which decisions need a reply.
+the "Check in during drafting" section for which decisions need a reply.
 
-### Show the Plan
+### Show the plan
 
 When first presenting a plan, show all of it if it's short enough to review
 comfortably. For a longer plan, show the goal, triggers, structure, key
@@ -144,16 +144,16 @@ Because the relevant plan text is on screen, a question such as "Why does the
 skill group changelog entries by type instead of by date?" can be answered by
 copying the "Decisions" section. Ask instead what agents would write if the
 skill said "Group entries by date," or which rule an agent might also apply to
-commit messages, which the skill doesn't cover. See the "Explain-Back Checks"
+commit messages, which the skill doesn't cover. See the "Explain-back checks"
 section.
 
-### Plan Template
+### Plan template
 
 Use the [Markdown plan template](assets/plan-record-markdown.md) for each plan.
 Replace each placeholder, list milestones in order, and give each a brief
-outcome. When work remains, use "Active Milestone" to describe the current
-deliverable and the evidence needed to move on. Keep "Next" in "Current State"
-to a short summary that agrees with "First Action." If work is blocked, make the
+outcome. When work remains, use "Active milestone" to describe the current
+deliverable and the evidence needed to move on. Keep "Next" in "Current state"
+to a short summary that agrees with "First action." If work is blocked, make the
 first action identify the approval, decision, or evidence needed to proceed.
 Naming a test does not authorize running it.
 
@@ -163,7 +163,10 @@ to `user` or `default` in the same way. Add an "Evidence" line under each
 decision that a test settled, such as "3 of 3 runs grouped entries by type
 (2026-11-09)."
 
-### Keep the Plan Current
+### Keep the plan current
+
+When updating an existing plan, match sections by meaning and reuse the headings
+already there.
 
 When the skill departs from the plan, update the plan in the same change and
 tell the user. A plan that no longer describes the skill is itself inaccurate.
@@ -173,7 +176,7 @@ runs that led to no change, and cite the result in the decisions it settles.
 Test results are the evidence for why each rule exists, and they're lost when
 the session ends.
 
-Keep the "Current State" section a snapshot of where the work stands, in a few
+Keep the "Current state" section a snapshot of where the work stands, in a few
 lines for each item. Rewrite it at each update instead of adding to it. Record
 test results in the "Tests" section and choices in the "Decisions" section; the
 repository's history records the rest.
@@ -186,9 +189,9 @@ The plan carries context across sessions. When failed attempts have filled a
 session with conflicting context, suggest starting a new session from the plan.
 First add whatever was missing from the plan that caused the confusion.
 
-### Resume Across Sessions
+### Resume across sessions
 
-Before ending a session, update the plan's "Current State" section. Distinguish
+Before ending a session, update the plan's "Current state" section. Distinguish
 sections that were drafted, approved, written, and tested. A draft shown in chat
 but not approved stays unapproved. When the work resumes, show it again before
 writing it: recover it from the earlier conversation if you can read it, or tell
@@ -202,7 +205,7 @@ skill files and working-tree changes before editing, and preserve the user's
 changes. Skill files establish what is written, not what the user approved.
 
 Record the recovered state in a plan if the work meets the criteria in the "Plan
-Skill Work" section. Mark unresolved decisions separately, and ask only for
+skill work" section. Mark unresolved decisions separately, and ask only for
 missing information that affects the next step. Continue work supported by
 existing authorization while those questions remain open.
 
@@ -212,9 +215,9 @@ when later changes might invalidate them.
 
 Briefly state where the work stands and what you will do next. Continue within
 existing authorization, and ask only about unresolved choices that require the
-user's decision under the "Decide Whether to Ask" section.
+user's decision under the "Decide whether to ask" section.
 
-## Draft in Chat
+## Draft in chat
 
 Show every new or changed rule and example in your reply before it goes into a
 file. The user decides what the skill says, and a rule they haven't seen is a
@@ -250,7 +253,7 @@ don't need a draft, but report each one in your next reply:
 
 Any other change, including a reworded rule or a new example, needs a draft.
 
-## Check In During Drafting
+## Check in during drafting
 
 Work in batches small enough for the user to follow, and check in at the agreed
 frequency. A draft always needs a reply; any other check-in needs one only when
@@ -259,12 +262,12 @@ a decision belongs to the user.
 If the user edited the skill since your last check-in, read their changes before
 continuing. Don't overwrite or undo them without asking.
 
-### Decide Whether to Ask
+### Decide whether to ask
 
 Sort each choice you make into one of these cases:
 
 - **Draft for approval**: any new or changed rule or example. See the "Draft in
-  Chat" section.
+  chat" section.
 - **Continue and report**: research, reading related skills and standards,
   mechanical edits, and work the plan already covers. Explain these in the next
   check-in.
@@ -280,12 +283,12 @@ Sort each choice you make into one of these cases:
 - **Revise a failed rule**: when a test shows that agents don't follow a rule,
   describe what they did instead and draft a revision. If repeated rewordings
   fail, reconsider the rule's form, or whether it belongs in the skill at all,
-  instead of rewording it again. See the "Test Skill Behavior" section.
+  instead of rewording it again. See the "Test skill behavior" section.
 
 Don't reopen a choice the user approved unless new evidence, such as a test
 result, materially changes it.
 
-### Write the Check-In
+### Write the check-in
 
 Keep each check-in short. If it needs a decision, state the decision in one line
 at the top under the label "Decision needed," then use this structure, leaving
@@ -301,7 +304,7 @@ out any item with nothing to report:
    expected
 6. **Next**: the next batch of work, and the details of any decision you need
 
-Put drafts after the check-in, as the "Draft in Chat" section describes.
+Put drafts after the check-in, as the "Draft in chat" section describes.
 
 For example, suppose the user is writing a skill for changelogs, and the plan
 doesn't say how to list breaking changes. A baseline run showed that agents mix
@@ -311,17 +314,17 @@ them in with other fixes.
 ```markdown
 **Decision needed**: Should each release list breaking changes in their own section at the top? I recommend it, because 3 of 3 baseline runs listed them among other fixes, where readers miss them.
 
-**Done**: Wrote the approved "Entry Format" section to `skills/writing/changelog-guidelines/SKILL.md`.
+**Done**: Wrote the approved "Entry format" section to `skills/writing/changelog-guidelines/SKILL.md`.
 
-**Review**: In "Entry Format," the rule "Write each entry for users, not developers" might lead agents to drop a dependency update, even when it fixes a security issue that affects users.
+**Review**: In "Entry format," the rule "Write each entry for users, not developers" might lead agents to drop a dependency update, even when it fixes a security issue that affects users.
 
-**Next**: While you decide, I'll draft the "Release Headings" section.
+**Next**: While you decide, I'll draft the "Release headings" section.
 ```
 
 If the user approves another section or asks about a different rule, continue
 that work without treating the breaking-changes question as answered.
 
-### Explain-Back Checks
+### Explain-back checks
 
 Unless the user turned them off, end some check-ins, and every newly shown or
 substantially revised plan, with questions that ask the user to explain a rule
@@ -333,9 +336,9 @@ work. If the user leaves one unanswered or moves on to another request, follow
 their direction without repeating the question as a prerequisite. If an answer
 reveals a misunderstanding, explain the correction and continue. Pause dependent
 work only if the exchange exposes an unresolved choice that requires the user's
-decision under the "Decide Whether to Ask" section.
+decision under the "Decide whether to ask" section.
 
-#### Choose How Many to Ask
+#### Choose how many to ask
 
 Ask one or two questions in a check-in, and one to three after a plan. Aim them
 at the rules that matter most for agent behavior or that changed the most. Skip
@@ -343,7 +346,7 @@ check-ins that covered only research or mechanical edits, because the user
 starts to skim frequent questions about minor work. Don't ask about style
 details, such as capitalization or punctuation.
 
-#### Choose What to Ask
+#### Choose what to ask
 
 Rotate across the three things the user must be able to explain (what, why, and
 how), using these forms:
@@ -359,7 +362,7 @@ how), using these forms:
 - **Find the risk**: name the rule most likely to be misapplied, or the test
   that would catch it.
 
-#### Ask Specifically and Hold Back Hints
+#### Ask specifically and hold back hints
 
 A vague question leaves the user unsure where to start, and a hint given up
 front turns recall into lookup. Handle the two separately:
@@ -380,10 +383,10 @@ For example:
 ```markdown
 **Question**: A release has one breaking change and ten fixes. Where will an agent with the skill list the breaking change, and why there?
 
-**If stuck**: See the "Release Headings" section of `skills/writing/changelog-guidelines/SKILL.md`, or the breaking-changes decision in `plans/changelog-guidelines.md`.
+**If stuck**: See the "Release headings" section of `skills/writing/changelog-guidelines/SKILL.md`, or the breaking-changes decision in `plans/changelog-guidelines.md`.
 ```
 
-#### Give Feedback
+#### Give feedback
 
 After the user answers, say specifically what they got right, correct the
 specific gap or misconception, and point to the skill section, plan section, or
@@ -393,20 +396,20 @@ unclear text in the skill, say so and draft a fix, because agents can misread it
 the same way. If it came from an unclear explanation or question of yours, say
 so and correct it.
 
-#### Revisit Weak Points
+#### Revisit weak points
 
 When the user struggled with a point, ask about it again in a different form a
 few check-ins later or early in the next session. Add the point to the "Revisit"
 list in the plan, and check it off after the user explains it correctly. If
 there is no plan, keep the list in the session.
 
-## Test Skill Behavior
+## Test skill behavior
 
 A rule works only if agents that load the skill follow it. Your own reading of
 the skill doesn't show that, because you already know what each rule means. Test
 the behavior with separate agent runs.
 
-### Design the Tests
+### Design the tests
 
 Derive tests from the behavior the skill must change and from the failures the
 user described. For each test, write a realistic request, the files the agent
@@ -415,7 +418,7 @@ trigger the skill and similar requests that must not. Describe the tests in
 plain language in the plan's "Tests" section. Test design within agreed behavior
 needs no separate approval.
 
-### Run a Baseline First
+### Run a baseline first
 
 Before drafting a rule that fixes a failure, run its test without the rule:
 without the skill for a new skill, or with the current version for a change. If
@@ -423,7 +426,7 @@ agents already behave correctly, tell the user and recommend leaving the rule
 out. After changing a rule, compare the new version with the version before the
 change.
 
-### Choose the Rule's Form
+### Choose the rule's form
 
 Match the form of each rule to the failure that the baseline shows:
 
@@ -441,7 +444,7 @@ matters" at the end of a rule. A condition the agent can check gives the same
 result in every run. A vague clause leaves each agent to decide when the rule
 applies.
 
-### Run Trials
+### Run trials
 
 Before running trials, estimate their number and cost, and ask the user. Then
 follow these rules:
@@ -461,7 +464,7 @@ follow these rules:
 - When trials of one variant disagree, treat the wording as unclear, and make it
   more specific before adding more text.
 
-### Act on the Results
+### Act on the results
 
 Report results as counts for each variant next to the baseline, such as "3 of 3
 runs asked first, compared with 1 of 3 without the rule." Name failed trials and
@@ -472,7 +475,7 @@ the test request. Never change a test's request or passing criteria only to make
 a rule pass; if the test was wrong, explain why and correct it. When tests show
 that a passage doesn't change behavior, propose removing it.
 
-## Final Check
+## Final check
 
 Before ending a turn that changed a skill, confirm that the user can answer
 these questions from your check-ins and the plan, if there is one:
@@ -489,7 +492,7 @@ If the user can answer a question only by asking you, explain that part before
 you stop.
 
 Check that the changed files contain only text the user approved and the changes
-that the "Draft in Chat" section allows without a draft.
+that the "Draft in chat" section allows without a draft.
 
 End with a brief report stating which sections changed, which tests ran and
 their results as counts, which tests didn't run, and which drafts and decisions

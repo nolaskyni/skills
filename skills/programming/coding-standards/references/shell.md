@@ -45,7 +45,7 @@ with `SCRIPTDIR/`, so that the check works from any folder:
 source "$(dirname "${BASH_SOURCE[0]}")/log-archive.sh"
 ```
 
-## Bash Version
+## Bash version
 
 Write for Bash 3.2, which is `/bin/bash` on macOS and what `#!/usr/bin/env bash`
 finds there unless a later Bash is installed. Write for a later version only
@@ -217,7 +217,7 @@ Zsh follows the Bash rules, with these differences:
   and `exit $status`.
 - Get the script name from `status basename`.
 
-## Startup Files
+## Startup files
 
 The following table shows where each kind of setting goes:
 
@@ -273,7 +273,7 @@ with `fish --no-execute` and format it with `fish_indent`. Follow the steps in
 the following sections for each file you change, within the cleanup scope
 defined in the "Tooling" section of [`coding-standards`](../SKILL.md).
 
-### Bash and Zsh Tooling
+### Bash and Zsh tooling
 
 1. Check the file. For Bash, run:
 
@@ -321,7 +321,7 @@ shebang, the `.zsh` extension, and names such as `.zshrc`.
 Suppress a ShellCheck finding with `# shellcheck disable=<rule-code>` on the
 line before it, such as `# shellcheck disable=SC2034`.
 
-### fish Tooling
+### fish tooling
 
 1. Check the file:
 

@@ -1,4 +1,4 @@
-# Learning Log
+# Learning log
 
 See `RECORD-LINK`.
 

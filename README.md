@@ -3,7 +3,7 @@
 A collection of Agent Skills for extending AI capabilities in learning,
 programming, writing, and more.
 
-## Available Skills
+## Available skills
 
 ### Learning
 
@@ -46,7 +46,7 @@ After installation, name the skill in your request to the agent. For example:
 Use the tutoring skill to help me build a study plan for linear algebra.
 ```
 
-## AI Usage
+## AI usage
 
 AI assists with drafting, reviewing, refining, and testing Agent Skills, with
 human review.

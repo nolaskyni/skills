@@ -14,7 +14,7 @@ markup only. For the wording of the text, follow the
 `technical-writing-guidelines` skill when it's available, and otherwise the
 style of the surrounding documentation.
 
-## File Types
+## File types
 
 reStructuredText appears in three kinds of files, which support different
 markup:
@@ -28,7 +28,7 @@ markup:
   page includes it, such as a `README.rst` file at the project root or the file
   named in `readme` in the `pyproject.toml` file.
 - **Docstrings**: Python docstrings in the numpydoc format. Follow the "Comments
-  and Documentation" section of [Python](python.md) for which objects need a
+  and documentation" section of [Python](python.md) for which objects need a
   docstring and which sections it has, and this reference for the markup inside
   it.
 
@@ -67,7 +67,7 @@ longer. Wrap docstrings at 75 characters, as [Python](python.md) asks.
 
 ## Markup
 
-### Code and Names
+### Code and names
 
 Put code and values in double backticks in every file type, as in ` ``nan`` `
 and ` ``window_length=3`` `. Use single backticks only as follows:
@@ -78,7 +78,7 @@ and ` ``window_length=3`` `. Use single backticks only as follows:
 - In `.rst` files, only as part of a role or a link. Sphinx shows a bare
   `` `name` `` in italics, not as code.
 
-### Cross-References
+### Cross-references
 
 - In Sphinx files, use a role, such as ``:func:`numpy.convolve` `` for a
   function or ``:ref:`moving-average` `` for a section with the label
@@ -94,14 +94,14 @@ In `.rst` files, underline a page's title with `=`, and its sections with `-`,
 `^`, and `"`, in that order. Don't use overlines, which the baseline keeps for
 the parts and chapters of a book-length document.
 
-### Lists and Links
+### Lists and links
 
 - Start each bullet with `-`.
 - Write each link as an anonymous link, ending in two underscores, as in
   `` `SciPy guide <https://docs.scipy.org/doc/scipy/>`__ ``. Two named links
   with the same text and different URLs conflict.
 
-### Code Blocks
+### Code blocks
 
 - Put code in a `.. code-block:: <language>` directive in every file type, and
   name its language, as in `.. code-block:: python`, or `.. code-block:: text`
@@ -120,7 +120,7 @@ When a docstring contains a backslash, as `:math:` and `.. math::` usually do,
 start it with `r"""`. Otherwise, Python reads sequences such as `\b` and `\f` as
 control characters, and the equation breaks without an error.
 
-## Docutils Files
+## Docutils files
 
 Docutils files can't use the roles and directives that Sphinx adds, such as
 `:func:`, `:ref:`, `.. versionadded::`, and `.. autosummary::`. GitHub shows
@@ -134,7 +134,7 @@ In a file that PyPI renders, such as the file named in `readme` in the
 file at `https://pypi.org/project/<name>/`, where a relative link such as
 `LICENSE` doesn't resolve.
 
-## Review Checklist
+## Review checklist
 
 The tools in the "Tooling" section don't report the following mistakes. When
 writing or reviewing reStructuredText, read each changed `.rst` file and
@@ -208,7 +208,7 @@ the "Tooling" section of [`coding-standards`](../SKILL.md):
    any other Sphinx roles and directives that the docstrings use to
    `--rst-roles` and `--rst-directives`, or the plugin reports them as unknown.
 
-5. Read the changed files for the mistakes in the "Review Checklist" section.
+5. Read the changed files for the mistakes in the "Review checklist" section.
 
 The Ruff checks in [Python](python.md) also cover docstrings. Ruff's `D301` rule
 reports a docstring that contains a backslash but doesn't start with `r"""`.

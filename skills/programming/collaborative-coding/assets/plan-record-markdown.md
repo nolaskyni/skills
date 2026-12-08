@@ -4,18 +4,18 @@
 
 `PROBLEM-AND-AUDIENCE`
 
-## Non-Goals
+## Non-goals
 
 - `OUT-OF-SCOPE-ITEM`
 
-## Current State
+## Current state
 
 - Implemented: `COMPLETED-WORK`
 - Verified: `CHECKS-RUN-AND-RESULTS`
 - Unverified or blocked: `REMAINING-GAPS`
 - Next: `SHORT-NEXT-STEP-OR-BLOCKER`
 
-## Inputs and Outputs
+## Inputs and outputs
 
 `DATA-FORMATS-INTERFACES-AND-EXPECTED-RESULTS`
 
@@ -37,7 +37,7 @@
 
 - [ ] `BRIEF-MILESTONE-OUTCOME`
 
-## Active Milestone: `MILESTONE-NAME`
+## Active milestone: `MILESTONE-NAME`
 
 `CURRENT-DELIVERABLE`
 
@@ -45,11 +45,11 @@
 
 `EVIDENCE-THAT-SUPPORTS-MOVING-ON`
 
-### First Action
+### First action
 
 `NEXT-SPECIFIC-ACTION-AND-WHO-TAKES-IT`
 
-## Check-Ins
+## Check-ins
 
 - Frequency: `FREQUENCY` (`SOURCE`)
 - Explain-back checks: `ON-OR-OFF` (`SOURCE`)
@@ -58,6 +58,6 @@
 
 - [ ] `POINT-TO-REVISIT` (added `YYYY-MM-DD`)
 
-## Open Questions
+## Open questions
 
 - [ ] `QUESTION` (decided by: `DECIDER`)

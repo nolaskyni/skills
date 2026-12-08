@@ -26,7 +26,7 @@ works in three modes, each with its own reference file:
 - **Assessment**: quiz the user and report what their answers demonstrate. Read
   the [assessment reference](references/assessment.md).
 
-## Choose the Mode
+## Choose the mode
 
 Choose the mode from the user's request:
 
@@ -61,7 +61,7 @@ All three modes use the same configuration.
 Keep each mode usable in the conversation without saved notes. Honor an explicit
 request not to save without changing the user's recorded saving preference.
 
-### Set Up Saving
+### Set up saving
 
 At the start of a session, resolve the configuration path using the operating
 system and actual environment values. Check the resolved path even when the user
@@ -117,7 +117,7 @@ inaccessible, report the problem. Don't silently choose another location.
 Continue without saving until the problem is resolved, and make that limitation
 clear.
 
-### Find and Update Records
+### Find and update records
 
 Within the selected directory, find and read the existing record before
 continuing: the topic record when teaching or assessing, and the path record
@@ -130,10 +130,11 @@ overwrite an unrelated file with the same name.
 Use `coding-standards` for the destination's Markdown conventions when it's
 available; otherwise, follow the existing notes' conventions. Read the selected
 template before creating a record. For Obsidian records, use the Obsidian
-template, name the file in title case with spaces, and start sections at `#`
-without a title heading or `title` property. For ordinary Markdown files, use
-the plain Markdown template. For a new ordinary Markdown record, pass the
-formatter configuration from `coding-standards` explicitly when no project
+template and use the vault's naming convention. Use sentence case with spaces
+for new note titles when the vault has no naming convention. Start sections at
+`#` and omit the title heading and `title` property. For ordinary Markdown
+files, use the plain Markdown template. For a new ordinary Markdown record, pass
+the formatter configuration from `coding-standards` explicitly when no project
 configuration applies.
 
 Preserve existing user content and structure. If the user chooses another
@@ -148,7 +149,7 @@ For the structure of a topic record, read the
 [topic records reference](references/topic-records.md). The planning reference
 describes path records.
 
-### Maintain Separate Logs
+### Maintain separate logs
 
 For new topic and path records, keep learning history in a separate log by
 default in both plain Markdown and Obsidian. Follow the user's choice or the

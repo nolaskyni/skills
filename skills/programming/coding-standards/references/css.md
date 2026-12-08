@@ -18,7 +18,7 @@ decimal point. Stylelint's automatic fixes then add a blank line between rules,
 shorten hexadecimal colors, such as `#ffffff` to `#fff`, and remove the unit
 after a 0. Leave the layout as the two tools write it.
 
-## Selectors and Names
+## Selectors and names
 
 - Name a class for what the element is or does, not for how it looks. Write
   `.error-message`, not `.red-text` or `.clear`.

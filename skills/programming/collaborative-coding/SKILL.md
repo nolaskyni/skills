@@ -7,7 +7,7 @@ description: >-
   behalf.
 ---
 
-# Collaborative Coding
+# Collaborative coding
 
 ## Overview
 
@@ -36,7 +36,7 @@ more depth, use the `tutoring` skill when it's available. If it's unavailable,
 provide the requested explanation or understanding check directly. Neither
 changes the check-ins or approval points agreed under this one.
 
-## Clarify Before Writing Code
+## Clarify before writing code
 
 Before writing code, ask about anything unclear in the purpose, inputs, outputs,
 or constraints. A request such as "Make a website for looking at analyzed data"
@@ -70,18 +70,18 @@ entire operating system or "a complete toolbox," say so. Propose splitting it
 into parts that can each be planned and reviewed on their own.
 
 When the request settles what to build, continue any work that doesn't depend on
-the remaining questions while they are unanswered. See the "Check In During
-Implementation" section for when to pause.
+the remaining questions while they are unanswered. See the "Check in during
+implementation" section for when to pause.
 
-## Agree on Check-Ins
+## Agree on check-ins
 
 Follow the check-in preferences the user has already set. Otherwise, use these
 defaults:
 
 - **Frequency**: a brief progress update at each milestone.
 - **Explain-back checks**: at some check-ins, a question that asks the user to
-  explain a component or decision in their own words. See the "Explain-Back
-  Checks" section.
+  explain a component or decision in their own words. See the "Explain-back
+  checks" section.
 
 State the defaults once, in the plan or the first check-in, so the user can
 change them. Don't wait for the user to confirm them before starting. The user
@@ -89,11 +89,11 @@ can ask for updates after each feature or file, or only when a decision is
 needed, and can turn explain-back checks off. Progress updates don't require a
 reply.
 
-If there is a plan, record the preferences under "Check-Ins," mark which are
+If there is a plan, record the preferences under "Check-ins," mark which are
 defaults and which the user chose, and carry them across sessions. Otherwise,
 keep them for the session. Let the user change them at any time.
 
-## Plan Larger Work
+## Plan larger work
 
 Write a plan before writing code when the work involves any of the following:
 
@@ -113,10 +113,10 @@ plan.
 
 After you show the plan, start work within the authorized scope, unless the user
 asked to approve the plan first. Don't treat an unanswered proposal as approval
-to change the scope. See the "Check In During Implementation" section for which
+to change the scope. See the "Check in during implementation" section for which
 decisions need a reply.
 
-### Show the Plan
+### Show the plan
 
 When first presenting a plan, show all of it if it is short enough to review
 comfortably. For a longer plan, show the goal, scope, key design decisions,
@@ -134,15 +134,15 @@ Because the relevant plan text is on screen, a question such as "Why does the
 dashboard exclude readings without timestamps?" can be answered by copying the
 "Decisions" section. Ask instead what the daily averages would show if those
 readings were assigned to the day they were loaded, or which step is most likely
-to produce silently wrong results. See the "Explain-Back Checks" section.
+to produce silently wrong results. See the "Explain-back checks" section.
 
-### Plan Template
+### Plan template
 
 Use the [Markdown plan template](assets/plan-record-markdown.md) for each plan.
 Replace each placeholder, list milestones in order, and give each a brief
-outcome. When work remains, use "Active Milestone" to describe the current
-deliverable and the evidence needed to move on. Keep "Next" in "Current State"
-to a short summary that agrees with "First Action."
+outcome. When work remains, use "Active milestone" to describe the current
+deliverable and the evidence needed to move on. Keep "Next" in "Current state"
+to a short summary that agrees with "First action."
 
 Use "Verification" for checks that apply across the plan and "Checkpoint" for
 the evidence needed at the active milestone. Naming a check does not authorize
@@ -154,17 +154,20 @@ Set each `STATUS` to `approved` for a choice the user made or confirmed, or
 `default` for a choice you made within the authorized scope. Set each `SOURCE`
 to `user` or `default` in the same way.
 
-### Keep the Plan Current
+### Keep the plan current
+
+When updating an existing plan, match sections by meaning and reuse the headings
+already there.
 
 When the implementation departs from the plan, update the plan in the same
 change and tell the user. A plan that no longer describes the code is itself
 inaccurate.
 
-Keep the "Current State" section a snapshot of where the work stands, in a few
+Keep the "Current state" section a snapshot of where the work stands, in a few
 lines for each item. Rewrite it at each update instead of adding to it. Record
 choices in the "Decisions" section and the procedures for important checks in
 the "Verification" section, and keep only their latest outcomes in "Current
-State"; the repository's history records the rest.
+state"; the repository's history records the rest.
 
 When the work in a plan is finished, update its final state and retain it.
 Follow any retention instructions the user has already given; delete it only
@@ -174,9 +177,9 @@ The plan carries context across sessions. When failed attempts have filled a
 session with conflicting context, suggest starting a new session from the plan.
 First add whatever was missing from the plan that caused the confusion.
 
-### Resume Across Sessions
+### Resume across sessions
 
-Before ending a session, update the plan's "Current State" section with what was
+Before ending a session, update the plan's "Current state" section with what was
 implemented, what was verified, what remains unverified or blocked, and the next
 authorized step. Record the commands or procedures used for important checks and
 their outcomes. Distinguish completed implementation from verified behavior.
@@ -189,7 +192,7 @@ code and working-tree changes before editing, and preserve the user's changes.
 Code establishes what is implemented, not what the user authorized.
 
 Record the recovered state in a plan if the work meets the criteria in the "Plan
-Larger Work" section. Mark unresolved decisions separately, and ask only for
+larger work" section. Mark unresolved decisions separately, and ask only for
 missing information that affects the next step. Continue work supported by
 existing authorization while those questions remain open.
 
@@ -199,9 +202,9 @@ when later changes might invalidate it.
 
 Briefly state where the work stands and what you will do next. Continue within
 existing authorization, and ask only about unresolved choices that require the
-user's decision under the "Decide Whether to Ask" section.
+user's decision under the "Decide whether to ask" section.
 
-## Check In During Implementation
+## Check in during implementation
 
 Work in batches small enough for the user to follow, and check in at the agreed
 frequency. Ask for a reply only when a decision belongs to the user.
@@ -209,7 +212,7 @@ frequency. Ask for a reply only when a decision belongs to the user.
 If the user edited code since your last check-in, read their changes before
 continuing. Don't overwrite or undo them without asking.
 
-### Decide Whether to Ask
+### Decide whether to ask
 
 Sort each choice you make during implementation into one of these cases:
 
@@ -234,7 +237,7 @@ Sort each choice you make during implementation into one of these cases:
 Don't reopen a choice the user approved unless new evidence materially changes
 it.
 
-### Write the Check-In
+### Write the check-in
 
 Keep each check-in short. If it needs a decision, state the decision in one line
 at the top under the label "Decision needed," then use this structure, leaving
@@ -272,7 +275,7 @@ those readings affects the interpretation of results.
 If the user answers an unrelated question or requests another layout change,
 continue that work without treating the missing-timestamp policy as approved.
 
-### Explain-Back Checks
+### Explain-back checks
 
 Unless the user turned them off, end some check-ins, and every newly shown or
 substantially revised plan, with questions that ask the user to explain a
@@ -284,9 +287,9 @@ work. If the user leaves one unanswered or moves on to another request, follow
 their direction without repeating the question as a prerequisite. If an answer
 reveals a misunderstanding, explain the correction and continue. Pause dependent
 work only if the exchange exposes an unresolved choice that requires the user's
-decision under the "Decide Whether to Ask" section.
+decision under the "Decide whether to ask" section.
 
-#### Choose How Many to Ask
+#### Choose how many to ask
 
 Ask one or two questions in a check-in, and one to three after a plan. Aim them
 at the parts that matter most for correctness or that changed the most. Skip
@@ -294,7 +297,7 @@ check-ins that touched only routine or low-risk code, because the user starts to
 skim frequent questions about minor work. Don't ask about syntax or the details
 of individual lines.
 
-#### Choose What to Ask
+#### Choose what to ask
 
 Rotate across the three things the user must be able to explain (what, why, and
 how), using these forms:
@@ -309,7 +312,7 @@ how), using these forms:
 - **Find the risk**: name the step most likely to give silently wrong results,
   or the test that would catch a mistake there.
 
-#### Ask Specifically and Hold Back Hints
+#### Ask specifically and hold back hints
 
 A vague question leaves the user unsure where to start, and a hint given up
 front turns recall into lookup. Handle the two separately:
@@ -333,7 +336,7 @@ For example:
 **If stuck**: See the "Decisions" section of `plans/sensor-dashboard.md`, or `src/loader.py:42`.
 ```
 
-#### Give Feedback
+#### Give feedback
 
 After the user answers, say specifically what they got right, correct the
 specific gap or misconception, and point to the code, test, or plan section that
@@ -341,14 +344,14 @@ settles it. Don't give a vague verdict, such as "close" or "not quite," followed
 by only the correct answer. If the misunderstanding came from an unclear
 explanation or question of yours, say so and correct it.
 
-#### Revisit Weak Points
+#### Revisit weak points
 
 When the user struggled with a point, ask about it again in a different form a
 few check-ins later or early in the next session. Add the point to the "Revisit"
 list in the plan, and check it off after the user explains it correctly. If
 there is no plan, keep the list in the session.
 
-## Keep Results Trustworthy
+## Keep results trustworthy
 
 The user relies on your tests and reports instead of reading every line, so both
 must be accurate.
@@ -378,7 +381,7 @@ For code and reports, follow these rules:
 - Make improvements one aspect at a time, such as performance or readability,
   and check each against the tests before starting the next.
 
-## Final Check
+## Final check
 
 Before ending a turn that changed code, confirm that the user can answer these
 questions from your check-ins and the plan, if there is one:

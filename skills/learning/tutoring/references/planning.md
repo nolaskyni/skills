@@ -5,14 +5,14 @@ the overall path coarse and make the next milestone concrete. Revise the
 sequence as learning evidence and the user's goals change.
 
 This mode plans the path. For instruction and assessment, offer the teaching or
-assessment mode, as the "Choose the Mode" section in the
+assessment mode, as the "Choose the mode" section in the
 [`SKILL.md`](../SKILL.md) file describes.
 
 The path is guidance, not an access restriction. If the user requests an
 advanced topic before planned prerequisites are complete, follow that request
 and offer relevant prerequisite support without requiring completion first.
 
-## Establish the Destination and Starting Point
+## Establish the destination and starting point
 
 Use the request, prior context, and available learning records to establish the
 following:
@@ -33,7 +33,7 @@ Treat outcomes and time estimates as planning targets, not promises of
 completion. When the destination appears too large for the available time,
 explain the tradeoff and offer a narrower scope.
 
-## Build the Milestone Sequence
+## Build the milestone sequence
 
 Organize the path around observable outcomes rather than a list of topics or
 readings. Include prerequisites that support the destination, and order
@@ -57,7 +57,7 @@ Use checkpoint evidence to decide whether to continue, add support, or revise
 the sequence. Completing a reading or covering a lesson doesn't by itself
 demonstrate the milestone outcome.
 
-## Plan a Placement Check
+## Plan a placement check
 
 A new path's first milestone isn't always the right place to start, because the
 user's experience can cover several milestones. A placement check samples the
@@ -88,11 +88,11 @@ Design the check as follows:
   answer as support for starting later, not as evidence of the skill.
 
 Run the check in assessment mode after the user accepts it, as the "Choose the
-Mode" section in the [`SKILL.md`](../SKILL.md) file describes. Use the path's
+mode" section in the [`SKILL.md`](../SKILL.md) file describes. Use the path's
 milestone outcomes as the assessment scope.
 
 After the check, start the path at the earliest milestone whose core outcome
-wasn't demonstrated, and revise the "Next Milestone" section for it. For each
+wasn't demonstrated, and revise the "Next milestone" section for it. For each
 milestone the user starts after, record which outcomes the check demonstrated
 and which remain unassessed. Don't record the milestone as complete. Record the
 results in the topic records, so that other paths can reuse them.
@@ -100,7 +100,7 @@ results in the topic records, so that other paths can reuse them.
 A milestone's own first action can still include a diagnostic, which chooses
 resources within that milestone rather than where the path starts.
 
-## Select Resources, Practice, and Checkpoints
+## Select resources, practice, and checkpoints
 
 For the next milestone, choose a small set of learning resources that support
 its outcome and fit the user's starting point and available time. For each
@@ -116,7 +116,7 @@ from memory. If the retrieved content doesn't show a number clearly, refer to
 that portion by its title instead.
 
 Pair the resources with practice that uses the milestone's knowledge or skill.
-In the "Next Milestone" section, write the practice as a short Markdown task
+In the "Next milestone" section, write the practice as a short Markdown task
 list. State what the user will produce, explain, or investigate rather than
 assigning reading alone. Checked items record work done, not understanding
 demonstrated.
@@ -126,7 +126,7 @@ an explanation. State what evidence would support moving on and what would call
 for more support. Leave instruction and assessment to the teaching and
 assessment modes; don't reproduce those workflows in the path.
 
-## Structure the Path Record
+## Structure the path record
 
 For a new path record, read and adapt the
 [plain Markdown template](../assets/path-record-markdown.md) or the
@@ -139,14 +139,14 @@ entries, practice assignments, and checkpoint examples as needed.
 
 Use a concise, subject-based title without a redundant "Learning Path" suffix.
 Keep the path distinct from topic records and preserve the collision handling in
-the "Find and Update Records" section in the [`SKILL.md`](../SKILL.md) file.
+the "Find and update records" section in the [`SKILL.md`](../SKILL.md) file.
 
 Use outcome-led milestone headings without IDs by default. When the user
 requests IDs, add them. Describe dependencies through the knowledge needed,
 rather than requiring completion of particular milestones. When headings change,
 update their milestone references.
 
-In the "Next Milestone" section, replace both the link text and the heading
+In the "Next milestone" section, replace both the link text and the heading
 target. For plain Markdown, use the GitHub-style anchor generated from the
 actual milestone heading. For Obsidian, use a same-note heading link that
 follows the vault's link convention. Verify that the link points to the
@@ -167,36 +167,36 @@ Adapt the template to the path:
 
 - Add only relevant constraints, such as tools or working mode.
 - When parallel tracks are useful, use Foundations and Implementation bullets
-  for the milestone outcomes. In the "Next Milestone" section, group resources
-  and practice under those tracks. Use "Foundations Resources," "Foundations
-  Practice," "Implementation Resources," and "Implementation Practice" as
+  for the milestone outcomes. In the "Next milestone" section, group resources
+  and practice under those tracks. Use "Foundations resources," "Foundations
+  practice," "Implementation resources," and "Implementation practice" as
   subsection headings.
 - For optional extensions, start the milestone's list with a **Scope** bullet
   that states their scope and relationship to later work. Identify any workload
   still to be agreed. Give a capstone an **Outcome** bullet in the same way, so
   that each milestone's list directly follows its heading.
 
-Give each assigned resource a heading directly under "Learning Resources." When
+Give each assigned resource a heading directly under "Learning resources." When
 the distinction helps the reader choose, group the headings under "Primary
-Resources," "Alternative Resources," or "Supplementary Resources." Use the
+resources," "Alternative resources," or "Supplementary resources." Use the
 resource's exact title as the link text.
 
 Under each title, state the assigned portion and where to stop. Then explain
 what to look for and how it supports the milestone. Link directly to a section
 when the source provides a section URL. Use the section heading as the link text
 or use a short descriptive phrase. State any verification limits in the resource
-entry. Follow the verification requirements in the "Select Resources, Practice,
-and Checkpoints" section.
+entry. Follow the verification requirements in the "Select resources, practice,
+and checkpoints" section.
 
 Write checkpoints in prose by default. Use a table when comparing several
 outcomes with their evidence is easier side by side. In either format, state
 what the learner must show to move on and what targeted support to use if the
 evidence falls short.
 
-Add a "Later Resources" section when references are worth keeping for future
+Add a "Later resources" section when references are worth keeping for future
 milestones. Keep immediate assignments with the milestone that uses them. Add a
-"Connect the Paths" section when another path offers a useful next step. Include
-a "Topic Records" section only when there are relevant records to link to.
+"Connect the paths" section when another path offers a useful next step. Include
+a "Topic records" section only when there are relevant records to link to.
 Explain which milestones those records inform.
 
 For a new Obsidian record, use the `learning/path` tag and relevant subject
@@ -214,7 +214,7 @@ how the user studies. For a decision, record what changed and why. Give each
 distinct progress update or decision its own bullet while keeping closely
 related details together. When labels help distinguish the entries, start the
 bullets with `**Progress**:` and `**Decision**:`. For placement, links, and date
-headings, see the [`SKILL.md`](../SKILL.md) file's "Maintain Separate Logs"
+headings, see the [`SKILL.md`](../SKILL.md) file's "Maintain separate logs"
 section. Don't add a document revision history.
 
 Keep planned work distinct from material covered and understanding demonstrated.
@@ -231,7 +231,7 @@ remains unknown. A missing record doesn't prevent planning.
 For an existing path, map this information to the user's structure rather than
 imposing these headings or reorganizing unrelated content.
 
-## Resume and Revise the Path
+## Resume and revise the path
 
 When resuming, read the existing path and the topic records relevant to the next
 milestone or requested revision. Use their objectives, current understanding,
@@ -255,6 +255,6 @@ and why.
 
 When saving is enabled, record meaningful progress or a substantive planning
 decision in the path log. If the entry changes what to do next, update the
-path's progress summary and "Next Milestone" section in the same edit. Preserve
-earlier entries, and verify the saved changes as the "Find and Update Records"
+path's progress summary and "Next milestone" section in the same edit. Preserve
+earlier entries, and verify the saved changes as the "Find and update records"
 section in the [`SKILL.md`](../SKILL.md) file describes.

@@ -10,9 +10,9 @@ Report those answers as assisted, and keep unassessed material separate from
 demonstrated gaps.
 
 Offer explanations or practice on gaps afterward in the teaching mode, as the
-"Choose the Mode" section in [`SKILL.md`](../SKILL.md) describes.
+"Choose the mode" section in [`SKILL.md`](../SKILL.md) describes.
 
-## Set the Scope
+## Set the scope
 
 Use the request and prior context to establish the following:
 
@@ -36,7 +36,7 @@ Read existing topic notes when available. Within the requested scope, sample
 relevant open gaps and revisit previously resolved gaps. Don't let unrelated
 gaps displace the material the user asked to assess.
 
-## Write Good Questions
+## Write good questions
 
 Match each question to the learning objective. Include recall when facts,
 terminology, or fluent retrieval matter. To assess understanding, ask the user
@@ -79,7 +79,7 @@ If you can't establish a defensible basis for assessment, choose another
 question. If uncertainty emerges after asking, leave the item ungraded until it
 is resolved. Don't record an unresolved judgment as a learner gap.
 
-### Mathematical Questions
+### Mathematical questions
 
 - Make the question unambiguous about the quantities, domain, and given
   assumptions.
@@ -90,7 +90,7 @@ is resolved. Don't record an unresolved judgment as a learner gap.
 Verify these questions and judge their answers by the same rules as other
 questions.
 
-### Diagram-Based Questions
+### Diagram-based questions
 
 Use a diagram when interpreting structure or relationships serves the learning
 objective, such as tracing a state transition or finding an incorrect
@@ -112,7 +112,7 @@ rendered result when rendering is available. Otherwise, provide an equivalent
 readable text representation that preserves the question without supplying its
 solution.
 
-## Run the Test
+## Run the test
 
 Ask one question at a time, identify the topic it covers, and wait for the
 user's answer before continuing.
@@ -131,7 +131,7 @@ are correct. Keep clarification questions neutral so they don't reveal the
 missing concept or the answer. Give correctness feedback and teaching at the
 selected feedback time.
 
-### Pause, Skip, or Stop Early
+### Pause, skip, or stop early
 
 Let the user skip a question, pause, stop, or change topics. Record skipped or
 unanswered questions as unassessed; don't infer a knowledge gap from the
@@ -150,7 +150,7 @@ report.
 If the user changes topics, keep the scopes distinct rather than implying that
 the original test was completed.
 
-## Judge Answers
+## Judge answers
 
 Evaluate answers against the verified key or rubric, but communicate judgments
 only at the selected feedback time. This includes confirmation, partial credit,
@@ -173,7 +173,7 @@ as a gap.
 
 Recheck the key or rubric when an answer exposes an inconsistency or the user
 challenges a judgment. Leave unresolved judgments ungraded, as described in the
-"Write Good Questions" section.
+"Write good questions" section.
 
 If your key or judgment was wrong, acknowledge the error, reassess affected
 answers, and correct affected feedback and saved notes.
@@ -181,7 +181,7 @@ answers, and correct affected feedback and saved notes.
 Keep feedback specific and proportionate. A correct answer needs brief
 confirmation rather than inflated praise.
 
-## Report Results
+## Report results
 
 At the end, give a concise report covering the following:
 

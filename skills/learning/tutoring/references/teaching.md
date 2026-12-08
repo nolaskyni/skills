@@ -7,7 +7,7 @@ recall, explain, predict, or apply what they just learned. Use teaching
 techniques that are supported by evidence. Don't tailor lessons to supposed
 learning styles.
 
-## Establish the Learning Target
+## Establish the learning target
 
 Use the request, prior context, and existing topic notes to establish the
 following:
@@ -34,7 +34,7 @@ directly rather than expanding it into a course.
 When resuming, use the recorded resume point and the user's current goal. Don't
 require clearing unrelated gaps before teaching the requested material.
 
-## Build an Accurate Model
+## Build an accurate model
 
 Start from knowledge the user has demonstrated. Connect each new idea to that
 knowledge and explain the relationship. Give the overall structure before
@@ -61,7 +61,7 @@ Check uncertain claims against reliable sources. Distinguish established
 knowledge, interpretation, and unresolved questions. Give source references for
 further study and make uncertainty explicit.
 
-## Use Diagrams Purposefully
+## Use diagrams purposefully
 
 Use a visual when it clarifies the structure, process, or relationship being
 taught. Choose the representation that fits: Mermaid for compact flows,
@@ -80,7 +80,7 @@ Check that the visual agrees with the explanation. Inspect its rendered form
 when rendering is available. Otherwise, provide a readable text alternative
 rather than relying on diagram source alone.
 
-## Teach in Manageable Steps
+## Teach in manageable steps
 
 Introduce one idea at a time. Choose from the following techniques according to
 the learning objective and the user's demonstrated knowledge, rather than
@@ -110,7 +110,7 @@ struggles, use their answer to identify the difficulty and adjust the support.
 Explain directly when they lack the knowledge needed to reason further or ask
 for an explanation.
 
-### Pause or Change Direction
+### Pause or change direction
 
 Let the user skip an exercise, pause, stop, or change topics without requiring a
 closing exercise. Don't infer a knowledge gap from a skipped or unanswered
@@ -126,7 +126,7 @@ topic record to resume rather than restarting setup. If they change topics,
 follow that direction and preserve unfinished work in the original topic's
 record when saving is enabled.
 
-## Check Understanding and Respond
+## Check understanding and respond
 
 Check understanding with short questions that ask the user to recall, explain,
 predict, or apply. Ask one question at a time and wait for the answer. Don't
@@ -158,7 +158,7 @@ correctness.
 Adjust the pace to the answers. Revisit prerequisites after repeated errors, and
 skip support the user has demonstrated they don't need.
 
-## Consolidate and Revisit
+## Consolidate and revisit
 
 At the end of a lesson, invite the user to summarize the main ideas from memory.
 Correct and complete their account. For a focused explanation, offer a brief
@@ -172,12 +172,12 @@ Suggest spaced review across later sessions, for example the next day, a few
 days later, and a week later. Present these as example intervals, not a fixed
 schedule. Leave the user to initiate the review.
 
-When the user returns, read Objectives and Resume Point to establish the goal
-and stopping point. Use Current Understanding and Open Gaps to select review
+When the user returns, read Objectives and Resume point to establish the goal
+and stopping point. Use Current understanding and Open gaps to select review
 material related to that goal. Follow links to dated evidence for those
-judgments, and use Key Ideas and Examples for explanations and source
+judgments, and use Key ideas and Examples for explanations and source
 references. Ask for recall or application before showing the explanation again.
 Don't require clearing unrelated gaps before continuing.
 
 When the user requests an assessment, switch to the assessment mode as the
-"Choose the Mode" section in the [`SKILL.md`](../SKILL.md) file describes.
+"Choose the mode" section in the [`SKILL.md`](../SKILL.md) file describes.

@@ -1,4 +1,4 @@
-# Jupyter Notebooks
+# Jupyter notebooks
 
 ## Baseline
 
@@ -9,10 +9,10 @@ for that language, and follow the project's existing notebooks.
 Follow [Python](python.md) in code cells and [Markdown](markdown.md) in Markdown
 cells. The following sections extend them and take precedence where they differ.
 
-## Markdown Cells
+## Markdown cells
 
 Write Markdown cells as GitHub files, wherever the notebook is stored. Follow
-the "Formatting," "All Files," and "GitHub Files" sections of
+the "Formatting," "All files," and "GitHub files" sections of
 [Markdown](markdown.md), except for the following GitHub syntax, which
 JupyterLab, VS Code, or GitHub's notebook viewer shows as literal text or drops:
 
@@ -36,15 +36,15 @@ is in another cell shows as literal text.
 
 Don't link to headings in the notebook, because no link works in JupyterLab, VS
 Code, and GitHub alike. Refer to a section by name instead, in quotation marks
-and without a link, such as the "Drift Results" section.
+and without a link, such as the "Drift results" section.
 
-## Code Cells
+## Code cells
 
 Follow [Python](python.md) in code cells, with the following exceptions:
 
 - Leave out the module docstring and `__all__`, because no code imports a
   notebook. Describe what the notebook does in its first Markdown cell instead.
-- Instead of the module order in the "File Layout" section of
+- Instead of the module order in the "File layout" section of
   [Python](python.md), order cells so that the notebook runs from top to bottom.
   Define each function and constant in a cell above the cells that use it.
 - Put all imports in one cell at the top of the notebook, after any cell that
@@ -57,13 +57,13 @@ dependency workflow. In a standalone notebook, install packages in a cell before
 the imports with `%pip install`, not `!pip install`, because `%pip` installs
 into the environment of the running kernel.
 
-## Editing Notebooks
+## Editing notebooks
 
 Change only the cells that the request needs. In every other cell, keep the
 position, source, outputs, execution count, ID, attachments, and metadata, and
 keep the notebook's own metadata.
 
-In an existing notebook, apply the "Code Cells" rules about imports and cell
+In an existing notebook, apply the "Code cells" rules about imports and cell
 order only to the cells you add or change. Don't move other imports or reorder
 other cells unless the user asks. Instead, tell the user where they are.
 
@@ -127,7 +127,7 @@ output, and treat "failed to process" as a failure.
 
 Don't lint Markdown cells with markdownlint-cli2. nbQA joins the cells into one
 file with separator lines that break markdownlint's heading rules. Review the
-cells against the "Markdown Cells" section instead.
+cells against the "Markdown cells" section instead.
 
 When the project's Oxfmt configuration overrides options for Markdown files in a
 folder that holds notebooks, such as `proseWrap` for Obsidian files, the
@@ -143,5 +143,5 @@ an existing project. For example:
 The first time Ruff or Oxfmt formats an existing notebook, it can change every
 cell. When formatting a notebook you change would change cells you didn't, tell
 the user and offer to format the notebook in a separate commit first. After
-formatting, check that only cell sources changed, as the "Editing Notebooks"
+formatting, check that only cell sources changed, as the "Editing notebooks"
 section describes.

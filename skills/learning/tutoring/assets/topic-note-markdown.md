@@ -4,7 +4,7 @@
 
 - `LEARNING-OBJECTIVE`
 
-## Key Ideas
+## Key ideas
 
 `CONCEPTS-DEFINITIONS-AND-ASSUMPTIONS`
 
@@ -14,18 +14,18 @@
 
 `WORKED-EXAMPLE-AND-EXPLANATION`
 
-## Current Understanding
+## Current understanding
 
 | Outcome                     | Assessment                                    | Evidence                                                                 |
 | --------------------------- | --------------------------------------------- | ------------------------------------------------------------------------ |
 | `SPECIFIC-LEARNING-OUTCOME` | `INDEPENDENT-ASSISTED-UNASSESSED-OR-UNGRADED` | `EVIDENCE-DATE-AND-SESSION-REFERENCE-OR-REASON-NOT-ASSESSED-OR-UNGRADED` |
 
-## Open Gaps
+## Open gaps
 
 - [ ] `GAP-OR-MISCONCEPTION`
 
   Found: `YYYY-MM-DD`. Evidence: `SESSION-REFERENCE`.
 
-## Resume Point
+## Resume point
 
 `STOPPING-POINT-AND-NEXT-STEP`

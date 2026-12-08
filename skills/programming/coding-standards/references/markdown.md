@@ -45,7 +45,7 @@ syntax, such as links to other notes, to GitHub Flavored Markdown.
 
 The three flavors parse some syntax differently, and each shows the others'
 extensions as literal text or renders them differently. Follow the rules in the
-"All Files" section so that every flavor reads a file the same way, and use a
+"All files" section so that every flavor reads a file the same way, and use a
 flavor's own extensions only in files of that flavor.
 
 ## Formatting
@@ -71,9 +71,9 @@ written, such as a chat message or a pull request description.
 Oxfmt formats JSON and JSONC code blocks too. Put a `<!-- prettier-ignore -->`
 comment before a ` ```jsonc ` block that spans several lines, because Oxfmt adds
 trailing commas to it, and before an example of a VS Code file, which keeps VS
-Code's layout, as the "VS Code Files" section of [JSON](json.md) describes.
+Code's layout, as the "VS Code files" section of [JSON](json.md) describes.
 
-## All Files
+## All files
 
 The following sections apply to GitHub, Pandoc, and Obsidian files.
 
@@ -85,11 +85,9 @@ block quote that directly follows a line of text as part of that paragraph.
 
 ### Headings
 
-Write headings in title case, following the rules in the "Headings and Page
-Structure" section of the `technical-writing-guidelines` skill when it is
-available. Otherwise, capitalize the first and last words and other major words;
-lowercase articles, coordinating conjunctions, and short prepositions. Preserve
-the spelling of names and code.
+Write headings in sentence case. Capitalize the first word and preserve the
+casing of proper names, acronyms, and code identifiers. Follow the "Headings and
+page structure" section of `technical-writing-guidelines` when available.
 
 ### Lists
 
@@ -107,7 +105,7 @@ the spelling of names and code.
   `[ruff.toml](../assets/python/ruff.toml)`, instead of the guide's paths from
   the repository root. GitHub resolves such paths from the file, and absolute
   links can break in clones. In an Obsidian file, link to a note in the vault as
-  the "Links and Embeds" section describes instead.
+  the "Links and embeds" section describes instead.
 - Write a URL that is shown as itself in angle brackets, such as
   `<https://example.com>`, instead of the guide's bare URLs. GitHub and Pandoc
   render it as a link without the brackets, but Pandoc doesn't link a bare URL
@@ -134,7 +132,7 @@ the following elements, which do what Markdown can't:
   </picture>
   ```
 
-### Math and Strikethrough
+### Math and strikethrough
 
 GitHub, Pandoc, and Obsidian support the following syntax:
 
@@ -142,9 +140,9 @@ GitHub, Pandoc, and Obsidian support the following syntax:
   ` ```math ` blocks, which only some renderers support.
 - Write strikethrough with `~~`. A single `~` marks a subscript in Pandoc.
 
-## GitHub Files
+## GitHub files
 
-### README Files
+### README files
 
 For a new project or package `README.md` file, or a README the user asks you to
 reorganize, follow the README structure and template rules in
@@ -154,7 +152,7 @@ and tooling.
 
 If `technical-writing-guidelines` isn't available, keep the README focused on
 the project's purpose, status, setup, usage, support, and relevant links. Omit
-sections that don't apply. Add an "AI Usage" section only when the user requests
+sections that don't apply. Add an "AI usage" section only when the user requests
 it, the project already discloses AI involvement, or a policy requires it.
 
 For other GitHub-specific Markdown, follow these rules:
@@ -169,11 +167,11 @@ For other GitHub-specific Markdown, follow these rules:
 - Don't wrap Markdown that you write into a pull request description or a
   comment on GitHub, because GitHub shows each line break there.
 
-## Pandoc Files
+## Pandoc files
 
 The following sections apply only to Pandoc files.
 
-### Document Structure
+### Document structure
 
 Put the title, the author, the date as `YYYY-MM-DD`, and the bibliography in the
 YAML metadata block at the top of the file. Start sections at `#`, because the
@@ -194,7 +192,7 @@ Oxfmt puts blank lines around an equation that spans several lines, which ends
 the paragraph before it. When a label follows a closing `$$` on its own line,
 Oxfmt and markdownlint also treat the rest of the file as math.
 
-### Cross-References
+### Cross-references
 
 Label figures, tables, equations, and sections for pandoc-crossref as follows:
 
@@ -212,7 +210,7 @@ Cite only entries in the project's bibliography, by their exact keys, such as
 `[@hansen2019, p. 104]` or `@moreau2021`. When a source is missing, ask the user
 instead of adding an entry or inventing a key.
 
-### Figures, Tables, and Notes
+### Figures, tables, and notes
 
 - Write a figure as `![<caption>](<image-path>){#fig:<name>}`.
 - Put a table's caption after the table, as `: <caption> {#tbl:<name>}`.
@@ -234,7 +232,7 @@ and the primes in `5′10″`.
 Put command-line flags in backticks, because outside code `smart` turns the `--`
 in `--fix` into an en dash.
 
-## Obsidian Files
+## Obsidian files
 
 The following sections apply only to Obsidian files. For syntax that they don't
 describe, use the `obsidian-markdown` skill when it's available, or otherwise
@@ -243,7 +241,7 @@ links to. Where the two differ, follow these sections.
 
 [obsidian-markdown]: https://obsidian.md/help/obsidian-flavored-markdown
 
-### Note Structure
+### Note structure
 
 Obsidian shows a note's file name as its title, so don't start a note with a
 title heading or add a `title` property. Start sections at `#`.
@@ -253,12 +251,11 @@ each tag without `#`. Use lowercase kebab-case for each segment, such as
 `field-work`. For nested tags, separate segments with `/`, such as
 `learning/path`.
 
-Name a note by its title, with spaces and in title case, such as
-`Drift Correction.md`, instead of in `kebab-case`, because Obsidian shows the
-file name as the note's title and uses it in wikilinks. Follow the vault's
-existing names when they differ.
+Use the vault's existing naming convention. Otherwise, name a note by its title
+in sentence case with spaces, as in the `Drift correction.md` file. Obsidian
+displays the file name as the note's title.
 
-### Links and Embeds
+### Links and embeds
 
 - Link to a note in the vault with a wikilink, such as `[[Field Log]]` or
   `[[Field Log#Day 2|the second day]]`, because Obsidian updates wikilinks when
@@ -277,11 +274,11 @@ existing names when they differ.
 
 Use a callout, such as `> [!warning]`, only for something the reader must not
 miss, and never put two callouts in a row. Use any of Obsidian's callout types,
-written in lowercase, as Obsidian's help writes them. Write a callout's title in
-title case, as in a heading. Fold a callout that holds extra detail so that it
-starts collapsed, as in `> [!faq]- <title>`.
+written in lowercase, as Obsidian's help writes them. Use sentence case for
+callout titles. Fold a callout that holds extra detail so that it starts
+collapsed, as in `> [!faq]- <title>`.
 
-### Comments, Footnotes, and Tasks
+### Comments, footnotes, and tasks
 
 - Write comments with `%%`.
 - Write footnotes as `[^<label>]`, not as `^[<note>]`, which Obsidian shows only

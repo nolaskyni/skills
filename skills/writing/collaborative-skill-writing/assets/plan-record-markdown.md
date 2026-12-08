@@ -4,11 +4,11 @@
 
 `BEHAVIOR-THE-SKILL-CHANGES-AND-FOR-WHOM`
 
-## Non-Goals
+## Non-goals
 
 - `OUT-OF-SCOPE-ITEM`
 
-## Current State
+## Current state
 
 - Drafted: `SECTIONS-SHOWN-BUT-NOT-APPROVED`
 - Approved: `SECTIONS-APPROVED-BUT-NOT-WRITTEN`
@@ -22,7 +22,7 @@
 - Must trigger: `REQUEST`
 - Must not trigger: `SIMILAR-REQUEST`
 
-## Related Skills
+## Related skills
 
 - `RELATED-SKILL`: `RELATIONSHIP`
 
@@ -49,7 +49,7 @@
 
 - [ ] `BRIEF-MILESTONE-OUTCOME`
 
-## Active Milestone: `MILESTONE-NAME`
+## Active milestone: `MILESTONE-NAME`
 
 `CURRENT-DELIVERABLE`
 
@@ -57,11 +57,11 @@
 
 `EVIDENCE-THAT-SUPPORTS-MOVING-ON`
 
-### First Action
+### First action
 
 `NEXT-SPECIFIC-ACTION-AND-WHO-TAKES-IT`
 
-## Check-Ins
+## Check-ins
 
 - Draft size: `SIZE` (`SOURCE`)
 - Frequency: `FREQUENCY` (`SOURCE`)
@@ -71,6 +71,6 @@
 
 - [ ] `POINT-TO-REVISIT` (added `YYYY-MM-DD`)
 
-## Open Questions
+## Open questions
 
 - [ ] `QUESTION` (decided by: `DECIDER`)

@@ -1,4 +1,4 @@
-# Agent Co-Author Information
+# Agent co-author information
 
 ## Overview
 
@@ -7,7 +7,7 @@ the model that made the changes is known, you can use it in place of the listed
 name; keep the listed email address. Omit trailers for unlisted agent products;
 don't invent an identity.
 
-## Agent Identities
+## Agent identities
 
 | Agent product | Name             | Email address                 |
 | ------------- | ---------------- | ----------------------------- |

@@ -19,7 +19,7 @@ states every rule itself. When it leaves a style question unanswered:
 
 The "Neovim" section applies to files that Neovim loads, such as a configuration
 in `~/.config/nvim` or a plugin's `lua/` and `plugin/` folders. The "Pandoc
-Filters" section applies to files that Pandoc runs with `--lua-filter`. The
+filters" section applies to files that Pandoc runs with `--lua-filter`. The
 other sections apply to every Lua file, including configurations for other
 programs, such as Hammerspoon and WezTerm.
 
@@ -69,7 +69,7 @@ return M
   `user_options` rather than `opts`. Outside Neovim, don't use these
   abbreviations.
 
-## Comments and Documentation
+## Comments and documentation
 
 Write LuaCATS annotations, which Lua Language Server reads to check types, for
 each function that a module returns and for each options table. Start a
@@ -183,7 +183,7 @@ function M.setup(user_options)
 end
 ```
 
-## Pandoc Filters
+## Pandoc filters
 
 - Return the filter table at the end of the file. When one pass must finish
   before the next starts, such as reading the metadata before changing elements,

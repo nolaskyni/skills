@@ -65,12 +65,12 @@ summary = """\
   campus heat study."""
 ```
 
-### Enum Values
+### Enum values
 
 Write enum values with more than one word in `kebab-case`, so that they match
 the keys, as in `status = "under-maintenance"`.
 
-### Dates and Times
+### Dates and times
 
 - Write dates and times as TOML values, without quotes, so that a parser returns
   a date or time instead of a string. `tomllib` returns a time-zone-aware

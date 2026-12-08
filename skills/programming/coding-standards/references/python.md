@@ -12,7 +12,7 @@ Wrap docstrings at 75 characters, as the numpydoc guide asks, and comments at 72
 characters, as PEP 8 asks. `ruff format` doesn't rewrap docstrings or comments,
 so wrap them yourself.
 
-## File Layout
+## File layout
 
 PEP 8 covers the module docstring, module-level dunder names, and imports. After
 the imports, order a module as follows:
@@ -43,7 +43,7 @@ PEP 8 covers where imports go and how they are grouped and ordered. In addition:
   such as `import numpy as np`. Ruff checks them with rule `ICN001`. These
   aliases are exceptions to the naming rules.
 
-## Comments and Documentation
+## Comments and documentation
 
 Write docstrings exactly as the
 [numpydoc style guide](https://numpydoc.readthedocs.io/en/latest/format.html)
@@ -77,7 +77,7 @@ The guide doesn't say which objects need a docstring, so follow these rules:
   after its `def` line.
 - Test functions need no docstring. Name each test for the behavior it checks.
 
-## Python Version
+## Python version
 
 Choose the minimum Python version by how the code is used:
 
@@ -92,7 +92,7 @@ Choose the minimum Python version by how the code is used:
 When a script grows into a package that others install, switch it to SPEC 0. Do
 not change a project's minimum or pinned Python version without asking the user.
 
-## Type Hints
+## Type hints
 
 - Annotate every parameter and return value of every function and method,
   including private ones. Write `-> None` for a function that returns nothing.
@@ -115,7 +115,7 @@ not change a project's minimum or pinned Python version without asking the user.
   version is 3.14 or later, put a forward reference in quotes, such as
   `"Spectrum"`.
 
-## Function Signatures
+## Function signatures
 
 - Make the main data inputs, usually one or two, positional. Make every option,
   meaning a parameter that changes how the function works rather than what it

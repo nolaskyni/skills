@@ -7,23 +7,23 @@ tags:
 
 `WHAT-YOU-WANT-TO-UNDERSTAND-OR-DO`
 
-# Starting Point and Constraints
+# Starting point and constraints
 
 `RELEVANT-BACKGROUND-AND-CONSTRAINTS-DISTINGUISHING-SELF-REPORT-FROM-DEMONSTRATED-EVIDENCE`
 
 # Milestones
 
-The sequence is provisional. Detailed practice and resources appear in the "Next Milestone" section.
+The sequence is provisional. Detailed practice and resources appear in the "Next milestone" section.
 
 ## `OUTCOME-LED-MILESTONE-TITLE`
 
 `WHAT-YOU-AIM-TO-EXPLAIN-OR-DO-AND-WHAT-YOU-NEED-TO-KNOW-FIRST`
 
-# Next Milestone
+# Next milestone
 
 Start with [[#OUTCOME-LED-MILESTONE-TITLE]]. `IMMEDIATE-WORK-AND-ESTIMATED-STUDY-TIME`
 
-## Learning Resources
+## Learning resources
 
 ### `LINKED-RESOURCE-TITLE`
 
@@ -41,6 +41,6 @@ Start with [[#OUTCOME-LED-MILESTONE-TITLE]]. `IMMEDIATE-WORK-AND-ESTIMATED-STUDY
 
 `EVIDENCE-FOR-MOVING-ON-AND-TARGETED-SUPPORT-IF-NEEDED`
 
-## First Action
+## First action
 
 `CONCRETE-NEXT-ACTION`

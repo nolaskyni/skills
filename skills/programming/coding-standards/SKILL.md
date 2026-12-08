@@ -8,7 +8,7 @@ description: >-
   files in these languages, including Obsidian notes.
 ---
 
-# Coding Standards
+# Coding standards
 
 ## Overview
 
@@ -20,7 +20,7 @@ These rules don't apply to code that an agent writes only for agents to use,
 such as a throwaway script that checks an idea. They apply to all other code,
 including examples shown to the user, wherever the code is stored.
 
-## Language References
+## Language references
 
 Before writing or reviewing a file, read the reference for its language. Read
 only the references for the languages you are touching.
@@ -164,7 +164,7 @@ This formatting applies to line and block comments. For documentation comments
 that tools render, such as Python docstrings or JSDoc comments, follow the
 language reference.
 
-## Documentation Comments
+## Documentation comments
 
 Documentation comments, such as Python docstrings and JSDoc comments, describe
 the interface of a function, class, or module: its parameters, attributes,
@@ -275,7 +275,7 @@ file, and its own configuration overrides only the options it sets. Any section
 you add to a project's `.editorconfig` file must therefore match the formatter
 configuration for the same files.
 
-## Final Review
+## Final review
 
 Before reporting the work as done, review the names in the changed code
 manually. Formatter and linter success doesn't verify all the naming rules.

@@ -54,7 +54,7 @@ file paths.
 
 ## Values
 
-### Missing Values
+### Missing values
 
 - Leave out an optional property that has no value, instead of writing `null`.
 - Keep `0`, `false`, `""`, and `[]` when they're real values. For example,
@@ -67,13 +67,13 @@ file paths.
   Python's `json.dumps` writes them unless you pass `allow_nan=False`, so change
   them to `None` before writing the file.
 
-### Enum Values
+### Enum values
 
 Write enum values as strings in `camelCase`, so that they match the property
 names in the same file, as in `"status": "underMaintenance"`. This replaces the
 guide's Java-style example, `"WHITE"`.
 
-### Dates and Times
+### Dates and times
 
 - Write a timestamp as an RFC 3339 string with a time-zone offset, such as
   `"2026-11-10T14:00:00Z"`. Accept either `Z` or `+00:00` for UTC, because
@@ -101,7 +101,7 @@ for:
   GeoJSON puts longitude before latitude, as in
   `"coordinates": [-74.0447, 40.6894]`.
 
-## VS Code Files
+## VS Code files
 
 VS Code formats its own configuration files and rewrites them when you change a
 setting in its editors. Write these files as VS Code does, and don't format them
@@ -152,7 +152,7 @@ Until they agree, don't run Oxfmt on these files.
 
 Format JSON and JSONC with Oxfmt. For projects without their own configuration,
 use the `assets/.oxfmtrc.json` file from this skill. It skips the files that the
-"VS Code Files" section lists and leaves out trailing commas in `.jsonc` files.
+"VS Code files" section lists and leaves out trailing commas in `.jsonc` files.
 
 Oxfmt reports syntax errors, such as a missing comma, but it accepts `NaN`,
 comments, and trailing commas in `.json` files. Node's `JSON.parse` rejects all

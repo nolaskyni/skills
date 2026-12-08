@@ -6,7 +6,7 @@ description: >-
   a Git commit or drafting, revising, or reviewing a commit message.
 ---
 
-# Commit Message Format
+# Commit message format
 
 ## Overview
 
@@ -39,7 +39,7 @@ when they exceed 72 characters. Keep Git metadata trailers, such as
 In this skill's templates, `<placeholder>` marks a value to replace and square
 brackets mark an optional part. Everything else is literal.
 
-## Commit Message Header
+## Commit message header
 
 ```text
 <type>[(<scope>)][!]: <short-summary>
@@ -89,7 +89,7 @@ The summary must follow these rules:
   name.
 - Omit the trailing period.
 
-## Commit Message Body
+## Commit message body
 
 When a body is present, separate it from the header with exactly one blank line.
 
@@ -99,13 +99,13 @@ constraints add useful context. Avoid repeating the header.
 
 Use natural tense when describing previous behavior.
 
-## Commit Message Footer
+## Commit message footer
 
 Required footers still apply when the body is omitted. Separate the footer
 section from the body, or from the header when there is no body, with exactly
 one blank line.
 
-### Breaking Changes and Deprecations
+### Breaking changes and deprecations
 
 Omit the trailing period from the summary on `BREAKING CHANGE` and `DEPRECATED`
 lines. Use normal sentence punctuation in the migration instructions or
@@ -133,7 +133,7 @@ DEPRECATED: <short-summary>
 Separate any sections that follow a breaking change or deprecation with exactly
 one blank line.
 
-### Issue References
+### Issue references
 
 Use `Closes` for completed feature or task issues and `Fixes` for resolved bug
 reports. Use `References` when an issue or pull request is related but isn't
@@ -155,7 +155,7 @@ This is incorrect:
 References: #81, #93
 ```
 
-### Attribution Trailers
+### Attribution trailers
 
 When applicable, use `Reviewed-by`, `Tested-by`, and `Reported-by` to credit
 reviews, testing, and problem reports. Use `Co-authored-by` to credit additional
@@ -232,7 +232,7 @@ backticks:
 | CLAUDE.md | `CLAUDE.md`                         |
 | README    | `README`, `README.txt`, `README.md` |
 
-## Final Check
+## Final check
 
 Before returning the commit message, verify that it accurately describes the
 intended changes and makes no unsupported claims. Check the header and prose
@@ -268,7 +268,7 @@ The checker doesn't verify the change's type or scope, imperative mood, factual
 claims, `backtick` use, issue resolution, or whether a contributor qualifies for
 credit. Its report doesn't replace the full review in this section.
 
-## Message Review
+## Message review
 
 Always print the complete commit message in the reply, in a fenced `text` code
 block, so the user can review it. Running `git commit` or showing tool output
@@ -293,13 +293,13 @@ waiting for message approval, but still print the complete message.
 These examples assume the described facts are established, any scopes used
 already exist, and listed agents made qualifying contributions to the changes.
 
-### Header Only
+### Header only
 
 ```text
 docs: clarify local setup requirements
 ```
 
-### Header with Agent Co-Author Trailer
+### Header with agent co-author trailer
 
 ```text
 docs: clarify README setup instructions
@@ -307,7 +307,7 @@ docs: clarify README setup instructions
 Co-authored-by: Codex <noreply@openai.com>
 ```
 
-### Bug Fix with Regression Tests
+### Bug fix with regression tests
 
 ```text
 fix: preserve `0` when applying timeout defaults
@@ -319,7 +319,7 @@ and add regression coverage for `0`.
 Fixes: #26
 ```
 
-### Revert with Rationale
+### Revert with rationale
 
 ```text
 revert: restore synchronous indexing
@@ -328,7 +328,7 @@ Revert `7e4b9c2` because background indexing allowed searches to return
 stale results immediately after an update.
 ```
 
-### Breaking Change with Migration Instructions and Trailers
+### Breaking change with migration instructions and trailers
 
 ```text
 feat(api)!: paginate project responses
@@ -346,7 +346,7 @@ Closes: #12
 Co-authored-by: Cursor <cursoragent@cursor.com>
 ```
 
-### Deprecation with Recommended Update Path
+### Deprecation with recommended update path
 
 ```text
 feat(auth): accept scoped access tokens
@@ -361,7 +361,7 @@ used by your integration. Send the token in the `Authorization` header
 using the `Bearer` scheme.
 ```
 
-### Multiple Footers and Agent Co-Author Trailers
+### Multiple footers and agent co-author trailers
 
 ```text
 feat(search): add an option to clear all filters

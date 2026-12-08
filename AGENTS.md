@@ -119,5 +119,5 @@ attribution rules:
   change to that skill's README catalog entry. Omit the scope when a commit
   spans multiple skills or changes only repository files, such as the
   `AGENTS.md` or `README.md` file or root configuration.
-- Don't add agent co-author trailers to commits. The README's "AI Usage" section
+- Don't add agent co-author trailers to commits. The README's "AI usage" section
   discloses how agents contribute to this repository.

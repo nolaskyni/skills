@@ -4,11 +4,11 @@
 
 `PROBLEM-AND-INTENDED-RESULT`
 
-## Boundaries and Non-Goals
+## Boundaries and non-goals
 
 - `SCOPE-BOUNDARY`
 
-## Current State
+## Current state
 
 - User work: `COMPLETED-DRAFT-OR-IMPLEMENTATION`
 - Agent review: `REVIEW-OR-HANDOFF-WORK`
@@ -16,7 +16,7 @@
 - Unverified or blocked: `REMAINING-GAP`
 - Next: `SHORT-NEXT-STEP-OR-BLOCKER`
 
-## User Decisions
+## User decisions
 
 - **`DECISION`**: `REASON-AND-EVIDENCE`
 
@@ -24,7 +24,7 @@
 
 - [ ] `BRIEF-MILESTONE-OUTCOME`
 
-## Active Milestone: `MILESTONE-NAME`
+## Active milestone: `MILESTONE-NAME`
 
 `CURRENT-DELIVERABLE`
 
@@ -32,10 +32,10 @@
 
 `EVIDENCE-THAT-SUPPORTS-MOVING-ON`
 
-### First Action
+### First action
 
 `NEXT-SPECIFIC-ACTION-AND-WHO-TAKES-IT`
 
-## Open Questions
+## Open questions
 
 - [ ] `QUESTION` (decided by: `DECIDER`)
