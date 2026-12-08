@@ -25,7 +25,7 @@ it as Oxfmt writes it.
 
 ## File layout
 
-Name files in `kebab-case`, such as `sensor-monitor.ts`, instead of the
+Name files in `kebab-case`, such as the `sensor-monitor.ts` file, instead of the
 `snake_case` that the guide uses.
 
 Start every file with a JSDoc comment that has an `@file` tag and describes the
@@ -144,8 +144,8 @@ throw new ReadingFormatError(
 
 Format TypeScript with Oxfmt, lint it with Oxlint, and check types with
 TypeScript. For projects without their own configuration, use the
-`assets/.oxfmtrc.json`, `assets/typescript/.oxlintrc.json`, and
-`assets/typescript/tsconfig.json` files from this skill.
+`assets/.oxfmtrc.json` file, the `assets/typescript/.oxlintrc.json` file, and
+the `assets/typescript/tsconfig.json` file from this skill.
 
 The `tsconfig.json` file sets only type-checking options. When you copy it into
 a project, add the options for the kind of project:
@@ -195,8 +195,8 @@ vitest run FILE-PATH
 Replace `FILE-PATH` with the path to the test file.
 
 When the configuration isn't in the project, pass `-c <configuration-path>` to
-Oxlint and Oxfmt with the path to the `assets/typescript/.oxlintrc.json` or
-`assets/.oxfmtrc.json` file. For a file outside any project, pass the
+Oxlint and Oxfmt with the path to the `assets/typescript/.oxlintrc.json` file or
+the `assets/.oxfmtrc.json` file. For a file outside any project, pass the
 type-checking options to `tsc` as flags instead:
 
 ```sh

@@ -57,11 +57,11 @@ the top-level directory of the project or package. Don't put a project or
 package README in its documentation directory.
 
 When you create a project or package `README.md` file, or the user asks you to
-reorganize one, read `assets/readme-template.md` and use it as an outline. Treat
-every section in the template as conditional. Include a section only when it
-helps the intended reader understand, install, use, develop, or support the
-project. Remove sections that don't apply, and change the order when another
-order better serves the project.
+reorganize one, read the `assets/readme-template.md` file and use it as an
+outline. Treat every section in the template as conditional. Include a section
+only when it helps the intended reader understand, install, use, develop, or
+support the project. Remove sections that don't apply, and change the order when
+another order better serves the project.
 
 When you edit an existing README without a request to reorganize it, preserve
 its structure. Fill information gaps in place instead of replacing the document

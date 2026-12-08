@@ -107,12 +107,13 @@ follow these rules.
 ### Filenames
 
 Apply the general naming rules to filenames: use clear, descriptive words and
-keep familiar abbreviations. Use lowercase `kebab-case` by default, such as
-`installation-guide.md`, `sensor-readings.json`, and `dashboard-layout.css`.
-Follow the language reference or its linked guide when it sets a different
-filename convention, such as `snake_case` for Python modules. Preserve names
-that tools require, such as `pyproject.toml`, `package.json`, `.editorconfig`,
-and `SKILL.md`. Existing project conventions take precedence.
+keep familiar abbreviations. Use lowercase `kebab-case` by default, such as the
+`installation-guide.md` file, the `sensor-readings.json` file, and the
+`dashboard-layout.css` file. Follow the language reference or its linked guide
+when it sets a different filename convention, such as `snake_case` for Python
+modules. Preserve filenames that tools require, such as `pyproject.toml`,
+`package.json`, `.editorconfig`, and `SKILL.md`. Existing project conventions
+take precedence.
 
 ## Comments
 
@@ -204,21 +205,22 @@ quoted, whether a message starts with a name, and any exceptions to these rules.
 Each language reference names the formatter, the linter, and, where the language
 has one, the type checker for its files. Where one exists, a configuration file
 for each tool is in `assets/`. Files for one language are in a folder named for
-it, such as `assets/python/`, and the files that several languages share,
-`.editorconfig` and `.oxfmtrc.json`, are at the top of `assets/`. Existing user
-authorization applies to the configuration changes described here; don't ask the
-user to approve them again. Use the tools and their configuration as follows:
+it, such as `assets/python/`, and the files that several languages share, the
+`.editorconfig` file and the `.oxfmtrc.json` file, are at the top of `assets/`.
+Existing user authorization applies to the configuration changes described here;
+don't ask the user to approve them again. Use the tools and their configuration
+as follows:
 
 - When the project configures one of these tools, use that configuration. Don't
   change it, or add rule suppressions to it, without asking the user.
 - When the project has no configuration:
   - In a new project that you create, copy into the project root only the
     configuration files that the language references name for the languages the
-    project will use. For example, copy `assets/python/ruff.toml` and
-    `assets/python/mypy.ini` for a Python project, but not
-    `assets/typescript/tsconfig.json`. If the folder or repository already has
-    files, such as data or a README file, ask the user first, as for an existing
-    project.
+    project will use. For example, copy the `assets/python/ruff.toml` file and
+    the `assets/python/mypy.ini` file for a Python project, but not the
+    `assets/typescript/tsconfig.json` file. If the folder or repository already
+    has files, such as data or a README file, ask the user first, as for an
+    existing project.
   - In an existing project, ask the user before adding the configuration. Until
     they agree, pass it on the command line for the files you change.
   - For a single file outside any project, such as a standalone script, pass the
@@ -230,7 +232,7 @@ user to approve them again. Use the tools and their configuration as follows:
   resolved to complete the requested change correctly. Report unrelated existing
   findings separately; changing a file doesn't authorize cleaning up the rest of
   it.
-- When automatic fixes or formatting could change content outside the requested
+- When automatic fixes or formatting can change content outside the requested
   scope, inspect the proposed edits before applying them. Use the tool's change
   preview, or apply it to a temporary copy and compare the result with the
   original. A check that only lists affected files is insufficient. Make scoped
@@ -248,7 +250,7 @@ user to approve them again. Use the tools and their configuration as follows:
 
 Before reporting that an asset is missing, check its exact path relative to this
 skill's directory. Include hidden files when listing the directory, such as with
-`ls -la`, because names such as `.oxfmtrc.json` start with a dot.
+`ls -la`, because a filename such as `.oxfmtrc.json` starts with a dot.
 
 Before reporting that a tool is unavailable, check the project's documented
 runner and configured environment as well as `PATH`. Report what the evidence

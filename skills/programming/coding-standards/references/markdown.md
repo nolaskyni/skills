@@ -296,16 +296,16 @@ straight quotes, and type other permitted characters themselves, such as `−` a
 ## Tooling
 
 Format Markdown with Oxfmt and lint it with markdownlint-cli2. For projects
-without their own configuration, use the `assets/.oxfmtrc.json` and
-`assets/markdown/.markdownlint.jsonc` files from this skill. For Pandoc files,
-use the `assets/markdown/pandoc/.oxfmtrc.json` and
-`assets/markdown/pandoc/.markdownlint.jsonc` files, and for Obsidian files, the
-`assets/markdown/obsidian/.oxfmtrc.json` and
-`assets/markdown/obsidian/.markdownlint.jsonc` files.
+without their own configuration, use the `assets/.oxfmtrc.json` file and the
+`assets/markdown/.markdownlint.jsonc` file from this skill. For Pandoc files,
+use the `assets/markdown/pandoc/.oxfmtrc.json` file and the
+`assets/markdown/pandoc/.markdownlint.jsonc` file, and for Obsidian files, the
+`assets/markdown/obsidian/.oxfmtrc.json` file and the
+`assets/markdown/obsidian/.markdownlint.jsonc` file.
 
 Use the versions that the project pins, such as with `npx oxfmt`, and otherwise
-the latest releases, such as with `npx oxfmt@latest`. In a new project with a
-`package.json` file, add `oxfmt` and `markdownlint-cli2` as development
+the most recent releases, such as with `npx oxfmt@latest`. In a new project with
+a `package.json` file, add `oxfmt` and `markdownlint-cli2` as development
 dependencies at exact versions, because Oxfmt hasn't reached version 1.0 and its
 output can change between releases. For each file you change, follow these steps
 within the cleanup scope defined in the "Tooling" section of

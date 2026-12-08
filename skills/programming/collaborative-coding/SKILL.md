@@ -103,10 +103,10 @@ Write a plan before writing code when the work involves any of the following:
 
 Keep each plan in its own file in a `plans` directory at the repository root,
 named after the work it covers in lowercase words separated by hyphens, such as
-`plans/sensor-dashboard.md`. If the project already has a planning document, use
-it instead. Draft the plan from the request, the codebase, and decisions already
-made. Mark which choices the user approved and which are your defaults, and list
-unresolved questions separately.
+the `plans/sensor-dashboard.md` file. If the project already has a planning
+document, use it instead. Draft the plan from the request, the codebase, and
+decisions already made. Mark which choices the user approved and which are your
+defaults, and list unresolved questions separately.
 
 When work splits into parts that are planned separately, give each part its own
 plan.
@@ -166,7 +166,7 @@ inaccurate.
 Keep the "Current state" section a snapshot of where the work stands, in a few
 lines for each item. Rewrite it at each update instead of adding to it. Record
 choices in the "Decisions" section and the procedures for important checks in
-the "Verification" section, and keep only their latest outcomes in "Current
+the "Verification" section, and keep only their most recent outcomes in "Current
 state"; the repository's history records the rest.
 
 When the work in a plan is finished, update its final state and retain it.
@@ -320,7 +320,7 @@ front turns recall into lookup. Handle the two separately:
 - Make the question specific. Name the exact component, decision, or behavior,
   not a broad area. Ask "Why does the loader drop rows with missing timestamps
   instead of interpolating them?" rather than "How does data loading work?"
-- Ask the user to answer from memory first. Below the question, under the label
+- Ask the user to answer from memory first. After the question, under the label
   "If stuck," point to where the answer can be found: a section of the plan, a
   `<file-path>:<line-number>` reference, a test, or an earlier check-in.
 - If the user is still stuck, give a narrower hint about which pieces matter or
@@ -333,7 +333,7 @@ For example:
 ```markdown
 **Question**: Why does the loader drop rows with missing timestamps instead of interpolating them?
 
-**If stuck**: See the "Decisions" section of `plans/sensor-dashboard.md`, or `src/loader.py:42`.
+**If stuck**: See the "Decisions" section of the `plans/sensor-dashboard.md` file, or `src/loader.py:42`.
 ```
 
 #### Give feedback

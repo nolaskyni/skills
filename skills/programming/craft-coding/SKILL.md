@@ -84,8 +84,8 @@ apply it.
 
 A plan file is the only content-file exception. When work spans sessions, or
 another agent needs a handoff, you can create or update a plan in the project's
-existing planning directory. If the project has no such convention, use
-`plans/<descriptive-topic>.md`.
+existing planning directory. If the project has no such convention, use the
+`plans/<descriptive-topic>.md` file.
 
 Keep the plan to requirements, milestones, user decisions, open questions,
 completed work, checks, and the next step. It can name files and interfaces the
@@ -213,7 +213,7 @@ anyway, and point out which behavior has no test.
 
 When you review tests, look for the following:
 
-- Tests that can't fail, such as a test that asserts what it just set up
+- Tests that cannot fail, such as a test that asserts what it set up
 - Tests that check a mock or placeholder data instead of the real logic
 - Tests that were loosened, skipped, or rewritten so that they pass, which
   `git diff` or `git log` can show

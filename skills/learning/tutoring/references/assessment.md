@@ -10,7 +10,7 @@ Report those answers as assisted, and keep unassessed material separate from
 demonstrated gaps.
 
 Offer explanations or practice on gaps afterward in the teaching mode, as the
-"Choose the mode" section in [`SKILL.md`](../SKILL.md) describes.
+"Choose the mode" section in the [`SKILL.md`](../SKILL.md) file describes.
 
 ## Set the scope
 
@@ -203,5 +203,5 @@ Distinguish isolated slips from gaps and misconceptions when discussing errors.
 Match the strength of each conclusion to the evidence collected.
 
 Update the topic record according to the established saving preference, as the
-"Notes" section in [`SKILL.md`](../SKILL.md) describes. Offer to work on gaps
-and misconceptions in the teaching mode.
+"Notes" section in the [`SKILL.md`](../SKILL.md) file describes. Offer to work
+on gaps and misconceptions in the teaching mode.

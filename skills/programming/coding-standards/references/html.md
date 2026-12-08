@@ -107,14 +107,14 @@ For example:
 ## Tooling
 
 Format HTML with Oxfmt and lint it with HTML-validate. For projects without
-their own configuration, use the `assets/.oxfmtrc.json` and
-`assets/html/.htmlvalidate.json` files from this skill. The HTML-validate
+their own configuration, use the `assets/.oxfmtrc.json` file and the
+`assets/html/.htmlvalidate.json` file from this skill. The HTML-validate
 configuration extends the `recommended` and `document` presets. It also accepts
 the doctype and void elements as Oxfmt writes them, checks class and `id` names,
 and requires `integrity` only for resources from other sites.
 
 Use the versions that the project pins, such as with `npx oxfmt`, and otherwise
-the latest releases, such as with `npx oxfmt@latest`. In a new project, add
+the most recent releases, such as with `npx oxfmt@latest`. In a new project, add
 `oxfmt` and `html-validate` as development dependencies at exact versions,
 because Oxfmt hasn't reached version 1.0 and its output can change between
 releases. If the project's HTML files have `<style>` elements, also add the

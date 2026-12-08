@@ -82,13 +82,13 @@ For example:
 
 Format CSS with Oxfmt and lint it with Stylelint, using the
 `stylelint-config-standard` configuration and the `stylelint-order` plugin. For
-projects without their own configuration, use the `assets/.oxfmtrc.json` and
-`assets/css/.stylelintrc.json` files from this skill. The Stylelint
+projects without their own configuration, use the `assets/.oxfmtrc.json` file
+and the `assets/css/.stylelintrc.json` file from this skill. The Stylelint
 configuration also checks the CSS in `<style>` elements of HTML files through
 `postcss-html`.
 
 Use the versions that the project pins, such as with `npx oxfmt`, and otherwise
-the latest releases, such as with `npx oxfmt@latest`. In a new project, add
+the most recent releases, such as with `npx oxfmt@latest`. In a new project, add
 `oxfmt`, `stylelint`, `stylelint-config-standard`, `stylelint-order`, and
 `postcss-html` as development dependencies at exact versions, because Oxfmt
 hasn't reached version 1.0 and its output can change between releases. For each

@@ -32,9 +32,9 @@ doesn't rewrap comments, so wrap them at 100 characters yourself.
 ## Files
 
 - Name a module, which other code loads with `require`, in `snake_case`, such as
-  `daily_note.lua` for `require("user.daily_note")`.
+  the `daily_note.lua` file for `require("user.daily_note")`.
 - Name a script that a program runs by its path, such as a Pandoc filter, in
-  `kebab-case`, such as `remove-comments.lua`.
+  `kebab-case`, such as the `remove-comments.lua` file.
 - Start every file with a comment that summarizes it.
 - Declare every variable and function with `local`. Define a global only when
   the program that runs the file requires one.
@@ -128,8 +128,9 @@ pandoc.log.warn(("`show-comments` must be true or false, got '%s'"):format(text)
 
 ## Neovim
 
-- In `init.lua`, set the leader keys, then load one module for each area of the
-  configuration from `lua/user/`, such as `user.options` and `user.keymaps`.
+- In the `init.lua` file, set the leader keys, then load one module for each
+  area of the configuration from `lua/user/`, such as `user.options` and
+  `user.keymaps`.
 - Set an option with `vim.o` for a single value, with `vim.opt` to add to or
   remove from a list, and with `vim.opt_local` inside an autocommand. Don't set
   options with `vim.cmd("set ...")`.
@@ -239,9 +240,9 @@ LuaCATS annotations to report type errors, undefined globals, and unused
 variables. For projects without their own configuration, use the following files
 from this skill:
 
-- `assets/lua/.stylua.toml` for every Lua file
-- `assets/lua/neovim/.luarc.json` for Neovim configurations and plugins
-- `assets/lua/pandoc/.luarc.json` for Pandoc filters
+- The `assets/lua/.stylua.toml` file for every Lua file
+- The `assets/lua/neovim/.luarc.json` file for Neovim configurations and plugins
+- The `assets/lua/pandoc/.luarc.json` file for Pandoc filters
 
 For other Lua files, Lua Language Server needs a configuration file only when
 the program that runs them defines globals, such as Hammerspoon's `hs`. List

@@ -71,10 +71,10 @@ the configuration if it exists and access is allowed.
 Use the following paths:
 
 - On Linux and macOS, read `XDG_CONFIG_HOME` on its own, for example with
-  `printenv XDG_CONFIG_HOME`. Use `$XDG_CONFIG_HOME/tutoring/config.json`. If
-  `XDG_CONFIG_HOME` is unset, empty, or not an absolute path, use
-  `~/.config/tutoring/config.json`.
-- On Windows, use `%LOCALAPPDATA%\tutoring\config.json`.
+  `printenv XDG_CONFIG_HOME`. Use the `$XDG_CONFIG_HOME/tutoring/config.json`
+  file. If `XDG_CONFIG_HOME` is unset, empty, or not an absolute path, use the
+  `~/.config/tutoring/config.json` file.
+- On Windows, use the `%LOCALAPPDATA%\tutoring\config.json` file.
 
 Resolve `~` to the user's home directory and environment variables to their
 values. The configuration uses these properties:
@@ -159,9 +159,9 @@ migration. Don't move it or start a second log for the same record.
 
 Create the log when there is an entry to record. Under `logs/` in the configured
 notes directory, mirror the record's relative path, including its filename. For
-example, the log for `notes/linear-regression.md` is
-`logs/notes/linear-regression.md`. Don't overwrite an unrelated file at the log
-path.
+example, the log for the `notes/linear-regression.md` file is the
+`logs/notes/linear-regression.md` file. Don't overwrite an unrelated file at the
+log path.
 
 Before creating a log, read the
 [plain Markdown log template](assets/log-markdown.md) or the

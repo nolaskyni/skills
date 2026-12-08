@@ -113,12 +113,13 @@ Write a plan before drafting when the work involves any of the following:
 - Work expected to span several sessions
 
 Keep each plan in a `plans` directory at the repository root, in a file named
-after the skill it covers, such as `plans/changelog-guidelines.md`. When the
-skill already has a plan, add the new work to it. When the work changes several
-skills, record each skill's part in that skill's plan. If the project already
-has a planning document, use it instead. Draft the plan from the request, the
-existing skills, and decisions already made. Mark which choices the user
-approved and which are your defaults, and list unresolved questions separately.
+after the skill it covers, such as the `plans/changelog-guidelines.md` file.
+When the skill already has a plan, add the new work to it. When the work changes
+several skills, record each skill's part in that skill's plan. If the project
+already has a planning document, use it instead. Draft the plan from the
+request, the existing skills, and decisions already made. Mark which choices the
+user approved and which are your defaults, and list unresolved questions
+separately.
 
 After you show the plan, start research and drafting within the authorized
 scope, unless the user asked to approve the plan first. Text goes into a file
@@ -314,7 +315,7 @@ them in with other fixes.
 ```markdown
 **Decision needed**: Should each release list breaking changes in their own section at the top? I recommend it, because 3 of 3 baseline runs listed them among other fixes, where readers miss them.
 
-**Done**: Wrote the approved "Entry format" section to `skills/writing/changelog-guidelines/SKILL.md`.
+**Done**: Wrote the approved "Entry format" section to the `skills/writing/changelog-guidelines/SKILL.md` file.
 
 **Review**: In "Entry format," the rule "Write each entry for users, not developers" might lead agents to drop a dependency update, even when it fixes a security issue that affects users.
 
@@ -370,7 +371,7 @@ front turns recall into lookup. Handle the two separately:
 - Make the question specific. Name the exact rule, decision, or request, not a
   broad area. Ask "Where does an agent list a breaking change in a release with
   ten fixes?" rather than "How does the skill format releases?"
-- Ask the user to answer from memory first. Below the question, under the label
+- Ask the user to answer from memory first. After the question, under the label
   "If stuck," point to where the answer can be found: a section of the skill, a
   section of the plan, a test result, or an earlier check-in.
 - If the user is still stuck, give a narrower hint about which pieces matter
@@ -383,7 +384,7 @@ For example:
 ```markdown
 **Question**: A release has one breaking change and ten fixes. Where will an agent with the skill list the breaking change, and why there?
 
-**If stuck**: See the "Release headings" section of `skills/writing/changelog-guidelines/SKILL.md`, or the breaking-changes decision in `plans/changelog-guidelines.md`.
+**If stuck**: See the "Release headings" section of the `skills/writing/changelog-guidelines/SKILL.md` file, or the breaking-changes decision in the `plans/changelog-guidelines.md` file.
 ```
 
 #### Give feedback

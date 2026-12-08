@@ -62,7 +62,7 @@ applies to the function's name, not its docstring. For example, name a pure
 function `mean_temperature_celsius` and start its docstring with
 `Return the mean temperature in degrees Celsius.` A summary that starts with
 "The mean temperature" doesn't follow the docstring rule. This is the summary
-only; include the applicable docstring sections below it.
+only; include the applicable docstring sections after it.
 
 The guide doesn't say which objects need a docstring, so follow these rules:
 
@@ -204,15 +204,15 @@ raise ValueError(
 ## Tooling
 
 Format and lint Python with Ruff, and check types with mypy. For projects
-without their own configuration, use the `assets/python/ruff.toml` and
-`assets/python/mypy.ini` files from this skill. The `ruff.toml` file leaves
+without their own configuration, use the `assets/python/ruff.toml` file and the
+`assets/python/mypy.ini` file from this skill. The `ruff.toml` file leaves
 `target-version` unset. When Ruff discovers it in the project, Ruff can infer
 the minimum Python version from `requires-python` in a `pyproject.toml` file in
 the same directory. Passing a configuration file explicitly disables this
 inference.
 
 Use the Ruff version that the project pins, such as with `uv run ruff`, and
-otherwise the latest release, such as with `uvx ruff`. Run mypy in the
+otherwise the most recent release, such as with `uvx ruff`. Run mypy in the
 environment that has the project's dependencies installed, such as with
 `uv run mypy`, because it needs them to check calls into libraries. For each
 file you change, follow these steps within the cleanup scope defined in the

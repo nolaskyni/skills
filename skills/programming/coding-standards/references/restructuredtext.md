@@ -131,8 +131,8 @@ cross-references as the "Markup" section describes.
 
 In a file that PyPI renders, such as the file named in `readme` in the
 `pyproject.toml` file, write every link with an absolute URL. PyPI shows the
-file at `https://pypi.org/project/<name>/`, where a relative link such as
-`LICENSE` doesn't resolve.
+file at `https://pypi.org/project/<name>/`, where a relative link to the
+`LICENSE` file doesn't resolve.
 
 ## Review checklist
 
@@ -158,8 +158,8 @@ docstring for them:
 
 Check reStructuredText with linters only, as the "Formatting" section describes.
 When the project pins a version of a tool, such as in its development
-dependencies, run that version, such as with `uv run`. Otherwise, run its latest
-release with `uvx`.
+dependencies, run that version, such as with `uv run`. Otherwise, run its most
+recent release with `uvx`.
 
 For each file you change, follow these steps within the cleanup scope defined in
 the "Tooling" section of [`coding-standards`](../SKILL.md):

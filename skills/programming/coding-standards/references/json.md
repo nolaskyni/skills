@@ -23,10 +23,10 @@ documentation. Keep the tool's names, such as `devDependencies` or
 - Use the `.json` extension for data and for configuration files whose tool
   doesn't read comments. Don't write comments in them.
 - Use the `.jsonc` extension for a configuration file whose tool reads comments,
-  when the tool accepts that name. When the tool requires a name, such as
-  `tsconfig.json`, keep it, and write comments only if the tool reads them.
-  Write comments as the "Comments" section of [`coding-standards`](../SKILL.md)
-  describes.
+  when the tool accepts that name. When the tool requires a specific filename,
+  such as `tsconfig.json`, keep it, and write comments only if the tool reads
+  them. Write comments as the "Comments" section of
+  [`coding-standards`](../SKILL.md) describes.
 - Use the `.geojson` extension for GeoJSON, as the "Coordinates" section
   describes.
 - Don't write trailing commas in any JSON or JSONC file. VS Code warns about
@@ -108,13 +108,13 @@ setting in its editors. Write these files as VS Code does, and don't format them
 with Oxfmt, so that the two tools don't keep undoing each other's changes. These
 files are the following:
 
-- The files in a `.vscode` folder, such as `settings.json`, `extensions.json`,
-  `launch.json`, and `tasks.json`
-- Workspace files, which end in `.code-workspace`
-- The files in VS Code's user folder, such as `settings.json`,
-  `keybindings.json`, and snippets, and copies of them in a dotfiles repository.
-  The user folder is `~/Library/Application Support/Code/User/` on macOS and
-  `~/.config/Code/User/` on Linux.
+- The files in a `.vscode` folder, such as the `settings.json` file, the
+  `extensions.json` file, the `launch.json` file, and the `tasks.json` file.
+- Workspace files, which end in `.code-workspace`.
+- The files in VS Code's user folder, such as the `settings.json` file, the
+  `keybindings.json` file, and snippets, and copies of them in a dotfiles
+  repository. The user folder is `~/Library/Application Support/Code/User/` on
+  macOS and `~/.config/Code/User/` on Linux.
 
 In these files, follow these rules:
 
@@ -143,10 +143,10 @@ For example:
 }
 ```
 
-The `assets/.oxfmtrc.json` and `assets/.editorconfig` files already cover these
-files. When a project has its own Oxfmt configuration, ask the user before
-adding the `ignorePatterns` entries from the `assets/.oxfmtrc.json` file to it.
-Until they agree, don't run Oxfmt on these files.
+The `assets/.oxfmtrc.json` file and the `assets/.editorconfig` file already
+cover these files. When a project has its own Oxfmt configuration, ask the user
+before adding the `ignorePatterns` entries from the `assets/.oxfmtrc.json` file
+to it. Until they agree, don't run Oxfmt on these files.
 
 ## Tooling
 
