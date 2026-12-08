@@ -365,12 +365,11 @@ for the Pandoc files, asking the user first in an existing project:
   folders above it. Use `"extends"` to preserve the parent's customizations;
   without it, unspecified rules use their defaults and remain enabled.
 
-- When the project has an `.editorconfig` file, including a copy of
-  `assets/.editorconfig`, a section that turns off the line length for the
-  Pandoc files. Otherwise, some editors, such as Neovim, wrap each line at that
-  length while you type. Replace the placeholder with an EditorConfig pattern
-  that matches the Pandoc files, such as `paper/**.md`, where `**` also matches
-  `/`:
+- When the project has an `.editorconfig` file, include a section in the
+  `.editorconfig` file that turns off the line length for the Pandoc files.
+  Otherwise, some editors, such as Neovim, wrap each line at that length while
+  you type. Replace the placeholder with an EditorConfig pattern that matches
+  the Pandoc files, such as `paper/**.md`, where `**` also matches `/`:
 
   ```ini
   [PANDOC-FILE-PATTERN]
