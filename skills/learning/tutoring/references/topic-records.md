@@ -73,6 +73,11 @@ imposing these headings or reorganizing unrelated content.
 When saving is enabled, update the topic record after a completed exercise, a
 change in demonstrated understanding, or a pause or end to the session.
 
+For review, update a topic record only when saving is enabled and the tutor's
+assessment supports the update. Record the original answer and any assistance
+separately. Keep local review results, self-ratings, and due dates out of topic
+records.
+
 Record evidence rather than inferred mastery. Treat copied work and answers
 completed with hints, corrections, or a supplied solution as assisted. Record
 independent evidence from a fresh attempt without that support. Keep skipped

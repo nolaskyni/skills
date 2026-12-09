@@ -8,8 +8,8 @@ programming, writing, and more.
 ### Learning
 
 - [`tutoring`](skills/learning/tutoring/SKILL.md): Plans multi-session learning
-  paths, teaches topics with guided practice, and quizzes you on a subject,
-  document, or codebase to identify what to review.
+  paths, teaches topics with guided practice, quizzes you to identify gaps, and
+  helps you review earlier material through retrieval practice.
 
 `tutoring` can save progress and learning paths in Markdown or Obsidian notes.
 

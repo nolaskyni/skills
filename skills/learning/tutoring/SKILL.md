@@ -16,7 +16,7 @@ description: >-
 ## Overview
 
 Help the user build understanding that lasts and that they can use. This skill
-works in three modes, each with its own reference file:
+works in four modes, each with its own reference file:
 
 - **Planning**: design, resume, or revise a multi-session learning path toward a
   subject, project, or paper. Read the
@@ -25,6 +25,8 @@ works in three modes, each with its own reference file:
   [teaching reference](references/teaching.md).
 - **Assessment**: quiz the user and report what their answers demonstrate. Read
   the [assessment reference](references/assessment.md).
+- **Review**: revisit previously studied material through retrieval practice.
+  Read the [review reference](references/review.md).
 
 ## Choose the mode
 
@@ -34,8 +36,10 @@ Choose the mode from the user's request:
   curriculum selects planning.
 - A request to be quizzed, tested, or checked on understanding selects
   assessment.
-- Any other request to learn, understand, practice, or revisit a topic selects
-  teaching.
+- A request to recall previously studied material, review a note for learning,
+  or work through due reviews selects review. A request only to display a saved
+  review item doesn't select a tutoring mode.
+- Other requests to learn, understand, or practice a topic select teaching.
 
 Teaching includes its own checks of understanding. A check within a lesson
 doesn't select assessment.
@@ -54,9 +58,10 @@ accept.
 
 ## Notes
 
-Teaching and assessment share one topic record for each topic. Planning keeps a
-separate path record for each learning goal, which links to the topic records.
-All three modes use the same configuration.
+Teaching and assessment share one topic record for each topic. Review uses that
+same record when available. Planning keeps a separate path record for each
+learning goal, which links to the topic records. All four modes use the same
+configuration.
 
 Keep each mode usable in the conversation without saved notes. Honor an explicit
 request not to save without changing the user's recorded saving preference.
@@ -120,8 +125,8 @@ clear.
 ### Find and update records
 
 Within the selected directory, find and read the existing record before
-continuing: the topic record when teaching or assessing, and the path record
-when planning. If several records might match, ask which to use.
+continuing: the topic record when teaching, assessing, or reviewing, and the
+path record when planning. If several records might match, ask which to use.
 
 When no record exists, create one: a topic record named after the topic, or a
 path record named for the learning goal and distinct from topic records. Don't
