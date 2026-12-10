@@ -214,6 +214,11 @@ For rendered mathematical expressions, follow the source syntax specified by
 `\times` and `\geq` produce mathematical symbols and aren't ASCII substitutes
 for them.
 
+In a document that renders math, write a power of ten in math syntax, such as
+$2.6 \times 10^{-7}$, not in E notation, such as `2.6e-07`, which is code
+syntax. Keep E notation in code, in commands, and in names, such as the setting
+name `adam-lr-1e-3`.
+
 Never use em dashes or en dashes. In Pandoc files, this includes `---` and `--`
 inside a sentence, which Pandoc turns into dashes. Use a period, comma, colon,
 or parentheses instead, or rewrite the sentence.
@@ -267,6 +272,9 @@ Use a table when readers benefit from comparing entries side by side, not just
 because the entries have several fields. A table of pairs, such as a word and
 its replacement, is fine when it has enough rows that two columns are quicker to
 scan than a list.
+
+Use one notation for all the numbers in a table column, such as decimals or
+powers of ten, so that readers can compare the rows.
 
 For procedures, follow these rules:
 
