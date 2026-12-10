@@ -215,7 +215,7 @@ For rendered mathematical expressions, follow the source syntax specified by
 for them.
 
 In a document that renders math, write a power of ten in math syntax, such as
-$2.6 \times 10^{-7}$, not in E notation, such as `2.6e-07`, which is code
+`$2.6 \times 10^{-7}$`, not in E notation, such as `2.6e-07`, which is code
 syntax. Keep E notation in code, in commands, and in names, such as the setting
 name `adam-lr-1e-3`.
 
