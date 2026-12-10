@@ -406,9 +406,10 @@ there is no plan, keep the list in the session.
 
 ## Test skill behavior
 
-A rule works only if agents that load the skill follow it. Your own reading of
-the skill doesn't show that, because you already know what each rule means. Test
-the behavior with separate agent runs.
+For edits that preserve behavior, review the changes and run the applicable
+formatting and lint checks. When the user requests trials or a change materially
+affects when the skill loads or what agents must do, use agent trials. Reviewing
+the text can identify ambiguity. Trials show how agents follow the skill.
 
 ### Design the tests
 
@@ -419,17 +420,18 @@ trigger the skill and similar requests that must not. Describe the tests in
 plain language in the plan's "Tests" section. Test design within agreed behavior
 needs no separate approval.
 
-### Run a baseline first
+### Use a baseline when it can inform the rule
 
-Before drafting a rule that fixes a failure, run its test without the rule:
-without the skill for a new skill, or with the current version for a change. If
-agents already behave correctly, tell the user and recommend leaving the rule
-out. After changing a rule, compare the new version with the version before the
-change.
+When a reported failure motivates a rule and the user hasn't decided how to
+address it, run an approved baseline before drafting. Test without the skill if
+you're creating it. If you're editing a skill, test the version before the edit.
+If agents already behave as expected, recommend omitting the rule. When a change
+implements a decision the user already made, draft it from that decision. To
+measure the effect of a change, compare the revised version with the baseline.
 
 ### Choose the rule's form
 
-Match the form of each rule to the failure that the baseline shows:
+Match the form of each rule to the failure it needs to address:
 
 - When agents know a rule but break it, state the requirement or prohibition
   directly.
@@ -447,11 +449,13 @@ applies.
 
 ### Run trials
 
-Before running trials, estimate their number and cost, and ask the user. Then
-follow these rules:
+Before running trials, estimate their number and cost, and get the user's
+approval. Follow these rules:
 
-- Run at least three trials of each variant, each in a fresh context with no
-  access to this conversation.
+- For a focused check, propose one trial per variant. When a failure might have
+  serious consequences or prior runs disagree, propose at least three trials per
+  variant. Run each trial in a fresh context without access to this
+  conversation.
 - Run trials on the model and settings that the user works with, so the results
   show how the skill behaves for them. If the user chooses a cheaper model,
   report the results as results for that model.
