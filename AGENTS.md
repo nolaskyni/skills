@@ -1,10 +1,10 @@
-# Agent Instructions
+# Agent instructions
 
 This repository contains reusable Agent Skills. Keep instructions for agents
 working in this repository in this file. Keep instructions that agents need when
 using an installed skill in that skill's directory.
 
-## Before Writing
+## Before writing
 
 Read the files you will change, the relevant plan in `plans/` if one exists, and
 related skills before proposing changes. Check the working tree and preserve
@@ -27,7 +27,7 @@ Refer to existing guidance rather than copying its rules into this file or
 another skill. When proposed instructions overlap with an existing skill,
 identify which skill owns the behavior before adding them.
 
-## Write and Organize Skills
+## Write and organize skills
 
 Place each skill at `skills/<category>/<skill-name>/SKILL.md`. Use an existing
 category when it fits, and use lowercase kebab-case for the skill's directory
@@ -66,13 +66,13 @@ aim for fewer than 5,000 tokens in its instructions. Move detailed material into
 references that agents read when needed, while keeping the core workflow in
 `SKILL.md`.
 
-Keep skills usable when installed individually. In files distributed with a
-skill, refer to other skills by name rather than linking to their directories
-with relative paths. For any required companion skill, state what it handles and
-what to do if it is unavailable. Repository-only files can link to skills by
-relative path.
+Use relative links to skills in repository-only documents, such as the root
+`AGENTS.md` and `README.md` files. In files distributed with a skill, refer to
+other skills by name in code font, as in `coding-standards`. A companion skill
+might be installed in a different directory. For each required companion skill,
+explain what it handles and what to do if it is unavailable.
 
-## Verify Changes
+## Verify changes
 
 Use the repository's formatter and linter configurations for changed files.
 Follow [`coding-standards`](skills/programming/coding-standards/SKILL.md) for
@@ -95,7 +95,7 @@ When reporting changes, state what was written, which checks and tests ran, what
 their results establish, and what remains unverified. Do not describe untested
 behavior as verified.
 
-## Maintain the Repository
+## Maintain the repository
 
 When an approved change adds, removes, renames, or changes the purpose of a
 skill, update its entry in the README catalog.
@@ -107,7 +107,7 @@ for plan creation, updates, and retention.
 Limit changes to the requested work and supporting updates it requires. Report
 unrelated issues without fixing them unless the user approves.
 
-## Write Commit Messages
+## Write commit messages
 
 Follow the repository's copy of
 [`commit-message-guidelines`](skills/programming/commit-message-guidelines/SKILL.md).
