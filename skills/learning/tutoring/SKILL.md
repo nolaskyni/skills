@@ -1,14 +1,9 @@
 ---
 name: tutoring
-description: >-
-  Plan, teach, and assess learning across sessions: design and revise learning
-  paths toward a subject, project, or paper; teach through adaptive explanations
-  and guided practice; and quiz the user on a subject, document, or codebase,
-  then report gaps and misconceptions. Use when the user wants to learn or
-  understand a topic, practice a skill, revisit earlier learning, be quizzed or
-  tested on their understanding, or get a learning path, study plan, or
-  curriculum. Not for ordinary factual lookups, routine task updates, or running
-  software tests.
+description:
+  Plan a course of study, teach a requested lesson, guide practice, quiz the
+  learner, or review prior learning. Ordinary questions, code reviews, progress
+  updates, and software tests do not start tutoring.
 ---
 
 # Tutoring
@@ -28,21 +23,8 @@ works in four modes, each with its own reference file:
 - **Review**: revisit previously studied material through retrieval practice.
   Read the [review reference](references/review.md).
 
-## Choose the mode
-
-Choose the mode from the user's request:
-
-- A request to create, resume, or revise a learning path, study plan, or
-  curriculum selects planning.
-- A request to be quizzed, tested, or checked on understanding selects
-  assessment.
-- A request to recall previously studied material, review a note for learning,
-  or work through due reviews selects review. A request only to display a saved
-  review item doesn't select a tutoring mode.
-- Other requests to learn, understand, or practice a topic select teaching.
-
-Teaching includes its own checks of understanding. A check within a lesson
-doesn't select assessment.
+Use the mode the learner requested. Teaching includes brief checks of
+understanding. A request to display a saved item only retrieves that item.
 
 Read only the reference for the selected mode. When a request asks for more than
 one mode, such as a path and its first lesson, use them in the order requested.

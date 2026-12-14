@@ -10,18 +10,12 @@ Read the files you will change, the relevant plan in `plans/` if one exists, and
 related skills before proposing changes. Check the working tree and preserve
 unrelated changes.
 
-Use the repository's copies of the following guidance, even when a skill with
-the same name is installed in your environment:
-
-- For creating, changing, or testing skills, follow
-  [`collaborative-skill-writing`](skills/writing/collaborative-skill-writing/SKILL.md).
-  It defines how to clarify scope, draft for approval, maintain plans, and test
-  agent behavior.
-- For documentation prose, follow
-  [`technical-writing-guidelines`](skills/writing/technical-writing-guidelines/SKILL.md).
-- For Markdown and code, follow
-  [`coding-standards`](skills/programming/coding-standards/SKILL.md) and its
-  relevant language references.
+Use the repository copies of
+[coding-standards](skills/programming/coding-standards/SKILL.md) and
+[technical-writing-guidelines](skills/writing/technical-writing-guidelines/SKILL.md)
+for the conventions relevant to the change. Use
+[collaborative-skill-writing](skills/writing/collaborative-skill-writing/SKILL.md)
+only when the user requests collaborative drafting or that skill.
 
 Refer to existing guidance rather than copying its rules into this file or
 another skill. When proposed instructions overlap with an existing skill,
@@ -83,26 +77,18 @@ When you add a skill or change its frontmatter or directory layout, run the
 with `skills-ref validate <skill-directory>`. If the validator is unavailable,
 report that specification validation did not run.
 
-Distinguish structural checks from behavioral tests:
-
-- Formatting, linting, and specification validation check file structure and
-  conventions. They do not establish that an agent follows the instructions.
-- Behavioral tests check what agents do with the skill. Follow
-  [`collaborative-skill-writing`](skills/writing/collaborative-skill-writing/SKILL.md)
-  for test design, approval, trials, and reporting.
-
-When reporting changes, state what was written, which checks and tests ran, what
-their results establish, and what remains unverified. Do not describe untested
-behavior as verified.
+For a behavior change, describe a realistic request and the observable result
+that would count as success. Check a nearby case where the skill should stay out
+of the way. Run model trials only within an authorized budget. Report structural
+checks separately from observed agent behavior.
 
 ## Maintain the repository
 
 When an approved change adds, removes, renames, or changes the purpose of a
 skill, update its entry in the README catalog.
 
-Keep relevant plans consistent with approved work. Follow
-[`collaborative-skill-writing`](skills/writing/collaborative-skill-writing/SKILL.md)
-for plan creation, updates, and retention.
+Update a plan when the user asks or work spans sessions. Preserve confirmed
+decisions and distinguish proposals from results.
 
 Limit changes to the requested work and supporting updates it requires. Report
 unrelated issues without fixing them unless the user approves.

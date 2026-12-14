@@ -17,9 +17,9 @@ programming, writing, and more.
 
 - [`coding-standards`](skills/programming/coding-standards/SKILL.md): Applies
   coding conventions and tool configurations when writing or reviewing code.
-- [`collaborative-coding`](skills/programming/collaborative-coding/SKILL.md):
-  Keeps you involved and able to explain the code while an agent writes most of
-  it.
+- [`collaborative-coding`](skills/programming/collaborative-coding/SKILL.md): On
+  request, lets you direct consequential design choices while the agent
+  implements and verifies the code.
 - [`commit-message-guidelines`](skills/programming/commit-message-guidelines/SKILL.md):
   Writes and reviews commit messages with consistent structure and formatting.
 - [`craft-coding`](skills/programming/craft-coding/SKILL.md): Coaches and
@@ -29,8 +29,8 @@ programming, writing, and more.
 ### Writing
 
 - [`collaborative-skill-writing`](skills/writing/collaborative-skill-writing/SKILL.md):
-  Keeps you involved and able to explain an Agent Skill while an agent drafts
-  most of it.
+  On request, helps you turn a preference or observed failure into a focused
+  skill and evaluate its effect.
 - [`technical-writing-guidelines`](skills/writing/technical-writing-guidelines/SKILL.md):
   Applies consistent style and wording when writing or reviewing documentation.
 
