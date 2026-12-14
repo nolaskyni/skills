@@ -1,85 +1,23 @@
 ---
 name: technical-writing-guidelines
-description: >-
-  Write and review documentation in the user's style: the Google developer
-  documentation style guide plus the user's rules for tone, word choice,
-  symbols, headings, lists, code in text, placeholders, and cross-references.
-  Use whenever writing, editing, or reviewing documentation, such as READMEs,
-  guides, reference pages, and skills, or the prose in code comments,
-  docstrings, commit messages, and pull request descriptions.
+description:
+  Apply personal editorial conventions to technical documentation, READMEs,
+  guides, and reference material. Use for requested prose review and drafting.
 ---
 
-# Technical writing guidelines
+# Technical writing
 
-## Overview
+Follow project style and any rules specific to the format. For code and
+docstrings, use the applicable language conventions. Use the
+[Google developer documentation style guide](https://developers.google.com/style)
+as background for unresolved questions.
 
-Use this skill whenever you write, edit, or review prose that people or agents
-read to understand or use software. This includes documentation, such as
-READMEs, guides, reference pages, and skills, and the prose in code comments,
-docstrings, commit messages, and pull request descriptions.
+## Document structure
 
-When sources disagree, follow them in this order:
-
-1. The project's own documentation style, when it has one
-2. Another skill's rules for its own format, such as `commit-message-guidelines`
-   for commit messages, or `coding-standards` for docstring structure and code
-   samples
-3. This skill
-4. The Google developer documentation style guide
-
-When the text is in a Markdown file, also use the `coding-standards` skill and
-follow its Markdown reference. The reference covers Markdown syntax, such as
-alerts and lists, and the formatter and linter to run on the file.
-
-## Baseline
-
-Follow the
-[Google developer documentation style guide](https://developers.google.com/style).
-The following sections override the guide where they differ, and they restate
-the rules that agents often miss.
-
-When this skill doesn't answer a question, such as how to hyphenate a compound
-word or write alt text, read the page of the guide that covers it, starting from
-the guide's index. Don't read the whole guide first. If the guide can't be
-retrieved, tell the user, and continue from this skill and what you know of the
-guide.
-
-## READMEs
-
-Use Google's [README guidance][google-readmes] as the content baseline for a
-README, and use GitHub's [repository README guidance][github-readmes] for
-GitHub-specific behavior. Keep a README short enough to help readers start using
-or contributing to a project, and link to dedicated documentation for detailed
-material.
-
-Name the `README.md` file exactly, including its capitalization, and put it in
-the top-level directory of the project or package. Don't put a project or
-package README in its documentation directory.
-
-When you create a project or package `README.md` file, or the user asks you to
-reorganize one, read the `assets/readme-template.md` file and use it as an
-outline. Treat every section in the template as conditional. Include a section
-only when it helps the intended reader understand, install, use, develop, or
-support the project. Remove sections that don't apply, and change the order when
-another order better serves the project.
-
-When you edit an existing README without a request to reorganize it, preserve
-its structure. Fill information gaps in place instead of replacing the document
-with the template.
-
-A package-level README must identify what the package contains and does, its
-status, how to use it, where to get help, and where to find fuller
-documentation. A repository README must explain what the project does, why it is
-useful, how to start, and where users can get help or contribute.
-
-Include an "AI usage" section only when the user requests it, the project
-already discloses AI involvement, or a policy requires the disclosure. Describe
-the actual AI involvement and the actual review or testing process. Don't claim
-human review, validation, or authorship that didn't happen.
-
-[google-readmes]: https://google.github.io/styleguide/docguide/READMEs.html
-[github-readmes]:
-  https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+Lead with the task, outcome, or decision the reader needs. Put conditions and
+prerequisites before actions. Keep a README short and link to details. When
+creating or reorganizing one, use the [README guidance](references/readme.md)
+and [template](assets/readme-template.md).
 
 ## Tone
 
@@ -177,80 +115,14 @@ Also follow these rules:
 - Write dates as "January 19, 2026." When a date must be numeric, use
   "2026-01-19."
 
-## Symbols
+## Headings and navigation
 
-In prose, write words instead of symbols that stand for words:
+Give headings unique names in sentence case. Start task headings with a verb.
+Keep questions for FAQs. Preserve the spelling of proper names and interface
+labels. Use descriptive link text and relative links within a project.
 
-- Write "to," "then," or "becomes" instead of an arrow, such as `→` or `->`.
-- Write "about" or "approximately" instead of `~`.
-- Write "3.10 or later" or "at least 8 GB" instead of a comparison symbol, such
-  as `>=` or `≥`.
-- Write menu paths in words: "In the **Settings** menu, click **Credentials**."
-  For a long path, give each menu its own numbered step. Never put `>` between
-  menu names.
-
-Keyboard shortcuts are the exception. Put each key in its own `<kbd>` element,
-and join keys that the reader holds down together with `+` and no spaces, as in
-`<kbd>Control</kbd>+<kbd>C</kbd>`. For keys that the reader presses one after
-another, write "then," as in `press <kbd>G</kbd>, then <kbd>I</kbd>`. Follow
-these rules for key names and operating systems:
-
-- Capitalize letter keys, as in `<kbd>S</kbd>`.
-- Spell out modifier keys, such as Control, Command, and Option, and keys that
-  look like punctuation, such as Plus, Minus, and Comma.
-- Write arrow keys as words, as in `<kbd>Up Arrow</kbd>`.
-- When a shortcut differs by operating system, give the Windows and Linux
-  shortcut first and the macOS one in parentheses, as in
-  `<kbd>Control</kbd>+<kbd>C</kbd> (or <kbd>Command</kbd>+<kbd>C</kbd> on macOS)`.
-
-In code, math, and tables, symbols are fine. Use the correct character, such as
-`≥`, `×`, or `°`, not an ASCII stand-in, such as `>=`, `x`, or `deg`. Other
-non-ASCII characters are fine anywhere, but take care with characters that look
-like ASCII ones, such as the minus sign, curly quotes, and the non-breaking
-space, because raw text can't show the difference.
-
-For rendered mathematical expressions, follow the source syntax specified by
-`coding-standards` or the document's math-rendering tool. LaTeX commands such as
-`\times` and `\geq` produce mathematical symbols and aren't ASCII substitutes
-for them.
-
-In a document that renders math, write a power of ten in math syntax, such as
-`$2.6 \times 10^{-7}$`, not in E notation, such as `2.6e-07`, which is code
-syntax. Keep E notation in code, in commands, and in names, such as the setting
-name `adam-lr-1e-3`.
-
-Never use em dashes or en dashes. In Pandoc files, this includes `---` and `--`
-inside a sentence, which Pandoc turns into dashes. Use a period, comma, colon,
-or parentheses instead, or rewrite the sentence.
-
-In prose, write ranges with "to," as in "Python 3.10 to 3.13." In tables and
-other tight spaces, use a hyphen with no spaces, as in "2012-2016."
-
-## Headings and page structure
-
-Write headings in sentence case. Capitalize the first word and preserve the
-casing of proper names, acronyms, and code identifiers. When quoting an
-interface label or the title of another work, use its original casing.
-
-Start a task heading with a verb, as in "Configure a remote." Write statement
-headings such as "Features." FAQ entries can be questions, such as "Does
-Tidepool delete files from my bucket?" Omit the final period in headings.
-
-Give every heading a unique name within its file, so that a reference such as
-the "Examples" section points to one place. When a repeated name feels natural,
-qualify it, as in "Python examples."
-
-Put text between a heading and its first subheading when readers need help
-understanding what the subsections have in common or choosing among them. Refer
-to them as "the following sections," not "this section" or "these sections,"
-which are ambiguous. A page title, catalog, or reference outline can lead
-directly into subheadings when their relationship is clear from the headings
-alone.
-
-Use these sections where they help the reader: an introduction that says what
-the reader will do, a "Before you begin" section for prerequisites, expected
-output after a step, a "Next steps" section, an FAQ, and a closing summary.
-Don't label a summary "TL;DR."
+For page hierarchy, cross-references, and how to write symbols or key
+combinations, consult the [formatting reference](references/formatting.md).
 
 ## Lists, tables, and procedures
 
@@ -294,173 +166,29 @@ Use a note or warning only for something the reader must not miss, and never put
 two in a row. Don't put a step, a prerequisite, or something the reader needs to
 continue inside a note.
 
-## Code in text and placeholders
+## Code and placeholders
 
-Use code font for anything the reader types, runs, or matches exactly, such as
-commands, flags, filenames, paths, names from code, environment variables, and
-literal values like `true`. Don't use code font for product names or domain
-names, and link to a URL that the reader opens in a browser instead.
+Put exact commands, options, identifiers, values, filenames, and paths in
+backticks. Write "file" after a filename, outside any link. Keep punctuation
+outside literal strings. Fence examples with a language and omit prompts from
+copyable commands.
 
-Also follow these rules for code in text:
+Write `<lowercase-with-hyphens>` for a placeholder in a syntax description and
+`UPPERCASE-WITH-HYPHENS` in a command to copy. See the
+[formatting reference](references/formatting.md) for examples and exceptions.
 
-- Don't use code as an English word. Write "send a `POST` request," not "`POST`
-  the data."
-- Never make code plural or possessive. Write "the value of `ADDRESS`," not
-  "`ADDRESS`'s value."
-- Add "file" after a filename, as in "the `.gitignore` file." When the filename
-  is linked, keep "file" outside the link, as in "the [`.gitignore`](.gitignore)
-  file."
-- Don't put quotation marks around code unless they're part of the code.
-- Use code font, not `<kbd>`, for text that the reader types, such as a command.
+## Check a saved document
 
-Fence every code block and name its language, as in ` ```sh `, or ` ```text `
-for output. Never mark a code block by indenting it. For line length and
-indentation inside code, follow `coding-standards`.
-
-Omit shell prompts from commands and scripts intended to be copied and run,
-including commands split across multiple lines. Use `$` only in terminal
-transcripts where it helps distinguish commands from output. Put it before each
-new command, never before continuation lines.
-
-Write placeholders in one of two styles, depending on what the reader does with
-them:
-
-- To show syntax, such as a command synopsis or the form of a template, use Git
-  style. Write `<lowercase-with-hyphens>` for a value, `[...]` for an optional
-  part, `a | b` for a choice, `( )` to group a choice, and `...` for a part that
-  can repeat, as in `git commit [-m <message>]`.
-- For content that the reader fills in and uses, such as a command they run or a
-  Markdown template they copy, use GitHub style. Write `UPPERCASE-WITH-HYPHENS`
-  where the value goes, ideally inside a string, as in
-  `tidepool remote add NAME URL`.
-
-Git style matches Git's own documentation and doesn't clash with all-caps
-literals, such as `BREAKING CHANGE`. GitHub style is safe to paste into a shell
-and doesn't clash with angle brackets in code, such as generics or HTML.
-
-Always put a placeholder in code font. In a code block, write it without
-backticks: the block is already code font, and backticks would become part of
-the text. In a template file shown as rendered Markdown, put each placeholder in
-backticks. If a placeholder would need literal angle brackets around it, as an
-email address does, show a filled-in example instead. In a Markdown template,
-describe optional sections in prose rather than marking them with `[...]`. After
-a command with placeholders, explain them as the "Lists, tables, and procedures"
-section describes.
-
-## Cross-references
-
-Link to another file with a path relative to the current file. Integrate the
-link into the sentence when it supports the instruction. For a standalone
-reference, introduce the link with "For more information, see":
-
-```markdown
-For more information, see [Push data](push-data.md).
-```
-
-When the link text doesn't show why the destination is relevant, say what it's
-about. Write "about," not "on":
-
-```markdown
-For more information about remotes, see [Push data](push-data.md).
-```
-
-For link text, use either the destination's exact title, with the title's
-capitalization, or a description capitalized as part of the sentence, as in
-`see [how to push data](push-data.md)`. Link text must make sense on its own, so
-never use "click here," "here," or "this document" as link text. Don't put link
-text in quotation marks.
-
-Refer to a section of the same file by name, in quotation marks, with the word
-"section," and without a link, as in `see the "Backticks" section`. Agents
-mostly read raw Markdown, and a link to a heading breaks when the heading is
-renamed. In a long document that people read on GitHub, you can link to the
-section instead, as in `see the [Backticks](#backticks) section`.
-
-Capitalize the label in a reference to a numbered or lettered part of a
-publication, such as Figure 1, Algorithm 1, Section 3.2, Equation (1), Table 2,
-or Appendix A. Preserve the source's numbering, including parentheses around
-equation numbers. For example, write "Equation (1)" if the source labels it
-`(1)`, and "Equation 1" if the source labels it `1`. Use lowercase for generic
-references, such as "the figure," "the algorithm," and "the next section."
-
-Refer to another skill by name in code font, as in `coding-standards`, without a
-link. Skills are often installed one folder at a time, so a relative path from
-one skill to another can break.
-
-Write example links as code, as this section does, because editors and
-markdownlint flag a link whose file or heading doesn't exist.
-
-Put the title of a full-length work, such as a book, in italics, as in _The
-Chicago Manual of Style_.
-
-## Final check
-
-Before presenting a documentation draft for approval, review it against all
-applicable rules in this skill and correct violations. Review intermediate
-drafts, not only text you write to a file or present as finished.
-
-Treat documentation inside Markdown code fences as documentation during this
-review. Exclude actual code examples and literal strings from prose-only checks.
-Preserve explicit user-approved exceptions.
-
-When command execution and temporary-file creation are permitted, save the
-complete proposed reply, including surrounding prose and fenced documentation,
-to a temporary Markdown file. Before presenting the draft, run the
-`scripts/check_draft_style.py` file with the following command:
+Use the optional checker for a substantial draft or a requested style audit. Run
+it from the skill directory with the path to the Markdown file.
 
 ```sh
-uv run --no-project --no-python-downloads --python 3.14 \
-  "SKILL-DIRECTORY/scripts/check_draft_style.py" "DRAFT-PATH"
+uv run --no-project --no-python-downloads --python 3.14 scripts/check_draft_style.py DRAFT-PATH
 ```
 
-Replace the following:
-
-- `SKILL-DIRECTORY` with the absolute path to this skill's directory
-- `DRAFT-PATH` with the absolute path to the temporary Markdown file
-
-The command requires uv and an available Python 3.14 interpreter. uv prepares
-the declared parser dependency in an isolated environment.
-
-Read the helper's JSON report. A report with exit `0` means no candidates, and a
-report with exit `1` means candidates need review. Treat a missing report, exit
-`2`, or a launcher failure as an incomplete check.
-
-The report names a rule for each candidate. Review each candidate against the
-matching rule:
-
-- `list-introduction`: the introduction rule in the "Lists, tables, and
-  procedures" section
-- `filename-word`: the rule to add "file" after a filename, in the "Code in text
-  and placeholders" section
-- `bold-label-colon`: the bold-label rule in the "Lists, tables, and procedures"
-  section
-
-Correct genuine violations, update the temporary file, and rerun the helper.
-Preserve approved exceptions rather than changing text only to clear a finding.
-Present the text of the last checked file as your reply, without rewording it.
-If you change anything, including notes or a summary, save the change to the
-file and check it again first.
-
-The helper cannot judge sentence completeness or whether a heading introduces a
-list. Its report does not replace the full prose review.
-
-If the check cannot complete with the available permissions and tools, perform
-the review manually and state that the helper did not complete. Don't install
-tools or change project configuration as a fallback.
-
-Use the following checks as part of the review, not as a substitute for checking
-the rest of this skill. Search the prose for the following:
-
-- Em dashes, en dashes, and arrows (`—`, `–`, `→`, and `->`)
-- `~` used for "about," and `>` between menu names
-- A `+` in prose that isn't between two `<kbd>` elements
-- Exclamation marks and emoji
-- "Please," "simply," "just," "easy," "let's," "e.g.," "i.e.," and "via"
-- "Currently," "soon," and "latest," and "now" or "new" where they describe the
-  product or its features
-
-Then check that headings are in sentence case, unique within the file, and not
-questions outside an FAQ, that each list ends every item with a period or none,
-and that placeholders use the right style. Finally, reread the text once for the
-rules that a search can't find, such as active voice and conditions before
-instructions.
+Replace `DRAFT-PATH` with the file path. The JSON report flags possible issues
+with list introductions, inconsistent periods in simple lists, filenames, bold
+labels, and quoted references to headings without the word "section". It also
+flags exclamation marks and phrases such as "simply" and "click on" in prose.
+Exit status 0 means no candidates, 1 means review the findings in context, and 2
+means the check failed. Preserve literal examples and intentional exceptions.

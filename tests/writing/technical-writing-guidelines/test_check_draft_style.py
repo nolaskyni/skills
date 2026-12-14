@@ -21,7 +21,15 @@ _SCRIPT = (
 # Saved trial replies live in the ignored plans folder, so replay tests
 # skip in a fresh clone.
 _EVIDENCE = _REPOSITORY / "plans" / "evals" / "list-introduction-integration-2026-11-17"
-_RULES = ["list-introduction", "filename-word", "bold-label-colon"]
+_RULES = [
+    "list-introduction",
+    "filename-word",
+    "bold-label-colon",
+    "list-punctuation",
+    "section-word",
+    "word-choice",
+    "exclamation",
+]
 
 
 @pytest.mark.parametrize(
@@ -63,6 +71,28 @@ _RULES = ["list-introduction", "filename-word", "bold-label-colon"]
             [("bold-label-colon", 1), ("list-introduction", 3)],
         ),
         ("The **important** part is bold.\n", []),
+        ("# Steps\n\n- Install it.\n- Configure it\n", [("list-punctuation", 4)]),
+        ("# Steps\n\n- Install it\n- Configure it.\n", [("list-punctuation", 3)]),
+        ("# Steps\n\n1. Install it.\n2. Click **Save**.\n", []),
+        ("# Options\n\n- Red\n- Blue\n", []),
+        ("# Steps\n\n- Set up:\n  - Red\n  - Blue\n- Finish.\n", []),
+        ('See the "Setup" for help.\n\n## Setup\n', [("section-word", 1)]),
+        ('Read the "Setup" section.\n\n## Setup\n', []),
+        ('See the "Setup" and "Usage" sections.\n\n## Setup\n\n## Usage\n', []),
+        ('Select "Setup" in the menu.\n\n## Setup\n', []),
+        ('Use the literal `see "Setup"`.\n\n## Setup\n', []),
+        ('See "Setup".\n\n## Other\n', []),
+        ("Simply open the file!\n", [("word-choice", 1), ("exclamation", 1)]),
+        ("Click on **Save**.\n", [("word-choice", 1)]),
+        ("Click **Save**.\n", []),
+        ('Avoid "simply," "basically," and "click on" in instructions.\n', []),
+        ('# Steps\n\n- Read "Why this works."\n- Finish.\n', []),
+        ('The label is "Save!" and the status is `Done!`.\n', []),
+        ("| Use | Avoid |\n| --- | --- |\n| click | click on |\n", []),
+        ("`Click on Save!`\n\n```text\nSimply!\n```\n", []),
+        ("---\ntitle: Simply!\n---\nClick **Save**.\n", []),
+        ("![Logo](image.png)\n\n<!-- Simply! -->\n", []),
+        ("```md\nSimply click **Save**.\n```\n", [("word-choice", 2)]),
         ("Use `**Fast**: uploads` as the form.\n", []),
     ],
 )

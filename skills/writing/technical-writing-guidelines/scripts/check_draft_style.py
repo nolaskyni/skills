@@ -15,7 +15,21 @@ if TYPE_CHECKING:
     from markdown_it.token import Token
     from markdown_it.tree import SyntaxTreeNode
 
-_RULES = ["list-introduction", "filename-word", "bold-label-colon"]
+_RULES = [
+    "list-introduction",
+    "filename-word",
+    "bold-label-colon",
+    "list-punctuation",
+    "section-word",
+    "word-choice",
+    "exclamation",
+]
+_WORD_CHOICE = re.compile(r"\b(simply|basically|click on|in order to)\b", re.IGNORECASE)
+_SECTION_REFERENCE = re.compile(
+    r'\b(?:see|read|refer to|review|consult)\s+(?:the\s+)?"([^"]+)"'
+    r"(?!\s+(?:sections?\b|and\b|or\b)|,)",
+    re.IGNORECASE,
+)
 _FILENAME_PATTERN = re.compile(
     r"[\w-]+(?:\.[\w-]+)*\.(?:md|py|json|ya?ml|toml|txt|csv|html|css|js|ts|lua"
     r"|ipynb|sh|ini|cfg|lock)"
@@ -106,6 +120,7 @@ def main() -> int:
                     "does not judge sentence completeness or heading relevance",
                     "requires manual review of user-approved exceptions",
                     "checks code-formatted filenames without a slash only",
+                    "checks quoted references to known headings and simple lists only",
                     "does not check other writing rules",
                     "supports CommonMark with tables and labeled Markdown draft fences",
                 ],
@@ -149,16 +164,30 @@ def _document_findings(
         MarkdownIt("commonmark").enable("table").parse("".join(lines))
     )
     candidates: list[Finding] = []
+    headings = {
+        node.children[0].content.casefold()
+        for node in root.walk()
+        if node.type == "heading" and node.children
+    }
     for parent in root.walk():
         if parent.type == "inline" and parent.map and parent.token:
             candidates.extend(
-                _inline_findings(parent.token, line_offset + parent.map[0] + 1)
+                _inline_findings(
+                    parent.token,
+                    line_offset + parent.map[0] + 1,
+                    headings,
+                    is_table_cell=bool(
+                        parent.parent and parent.parent.type in {"th", "td"}
+                    ),
+                )
             )
         previous: SyntaxTreeNode | None = None
         for node in parent.children:
             if _is_comment(node):
                 continue
             is_list = node.type in {"bullet_list", "ordered_list"}
+            if is_list:
+                candidates.extend(_list_punctuation_findings(node, line_offset))
             if is_list and node.map and not _introduces_list(previous):
                 candidates.append(
                     Finding(
@@ -204,11 +233,64 @@ def _introduces_list(previous: SyntaxTreeNode | None) -> bool:
     return text.rstrip().endswith(":")
 
 
-def _inline_findings(inline: Token, first_line: int) -> list[Finding]:
+def _list_punctuation_findings(node: SyntaxTreeNode, offset: int) -> list[Finding]:
+    """Compare sibling items only when each contains a single paragraph."""
+    missing: list[int] = []
+    for item in node.children:
+        if len(item.children) != 1 or not item.map:
+            return []
+        paragraph = item.children[0]
+        if paragraph.type != "paragraph":
+            return []
+        inline = paragraph.children[0].token
+        if not inline or not inline.children:
+            return []
+        text = "".join(token.content for token in inline.children).rstrip()
+        text = text.rstrip('"”’')
+        if text.endswith((":", ";", "?", "!")):
+            return []
+        if not text.endswith("."):
+            missing.append(offset + item.map[0] + 1)
+    if len(missing) == len(node.children):
+        return []
+    return [
+        Finding(
+            "list-punctuation", line, "check inconsistent periods across list items"
+        )
+        for line in missing
+    ]
+
+
+def _prose_findings(text: str, line: int, headings: set[str]) -> list[Finding]:
+    candidates: list[Finding] = []
+    prose = re.sub(r'"[^"]*"|“[^”]*”', "", text)
+    for match in _WORD_CHOICE.finditer(prose):
+        candidates.append(
+            Finding(
+                "word-choice", line, f'consider shortening or omitting "{match[0]}"'
+            )
+        )
+    if re.search(r"!(?!=)", prose):
+        candidates.append(Finding("exclamation", line, "review the exclamation mark"))
+    for match in _SECTION_REFERENCE.finditer(text):
+        if match[1].casefold() in headings:
+            candidates.append(
+                Finding(
+                    "section-word", line, f'check whether "{match[1]}" needs "section"'
+                )
+            )
+    return candidates
+
+
+def _inline_findings(
+    inline: Token, first_line: int, headings: set[str], *, is_table_cell: bool
+) -> list[Finding]:
     tokens = inline.children or []
     candidates: list[Finding] = []
     line = first_line
     for index, token in enumerate(tokens):
+        if token.type == "text" and not is_table_cell:
+            candidates.extend(_prose_findings(token.content, line, headings))
         if token.type == "code_inline" and _FILENAME_PATTERN.fullmatch(token.content):
             prefix = "".join(item.content for item in tokens[:index])
             suffix = "".join(item.content for item in tokens[index + 1 :])
