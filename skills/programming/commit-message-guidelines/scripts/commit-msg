@@ -1,0 +1,11 @@
+#!/bin/sh
+# Give advice without editing the message or vetoing intentional exceptions.
+checker="$HOME/.agents/skills/commit-message-guidelines/scripts/check_commit_message.py"
+if [ -f .commit-scopes ]; then
+    set -- --scopes-file .commit-scopes "$1"
+fi
+if ! uv run --offline --no-project --no-python-downloads --python 3.14 \
+    "$checker" --advice "$@"; then
+    printf '%s\n' 'Commit message check unavailable' >&2
+fi
+exit 0

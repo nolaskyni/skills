@@ -30,6 +30,10 @@ _RULES = [
     "footer-order",
     "footer-block",
     "footer-duplicates",
+    "issue-conflict",
+    "footer-label",
+    "breaking-marker",
+    "header-scope",
 ]
 
 
@@ -37,6 +41,15 @@ _RULES = [
     "source",
     [
         "docs: clarify local setup requirements\n",
+        "docs: clarify issue fields\n\nFiles: #123\n",
+        "fix: preserve zero\n\nFixes: #1\nFixes: #10\nReferences: #11\n",
+        "docs: explain usage\n\nNote: use `Fixes: #1` for issues.\n",
+        "docs: explain usage\n\nTracker: #12\n",
+        "docs: explain usage\n\nChanges: remove outdated options.\n",
+        "feat!: remove flags\n\nBREAKING CHANGE: remove flags\n\nUse the config.\n",
+        "fix: preserve zero\n\nFixes: #41\n",
+        "docs: explain references\n\nReferences #41 in the setup guide.\n",
+        "fix: preserve zero\n\nThis fixes #41.\n",
         (
             "docs: clarify README setup instructions\n\n"
             "Co-authored-by: Codex <noreply@openai.com>\n"
@@ -184,6 +197,54 @@ def test_accepts_structurally_valid_messages(tmp_path: Path, source: str) -> Non
             [("special-footer-format", 3)],
         ),
         (
+            (
+                "fix: preserve an explicit timeout of 0\n\n"
+                "Use the default timeout of 30 only when no timeout is specified.\n\n"
+                "Fixes #41.\n"
+            ),
+            [("footer-format", 5)],
+        ),
+        (
+            "fix: preserve zero\n\nFixes: #41\nFixes: #41\n",
+            [("footer-duplicates", 4)],
+        ),
+        (
+            "fix: preserve zero\n\nFixes: #41\nReferences: #41\n",
+            [("issue-conflict", 4)],
+        ),
+        (
+            "fix: preserve zero\n\nCloses: #2\nFixes: #3\nReferences: #2\n",
+            [("issue-conflict", 5)],
+        ),
+        ("fix: preserve zero\n\nfixes: #41\n", [("footer-label", 3)]),
+        ("fix: preserve zero\n\nFixse: #41\n", [("footer-label", 3)]),
+        ("fix: preserve zero\n\nRefrences: #42\n", [("footer-label", 3)]),
+        ("fix: preserve zero\n\ncloses #41.\n", [("footer-label", 3)]),
+        (
+            "fix: preserve zero\n\nreviewed-by: Ada <ada@example.org>\n",
+            [("footer-label", 3)],
+        ),
+        (
+            "fix: preserve zero\n\nCo-authord-by: Ada <ada@example.org>\n",
+            [("footer-label", 3)],
+        ),
+        (
+            "feat!: change API\n\nbreaking change: remove x\n\nUse y.\n",
+            [("footer-label", 3)],
+        ),
+        (
+            "feat: change API\n\nBREAKING CHANGE: remove x\n\nUse y.\n",
+            [("breaking-marker", 1)],
+        ),
+        ("feat(api)!: change API\n", [("breaking-marker", 1)]),
+        (
+            "feat!: change API\n\nBREAKING CHANGE: remove x\n\nFixes: #9\n",
+            [("special-footer-format", 3)],
+        ),
+        ("fix: preserve zero\n\nFixes #41\n", [("footer-format", 3)]),
+        ("feat: add search\n\nCloses #7\n", [("footer-format", 3)]),
+        ("docs: add setup\n\nReferences #9.\n", [("footer-format", 3)]),
+        (
             "fix: preserve defaults\n\nCloses: #1, #2\n",
             [("footer-format", 3)],
         ),
@@ -330,7 +391,7 @@ def _launcher_environment() -> dict[str, str]:
     return environment
 
 
-def _run_checker(*paths: Path) -> subprocess.CompletedProcess[str]:
+def _run_checker(*paths: Path | str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(_SCRIPT), *(str(path) for path in paths)],
         capture_output=True,
@@ -338,3 +399,41 @@ def _run_checker(*paths: Path) -> subprocess.CompletedProcess[str]:
         check=False,
         timeout=5,
     )
+
+
+@pytest.mark.parametrize(
+    ("header", "expected"),
+    [
+        ("feat(ui): add search", []),
+        ("feat: add search", []),
+        ("feat(api): add search", ["header-scope"]),
+    ],
+)
+def test_scope_allowlist(tmp_path: Path, header: str, expected: list[str]) -> None:
+    scopes = tmp_path / "allowed scopes"
+    scopes.write_text("# Front end\n\nui\ncli\n", encoding="utf-8")
+    message = tmp_path / "message"
+    message.write_text(header + "\n", encoding="utf-8")
+    result = _run_checker("--scopes-file", scopes, message)
+    assert result.returncode == int(bool(expected)), result.stderr
+    findings = json.loads(result.stdout)["documents"][0]["findings"]
+    assert [item["rule"] for item in findings] == expected
+
+
+def test_missing_scope_file_is_an_error(tmp_path: Path) -> None:
+    message = tmp_path / "message"
+    message.write_text("feat: add search\n", encoding="utf-8")
+    result = _run_checker("--scopes-file", tmp_path / "missing", message)
+    assert result.returncode == 2
+    assert result.stdout == ""
+    assert "missing" in result.stderr
+
+
+def test_repository_scopes_match_the_skill_catalog() -> None:
+    expected = {
+        path.parent.name for path in (_REPOSITORY / "skills").glob("*/*/SKILL.md")
+    }
+    configured = (
+        (_REPOSITORY / ".commit-scopes").read_text(encoding="utf-8").splitlines()
+    )
+    assert set(configured) == expected
