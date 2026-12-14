@@ -111,13 +111,10 @@ unrelated issues without fixing them unless the user approves.
 
 Follow the repository's copy of
 [`commit-message-guidelines`](skills/programming/commit-message-guidelines/SKILL.md).
-The following repository rules take precedence over the skill's scope and
-attribution rules:
+Apply its attribution rules alongside the README's "AI usage" disclosure.
 
-- When a commit changes one skill, use the skill's directory name as the scope,
-  such as `docs(coding-standards): add Lua rules`. Use the same scope for a
-  change to that skill's README catalog entry. Omit the scope when a commit
-  spans multiple skills or changes only repository files, such as the
-  `AGENTS.md` or `README.md` file or root configuration.
-- Don't add agent co-author trailers to commits. The README's "AI usage" section
-  discloses how agents contribute to this repository.
+When a commit changes one skill, use the skill's directory name as the scope,
+such as `docs(coding-standards): add Lua rules`. Use the same scope for a change
+to that skill's README catalog entry. Omit the scope when a commit spans
+multiple skills or changes only repository files, such as the `AGENTS.md` or
+`README.md` file or root configuration.
