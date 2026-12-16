@@ -61,7 +61,7 @@ demonstrate the milestone outcome.
 
 A new path's first milestone isn't always the right place to start, because the
 user's experience can cover several milestones. A placement check samples the
-milestone outcomes in order to choose the starting milestone from evidence.
+milestone outcomes to help you choose where to start.
 
 Make a placement check the new path's first action when both of the following
 are true:
