@@ -11,10 +11,10 @@ related skills before proposing changes. Check the working tree and preserve
 unrelated changes.
 
 Use the repository copies of
-[coding-standards](skills/programming/coding-standards/SKILL.md) and
-[technical-writing-guidelines](skills/writing/technical-writing-guidelines/SKILL.md)
+[`coding-standards`](skills/programming/coding-standards/SKILL.md) and
+[`technical-writing-guidelines`](skills/writing/technical-writing-guidelines/SKILL.md)
 for the conventions relevant to the change. Use
-[collaborative-skill-writing](skills/writing/collaborative-skill-writing/SKILL.md)
+[`collaborative-skill-writing`](skills/writing/collaborative-skill-writing/SKILL.md)
 only when the user requests collaborative drafting or that skill.
 
 Refer to existing guidance rather than copying its rules into this file or
