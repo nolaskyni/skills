@@ -249,8 +249,8 @@ the program that runs them defines globals, such as Hammerspoon's `hs`. List
 those names in a `.luarc.json` file, as in
 `{ "diagnostics": { "globals": ["hs"] } }`.
 
-For each file you change, follow these steps within the cleanup scope defined in
-the "Tooling" section of [`coding-standards`](../SKILL.md):
+For each file you change, follow these steps using the scope rules in the "Tool
+configuration" section of [`coding-standards`](../SKILL.md):
 
 1. Preview the formatting changes:
 

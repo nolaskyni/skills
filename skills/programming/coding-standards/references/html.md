@@ -69,9 +69,9 @@ attributes.
 
 ## Comments
 
-Write comments as the "Comments" section of [`coding-standards`](../SKILL.md)
-describes, with `<!-- -->` delimiters. Put a comment on the line above the
-element it explains.
+Write comments as the "Comments and documentation" section of
+[`coding-standards`](../SKILL.md) describes, with `<!-- -->` delimiters. Put a
+comment on the line above the element it explains.
 
 For example:
 
@@ -119,8 +119,8 @@ the most recent releases, such as with `npx oxfmt@latest`. In a new project, add
 because Oxfmt hasn't reached version 1.0 and its output can change between
 releases. If the project's HTML files have `<style>` elements, also add the
 Stylelint packages that the "Tooling" section of [CSS](css.md) lists. For each
-file you change, follow these steps within the cleanup scope defined in the
-"Tooling" section of [`coding-standards`](../SKILL.md):
+file you change, follow these steps using the scope rules in the "Tool
+configuration" section of [`coding-standards`](../SKILL.md):
 
 1. Format the file:
 

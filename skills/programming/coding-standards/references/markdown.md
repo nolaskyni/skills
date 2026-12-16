@@ -87,7 +87,7 @@ block quote that directly follows a line of text as part of that paragraph.
 
 Write headings in sentence case. Capitalize the first word and preserve the
 casing of proper names, acronyms, and code identifiers. Follow the "Headings and
-page structure" section of `technical-writing-guidelines` when available.
+navigation" section of `technical-writing-guidelines` when available.
 
 ### Lists
 
@@ -308,7 +308,7 @@ the most recent releases, such as with `npx oxfmt@latest`. In a new project with
 a `package.json` file, add `oxfmt` and `markdownlint-cli2` as development
 dependencies at exact versions, because Oxfmt hasn't reached version 1.0 and its
 output can change between releases. For each file you change, follow these steps
-within the cleanup scope defined in the "Tooling" section of
+using the scope rules in the "Tool configuration" section of
 [`coding-standards`](../SKILL.md):
 
 1. Apply automatic lint fixes:

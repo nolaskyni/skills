@@ -24,9 +24,9 @@ documentation. Keep the tool's names, such as `devDependencies` or
   doesn't read comments. Don't write comments in them.
 - Use the `.jsonc` extension for a configuration file whose tool reads comments,
   when the tool accepts that name. When the tool requires a specific filename,
-  such as `tsconfig.json`, keep it, and write comments only if the tool reads
-  them. Write comments as the "Comments" section of
-  [`coding-standards`](../SKILL.md) describes.
+  such as for a `tsconfig.json` file, keep that filename. Write comments only if
+  the tool reads them. Write comments as the "Comments and documentation"
+  section of [`coding-standards`](../SKILL.md) describes.
 - Use the `.geojson` extension for GeoJSON, as the "Coordinates" section
   describes.
 - Don't write trailing commas in any JSON or JSONC file. VS Code warns about
@@ -159,8 +159,8 @@ comments, and trailing commas in `.json` files. Node's `JSON.parse` rejects all
 three, so use it to check `.json` files. Don't use it on JSONC files, VS Code
 files, or other files that allow comments.
 
-For each file you change, follow these steps within the cleanup scope defined in
-the "Tooling" section of [`coding-standards`](../SKILL.md):
+For each file you change, follow these steps using the scope rules in the "Tool
+configuration" section of [`coding-standards`](../SKILL.md):
 
 1. Format the file:
 

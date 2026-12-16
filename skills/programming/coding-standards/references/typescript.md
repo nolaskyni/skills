@@ -158,7 +158,7 @@ a project, add the options for the kind of project:
 In a new project, add `typescript`, `oxfmt`, `oxlint`, `oxlint-tsgolint`, and
 `vitest` as development dependencies at exact versions, because Oxfmt hasn't
 reached version 1.0 and its output can change between releases. For each file
-you change, follow these steps within the cleanup scope defined in the "Tooling"
+you change, follow these steps using the scope rules in the "Tool configuration"
 section of [`coding-standards`](../SKILL.md):
 
 1. Apply automatic lint fixes:

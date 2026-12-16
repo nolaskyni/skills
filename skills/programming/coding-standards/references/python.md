@@ -215,8 +215,8 @@ Use the Ruff version that the project pins, such as with `uv run ruff`, and
 otherwise the most recent release, such as with `uvx ruff`. Run mypy in the
 environment that has the project's dependencies installed, such as with
 `uv run mypy`, because it needs them to check calls into libraries. For each
-file you change, follow these steps within the cleanup scope defined in the
-"Tooling" section of [`coding-standards`](../SKILL.md):
+file you change, follow these steps using the scope rules in the "Tool
+configuration" section of [`coding-standards`](../SKILL.md):
 
 1. Apply safe lint fixes. Don't pass `--unsafe-fixes`:
 

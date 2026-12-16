@@ -51,11 +51,12 @@ after a 0. Leave the layout as the two tools write it.
 
 ## Comments
 
-Write comments as the "Comments" section of [`coding-standards`](../SKILL.md)
-describes, with `/* */` delimiters. Put a comment that explains a rule on the
-line above its selector. When a style sheet has several parts, such as the
-styles for each component, start each part with a comment on its own line,
-followed by a blank line, as the guide's "Section Comments" rule shows.
+Write comments as the "Comments and documentation" section of
+[`coding-standards`](../SKILL.md) describes, with `/* */` delimiters. Put a
+comment that explains a rule on the line above its selector. When a style sheet
+has several parts, such as the styles for each component, start each part with a
+comment on its own line, followed by a blank line, as the guide's "Section
+Comments" rule shows.
 
 For example:
 
@@ -92,8 +93,8 @@ the most recent releases, such as with `npx oxfmt@latest`. In a new project, add
 `oxfmt`, `stylelint`, `stylelint-config-standard`, `stylelint-order`, and
 `postcss-html` as development dependencies at exact versions, because Oxfmt
 hasn't reached version 1.0 and its output can change between releases. For each
-file you change, follow these steps within the cleanup scope defined in the
-"Tooling" section of [`coding-standards`](../SKILL.md):
+file you change, follow these steps using the scope rules in the "Tool
+configuration" section of [`coding-standards`](../SKILL.md):
 
 1. Format the file:
 

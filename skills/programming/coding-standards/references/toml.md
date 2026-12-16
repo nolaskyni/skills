@@ -84,10 +84,10 @@ the keys, as in `status = "under-maintenance"`.
 
 ## Comments
 
-Write comments as the "Comments" section of [`coding-standards`](../SKILL.md)
-describes. Put a comment that explains a table on the line above its header. Use
-a trailing comment only for a short note, as in
-`select = ["B", "D"] # Bugbear and docstrings`.
+Write comments as the "Comments and documentation" section of
+[`coding-standards`](../SKILL.md) describes. Put a comment that explains a table
+on the line above its header. Use a trailing comment only for a short note, as
+in `select = ["B", "D"] # Bugbear and docstrings`.
 
 For example:
 
@@ -114,8 +114,8 @@ Oxfmt reports some syntax errors, such as an unclosed string, but it accepts
 duplicate keys and syntax that only TOML 1.1.0 allows. Python's `tomllib`
 rejects both, so use it to check each file. It needs Python 3.11 or later.
 
-For each file you change, follow these steps within the cleanup scope defined in
-the "Tooling" section of [`coding-standards`](../SKILL.md):
+For each file you change, follow these steps using the scope rules in the "Tool
+configuration" section of [`coding-standards`](../SKILL.md):
 
 1. Format the file:
 

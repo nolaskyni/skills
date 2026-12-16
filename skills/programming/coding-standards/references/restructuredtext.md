@@ -161,8 +161,8 @@ When the project pins a version of a tool, such as in its development
 dependencies, run that version, such as with `uv run`. Otherwise, run its most
 recent release with `uvx`.
 
-For each file you change, follow these steps within the cleanup scope defined in
-the "Tooling" section of [`coding-standards`](../SKILL.md):
+For each file you change, follow these steps using the scope rules in the "Tool
+configuration" section of [`coding-standards`](../SKILL.md):
 
 1. For an `.rst` file, check its markup with Sphinx Lint:
 

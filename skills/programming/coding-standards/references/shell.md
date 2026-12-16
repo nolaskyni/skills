@@ -148,9 +148,9 @@ Give each Bash and Zsh function a header comment in the following format:
   `Returns:` only when the exit status isn't the last command's.
 
 Give a header to every function in a library, and to every function in a script
-unless it is both obvious and short. Put code in backticks, as the "Comments"
-section of [`coding-standards`](../SKILL.md) asks, except for the names listed
-under `Globals:`. For example:
+unless it is both obvious and short. Put code in backticks, as the "Comments and
+documentation" section of [`coding-standards`](../SKILL.md) asks, except for the
+names listed under `Globals:`. For example:
 
 ```bash
 # Delete archives older than `ARCHIVE_RETENTION_DAYS` days.
@@ -270,8 +270,8 @@ Give the command's full path, or run it as `bash -lc '<command>'`.
 Lint Bash with ShellCheck and format it with shfmt. Zsh has no widely used
 linter, so check its syntax with `zsh -n` and format it with shfmt. Check fish
 with `fish --no-execute` and format it with `fish_indent`. Follow the steps in
-the following sections for each file you change, within the cleanup scope
-defined in the "Tooling" section of [`coding-standards`](../SKILL.md).
+the following sections for each file you change, using the scope rules in the
+"Tool configuration" section of [`coding-standards`](../SKILL.md).
 
 ### Bash and Zsh tooling
 
