@@ -49,31 +49,26 @@ _LINK_PATTERN = re.compile(r"(?<!!)\[[^\]]*\]\((?P<target>[^)\s]+)\)")
 
 
 class Finding(NamedTuple):
+    """Identify a violated rule, its line number, and the problem."""
+
     rule: str
     line: int
     message: str
 
 
-def _valid_date(text: str) -> bool:
-    try:
-        datetime.date.fromisoformat(text)
-    except ValueError:
-        return False
-    return len(text) == 10
-
-
-def _check_status(
-    status: str, date: str | None, line: int, findings: list[Finding]
-) -> None:
-    if status not in _STATUSES:
-        findings.append(
-            Finding("status", line, f"status {status!r} is not approved or default")
-        )
-    if date is not None and not _valid_date(date):
-        findings.append(Finding("date", line, f"{date!r} is not a YYYY-MM-DD date"))
-
-
 def check(path: Path) -> list[Finding]:
+    """Check a decision record for structural problems.
+
+    Parameters
+    ----------
+    path : Path
+        UTF-8 Markdown record to read.
+
+    Returns
+    -------
+    list of Finding
+        Problems in the record, or an empty list if all checks pass.
+    """
     findings: list[Finding] = []
     lines = path.read_text(encoding="utf-8").splitlines()
     if not lines or not re.fullmatch(r"# .+ Decisions", lines[0]):
@@ -174,6 +169,13 @@ def check(path: Path) -> list[Finding]:
 
 
 def main() -> int:
+    """Print findings as text or JSON.
+
+    Returns
+    -------
+    int
+        1 if the record has findings, otherwise 0.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("record", type=Path)
     parser.add_argument("--json", action="store_true")
@@ -187,6 +189,26 @@ def main() -> int:
                 f"{arguments.record}:{finding.line}: {finding.rule}: {finding.message}"
             )
     return 1 if findings else 0
+
+
+def _valid_date(text: str) -> bool:
+    """Exclude compact ISO dates that omit the two hyphens."""
+    try:
+        datetime.date.fromisoformat(text)
+    except ValueError:
+        return False
+    return len(text) == 10
+
+
+def _check_status(
+    status: str, date: str | None, line: int, findings: list[Finding]
+) -> None:
+    if status not in _STATUSES:
+        findings.append(
+            Finding("status", line, f"status {status!r} is not approved or default")
+        )
+    if date is not None and not _valid_date(date):
+        findings.append(Finding("date", line, f"{date!r} is not a YYYY-MM-DD date"))
 
 
 if __name__ == "__main__":

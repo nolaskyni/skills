@@ -47,7 +47,7 @@ class Finding(NamedTuple):
     message: str
 
 
-def author_label(surnames: Sequence[str], listed: int = 1) -> str:
+def author_label(surnames: Sequence[str], *, listed: int = 1) -> str:
     """Return the author label for surnames in author order.
 
     Parameters
@@ -55,14 +55,19 @@ def author_label(surnames: Sequence[str], listed: int = 1) -> str:
     surnames : Sequence[str]
         Surnames, first author first.
     listed : int, default: 1
-        Surnames to show before `et al.` for three or more authors. Raise it
-        only to tell apart papers that would otherwise share a label and year.
+        Surnames before `et al.` for three or more authors. Increase this
+        count to distinguish papers with the same label and year.
 
     Returns
     -------
     str
         `A`, `A and B`, or `A et al.`, or with more surnames listed,
         `A, B, et al.` or `A, B, and C`.
+
+    Raises
+    ------
+    ValueError
+        If there are no surnames or `listed` is less than one.
     """
     if not surnames:
         raise ValueError("expected at least one author surname")
@@ -116,6 +121,11 @@ def main_title(title: str) -> str:
     -------
     str
         The main title.
+
+    Raises
+    ------
+    ValueError
+        If the main title is empty.
     """
     head = title.split(": ", 1)[0].strip()
     if not head:
@@ -124,7 +134,7 @@ def main_title(title: str) -> str:
 
 
 def build_filename(
-    surnames: Sequence[str], year: str, title: str, listed: int = 1
+    surnames: Sequence[str], year: str, title: str, *, listed: int = 1
 ) -> str:
     """Return `(Author, Year) Title.pdf` for verified metadata.
 
@@ -154,7 +164,7 @@ def build_filename(
     """
     if not _YEAR_PATTERN.fullmatch(year):
         raise ValueError(f"expected a four-digit year or 'n.d.', received {year!r}")
-    label = to_ascii(author_label([name.strip() for name in surnames], listed))
+    label = to_ascii(author_label([name.strip() for name in surnames], listed=listed))
     text = to_ascii(main_title(title))
     if any(character in label + text for character in ":/\\"):
         raise ValueError("a colon or slash can't appear in a name; decide manually")
@@ -214,16 +224,6 @@ def check_name(path: Path) -> list[Finding]:
         elif _FIRST_EDITION_PATTERN.match(group):
             add("edition-label", "omit the first-edition label")
     return findings
-
-
-def _digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def _pdf_paths(root: Path) -> list[Path]:
-    return sorted(
-        p for p in root.rglob("*") if p.is_file() and p.suffix.lower() == ".pdf"
-    )
 
 
 def undated_paths(root: Path) -> list[Path]:
@@ -291,6 +291,55 @@ def check_library(root: Path) -> list[Finding]:
     return findings
 
 
+def main(arguments: Iterable[str] | None = None) -> int:
+    """Run the command line.
+
+    Parameters
+    ----------
+    arguments : Iterable[str] or None
+        Arguments to parse, or `sys.argv` when None.
+
+    Returns
+    -------
+    int
+        0 for no findings or a completed `undated` listing, 1 for findings,
+        and 2 for an error.
+    """
+    options = _parse_arguments(arguments)
+    try:
+        if options.command == "name":
+            print(
+                build_filename(
+                    options.surname, options.year, options.title, listed=options.listed
+                )
+            )
+            return 0
+        if not options.library.is_dir():
+            print(f"error: {options.library} is not a directory", file=sys.stderr)
+            return 2
+        if options.command == "undated":
+            for path in undated_paths(options.library):
+                print(path)
+            return 0
+        findings = check_library(options.library)
+    except (ValueError, OSError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    for finding in findings:
+        print(f"{finding.path}\t{finding.rule}\t{finding.message}")
+    return 1 if findings else 0
+
+
+def _digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _pdf_paths(root: Path) -> list[Path]:
+    return sorted(
+        p for p in root.rglob("*") if p.is_file() and p.suffix.lower() == ".pdf"
+    )
+
+
 def _parse_arguments(arguments: Iterable[str] | None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -313,45 +362,6 @@ def _parse_arguments(arguments: Iterable[str] | None) -> argparse.Namespace:
         help="surnames to show before et al., to tell apart papers that share a label",
     )
     return parser.parse_args(arguments)
-
-
-def main(arguments: Iterable[str] | None = None) -> int:
-    """Run the command line.
-
-    Parameters
-    ----------
-    arguments : Iterable[str] or None
-        Arguments to parse, or `sys.argv` when None.
-
-    Returns
-    -------
-    int
-        0 for no findings or a completed `undated` listing, 1 for findings,
-        and 2 for an error.
-    """
-    options = _parse_arguments(arguments)
-    try:
-        if options.command == "name":
-            print(
-                build_filename(
-                    options.surname, options.year, options.title, options.listed
-                )
-            )
-            return 0
-        if not options.library.is_dir():
-            print(f"error: {options.library} is not a directory", file=sys.stderr)
-            return 2
-        if options.command == "undated":
-            for path in undated_paths(options.library):
-                print(path)
-            return 0
-        findings = check_library(options.library)
-    except (ValueError, OSError) as error:
-        print(f"error: {error}", file=sys.stderr)
-        return 2
-    for finding in findings:
-        print(f"{finding.path}\t{finding.rule}\t{finding.message}")
-    return 1 if findings else 0
 
 
 if __name__ == "__main__":

@@ -16,7 +16,7 @@ import sys
 import unicodedata
 import urllib.parse
 from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from pathlib import Path
 
 _DOI_PREFIX = re.compile(r"^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)", re.IGNORECASE)
@@ -68,31 +68,36 @@ def normalize_text(value: str) -> str:
 
 
 def normalize_path(value: str) -> str:
-    """Return a file path in Unicode normal form C, as macOS stores it."""
+    """Return a path in Unicode normal form C.
+
+    Parameters
+    ----------
+    value : str
+        File path from an attachment or PDF listing.
+
+    Returns
+    -------
+    str
+        Normalized path for comparison.
+    """
     return unicodedata.normalize("NFC", value)
 
 
 def item_data(item: Mapping[str, object]) -> Mapping[str, object]:
-    """Return the fields of an API item or of an already flat item."""
+    """Return the fields of a Zotero item.
+
+    Parameters
+    ----------
+    item : Mapping[str, object]
+        API response item or a flat mapping of fields.
+
+    Returns
+    -------
+    Mapping[str, object]
+        Nested `data` mapping if present, otherwise the item itself.
+    """
     data = item.get("data")
     return data if isinstance(data, Mapping) else item
-
-
-def _field(data: Mapping[str, object], name: str) -> str:
-    value = data.get(name, "")
-    return value if isinstance(value, str) else ""
-
-
-def _key(item: Mapping[str, object]) -> str:
-    return str(item.get("key") or item_data(item).get("key", ""))
-
-
-def _is_linked_file(data: Mapping[str, object]) -> bool:
-    return (
-        data.get("itemType") == "attachment"
-        and data.get("linkMode") == "linked_file"
-        and bool(_field(data, "path"))
-    )
 
 
 def find_duplicates(items: Iterable[Mapping[str, object]]) -> list[dict[str, object]]:
@@ -149,59 +154,6 @@ def find_duplicates(items: Iterable[Mapping[str, object]]) -> list[dict[str, obj
                 }
             )
     return findings
-
-
-def _crossref_message(record: Mapping[str, object]) -> Mapping[str, object]:
-    message = record.get("message")
-    return message if isinstance(message, Mapping) else record
-
-
-def _first(value: object) -> str:
-    if isinstance(value, list):
-        return str(value[0]) if value else ""
-    return str(value) if value else ""
-
-
-def _crossref_date(message: Mapping[str, object]) -> list[int]:
-    for name in ("issued", "published", "published-print", "published-online"):
-        block = message.get(name)
-        if isinstance(block, Mapping):
-            parts = block.get("date-parts")
-            if isinstance(parts, list) and parts and isinstance(parts[0], list):
-                return [int(part) for part in parts[0] if part is not None]
-    return []
-
-
-def _zotero_date(text: str) -> list[int]:
-    match = _ISO_DATE.match(text.strip())
-    if match:
-        return [int(part) for part in match.groups() if part]
-    year = _YEAR.search(text)
-    return [int(year.group(1))] if year else []
-
-
-def _zotero_authors(data: Mapping[str, object]) -> list[str]:
-    names = []
-    creators = data.get("creators")
-    for creator in creators if isinstance(creators, list) else []:
-        if isinstance(creator, Mapping) and creator.get("creatorType") == "author":
-            family = _field(creator, "lastName") or _field(creator, "name")
-            names.append(normalize_text(family))
-    return names
-
-
-def _crossref_authors(message: Mapping[str, object]) -> list[str]:
-    authors = message.get("author")
-    names = []
-    for author in authors if isinstance(authors, list) else []:
-        if isinstance(author, Mapping):
-            family = _field(author, "family") or _field(author, "name")
-            names.append(normalize_text(family))
-    return names
-
-
-def _page_form(value: str) -> str:
-    return re.sub(r"\s*[-‐-―]+\s*", "-", value.strip())
 
 
 def compare_metadata(
@@ -263,15 +215,15 @@ def compare_metadata(
 
 
 def check_links(
-    items: Sequence[Mapping[str, object]], pdfs: Sequence[Mapping[str, object]]
+    items: Collection[Mapping[str, object]], pdfs: Iterable[Mapping[str, object]]
 ) -> dict[str, list[dict[str, object]]]:
     """Report how each filed PDF relates to the library's records.
 
     Parameters
     ----------
-    items : Sequence[Mapping[str, object]]
+    items : Collection[Mapping[str, object]]
         All items of the library scope.
-    pdfs : Sequence[Mapping[str, object]]
+    pdfs : Iterable[Mapping[str, object]]
         One mapping for each PDF, with `path` and optionally `doi` and
         `title`.
 
@@ -326,39 +278,19 @@ def check_links(
     return {"pdfs": results, "broken-links": broken}
 
 
-def _decide(keys: list[str], method: str) -> dict[str, object]:
-    if len(keys) == 1:
-        return {"status": "link", "parent": keys[0], "matched-by": method}
-    return {"status": "ambiguous", "candidates": sorted(keys), "matched-by": method}
-
-
-def _load(path: str) -> list[Mapping[str, object]]:
-    content = json.loads(Path(path).read_text(encoding="utf-8"))
-    if isinstance(content, dict):
-        content = [content]
-    if not isinstance(content, list):
-        raise TypeError(f"{path} must hold a JSON array of objects")
-    return content
-
-
-def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description=__doc__)
-    commands = parser.add_subparsers(dest="command", required=True)
-    duplicates = commands.add_parser("duplicates", help="find duplicates")
-    duplicates.add_argument("items", help="JSON array of Zotero items")
-    metadata = commands.add_parser("metadata", help="compare with Crossref")
-    metadata.add_argument("items", help="JSON array of Zotero items")
-    metadata.add_argument(
-        "crossref", help="JSON array of Crossref works, matched to items by DOI"
-    )
-    links = commands.add_parser("links", help="match PDFs to records")
-    links.add_argument("items", help="JSON array of Zotero items")
-    links.add_argument("pdfs", help="JSON array of {path, doi?, title?}")
-    return parser
-
-
 def main(argv: Sequence[str] | None = None) -> int:
-    """Run the checker and return 0 for no findings, 1 for findings."""
+    """Print the selected library report as JSON.
+
+    Parameters
+    ----------
+    argv : Sequence[str] or None
+        Arguments to parse, or the command line when omitted.
+
+    Returns
+    -------
+    int
+        0 for no findings, 1 for findings, or 2 for invalid input.
+    """
     args = _build_parser().parse_args(argv)
     try:
         items = _load(args.items)
@@ -390,6 +322,107 @@ def main(argv: Sequence[str] | None = None) -> int:
     json.dump(report, sys.stdout, indent=2, ensure_ascii=False)
     sys.stdout.write("\n")
     return int(found)
+
+
+def _field(data: Mapping[str, object], name: str) -> str:
+    value = data.get(name, "")
+    return value if isinstance(value, str) else ""
+
+
+def _key(item: Mapping[str, object]) -> str:
+    return str(item.get("key") or item_data(item).get("key", ""))
+
+
+def _is_linked_file(data: Mapping[str, object]) -> bool:
+    return (
+        data.get("itemType") == "attachment"
+        and data.get("linkMode") == "linked_file"
+        and bool(_field(data, "path"))
+    )
+
+
+def _crossref_message(record: Mapping[str, object]) -> Mapping[str, object]:
+    message = record.get("message")
+    return message if isinstance(message, Mapping) else record
+
+
+def _first(value: object) -> str:
+    if isinstance(value, list):
+        return str(value[0]) if value else ""
+    return str(value) if value else ""
+
+
+def _crossref_date(message: Mapping[str, object]) -> list[int]:
+    for name in ("issued", "published", "published-print", "published-online"):
+        block = message.get(name)
+        if isinstance(block, Mapping):
+            parts = block.get("date-parts")
+            if isinstance(parts, list) and parts and isinstance(parts[0], list):
+                return [int(part) for part in parts[0] if part is not None]
+    return []
+
+
+def _zotero_date(text: str) -> list[int]:
+    match = _ISO_DATE.match(text.strip())
+    if match:
+        return [int(part) for part in match.groups() if part]
+    year = _YEAR.search(text)
+    return [int(year.group(1))] if year else []
+
+
+def _zotero_authors(data: Mapping[str, object]) -> list[str]:
+    names = []
+    creators = data.get("creators")
+    for creator in creators if isinstance(creators, list) else []:
+        if isinstance(creator, Mapping) and creator.get("creatorType") == "author":
+            family = _field(creator, "lastName") or _field(creator, "name")
+            names.append(normalize_text(family))
+    return names
+
+
+def _crossref_authors(message: Mapping[str, object]) -> list[str]:
+    authors = message.get("author")
+    names = []
+    for author in authors if isinstance(authors, list) else []:
+        if isinstance(author, Mapping):
+            family = _field(author, "family") or _field(author, "name")
+            names.append(normalize_text(family))
+    return names
+
+
+def _page_form(value: str) -> str:
+    return re.sub(r"\s*[-‐-―]+\s*", "-", value.strip())
+
+
+def _decide(keys: Sequence[str], method: str) -> dict[str, object]:
+    if len(keys) == 1:
+        return {"status": "link", "parent": keys[0], "matched-by": method}
+    return {"status": "ambiguous", "candidates": sorted(keys), "matched-by": method}
+
+
+def _load(path: str) -> list[Mapping[str, object]]:
+    content = json.loads(Path(path).read_text(encoding="utf-8"))
+    if isinstance(content, dict):
+        content = [content]
+    if not isinstance(content, list):
+        raise TypeError(f"{path} must hold a JSON array of objects")
+    return content
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    duplicates = commands.add_parser("duplicates", help="find duplicates")
+    duplicates.add_argument("items", help="JSON array of Zotero items")
+    metadata = commands.add_parser("metadata", help="compare with Crossref")
+    metadata.add_argument("items", help="JSON array of Zotero items")
+    metadata.add_argument(
+        "crossref", help="JSON array of Crossref works, matched to items by DOI"
+    )
+    links = commands.add_parser("links", help="match PDFs to records")
+    links.add_argument("items", help="JSON array of Zotero items")
+    links.add_argument("pdfs", help="JSON array of {path, doi?, title?}")
+    return parser
 
 
 if __name__ == "__main__":

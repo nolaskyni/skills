@@ -96,9 +96,9 @@ evaluated on. A skill can record its evaluations in the optional
 IDs, and the date of the latest one in `metadata.evaluated-on`. List a model
 only when an evaluation record compared the skill's current text against a run
 with no skill installed on that model. `evaluated-on` is the date of the latest
-such evaluation. Run `python3 scripts/check_evaluated_models.py` to list skills
-that lack a target model. The check reports by default and fails with
-`--strict`.
+such evaluation. Run `uv run --no-project scripts/check_evaluated_models.py` to
+list skills that lack a target model. The check reports by default and fails
+with `--strict`.
 
 For a behavior change, describe a realistic request and the observable result
 that would count as success. Check a nearby case where the skill should stay out

@@ -1,12 +1,14 @@
-"""Report skills that lack an evaluation on one or more target models.
+# /// script
+# requires-python = "==3.14.*"
+# ///
+"""Report skills missing evaluations on target models.
 
-Each skill's `SKILL.md` frontmatter can list the models it was evaluated on in
-`metadata.evaluated-models`, as space-separated model IDs, only when a record
-compared the skill's current text with a no-skill run. This script compares
-that list with `scripts/target-models.txt` and reports the missing models.
+List space-separated model IDs in `metadata.evaluated-models` only for
+recorded comparisons of the current skill with a no-skill run. Compare
+those IDs with the targets in `scripts/target-models.txt`.
 
-Exit status is 0 when the check runs, or 1 with `--strict` when any model is
-missing. Exit status 2 means the input was malformed.
+By default, missing evaluations produce a report and exit status 0.
+With `--strict`, they produce exit status 1. Malformed input returns 2.
 """
 
 import argparse
@@ -55,13 +57,6 @@ def read_target_models(path: Path) -> list[str]:
     return models
 
 
-def _unquote(value: str) -> str:
-    value = value.strip()
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-        return value[1:-1]
-    return value
-
-
 def read_evaluated_models(path: Path) -> list[str]:
     """Return the model IDs in a skill's `metadata.evaluated-models`.
 
@@ -78,8 +73,8 @@ def read_evaluated_models(path: Path) -> list[str]:
     Raises
     ------
     InputError
-        If the frontmatter is missing, unterminated, or has a `metadata` map
-        that isn't made of simple `key: value` lines.
+        If the frontmatter is missing or unterminated or has a metadata map
+        with entries other than simple `key: value` lines.
     """
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
@@ -112,12 +107,35 @@ def read_evaluated_models(path: Path) -> list[str]:
 
 
 def find_skills(root: Path) -> list[Path]:
-    """Return the `SKILL.md` paths at `skills/<category>/<skill>/` under `root`."""
+    """Return skill files in category and skill order.
+
+    Parameters
+    ----------
+    root : Path
+        Repository root.
+
+    Returns
+    -------
+    list of Path
+        Files matching `skills/*/*/SKILL.md` under the root.
+    """
     return sorted((root / "skills").glob("*/*/SKILL.md"))
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Run the check and return the exit status."""
+    """Run the check and return the exit status.
+
+    Parameters
+    ----------
+    argv : Sequence[str] or None
+        Arguments to parse, or the command line when omitted.
+
+    Returns
+    -------
+    int
+        0 on success, 1 for missing evaluations in strict mode, or 2 for
+        invalid input.
+    """
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument(
         "--root", type=Path, default=_REPOSITORY, help="repository root"
@@ -158,6 +176,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         else:
             print(message)
     return 1 if is_missing and arguments.strict else 0
+
+
+def _unquote(value: str) -> str:
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    return value
 
 
 if __name__ == "__main__":

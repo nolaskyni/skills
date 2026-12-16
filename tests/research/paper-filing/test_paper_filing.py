@@ -1,6 +1,7 @@
 """Exercise the paper-filing helper through its command-line interface."""
 
 import importlib.util
+import runpy
 import subprocess
 import sys
 from pathlib import Path
@@ -354,3 +355,16 @@ def test_check_leaves_the_library_unchanged(tmp_path: Path) -> None:
     before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
     _run("check", str(tmp_path))
     assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
+
+
+@pytest.mark.parametrize(
+    ("function", "inputs"),
+    [
+        ("author_label", (["Li", "Wu", "Ng"],)),
+        ("build_filename", (["Li", "Wu", "Ng"], "2025", "Learning")),
+    ],
+)
+def test_listed_requires_a_keyword(function: str, inputs: tuple[object, ...]) -> None:
+    helper = runpy.run_path(str(_SCRIPT))[function]
+    with pytest.raises(TypeError, match="positional"):
+        helper(*inputs, 2)

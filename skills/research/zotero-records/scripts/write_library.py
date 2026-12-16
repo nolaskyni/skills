@@ -3,15 +3,12 @@
 # ///
 """Write items to Zotero's local API, handling its authorization dialog.
 
-The script reads a JSON array of batches. Each batch is an array of item
-objects, such as new records, linked-file attachments, or an existing item's
-full data with one changed field. It posts the batches in order and prints each
-response as JSON.
+Read a JSON array of batches, each containing item objects. Post the
+batches in order and print each JSON response.
 
-Zotero 10 and later requires a `Zotero-Server-ID` header and an API key that
-the user grants in a dialog in Zotero's window. The script holds the key in
-memory for one run. It never prints, logs, or saves the key, so a run is the
-unit of "Always Allow": put every write for one request in one batch file.
+Zotero 10 and later require a `Zotero-Server-ID` header and an API key
+granted through Zotero's dialog. Keep the key in memory for one run.
+To use one "Always Allow" approval, put all batches in one file.
 """
 
 import argparse
@@ -49,7 +46,7 @@ def read_server_id(api_root: str) -> str:
     Raises
     ------
     ZoteroWriteError
-        If Zotero is unreachable or sends no server ID, as before Zotero 10.
+        If Zotero is unreachable or sends no server ID.
     """
     try:
         with urllib.request.urlopen(
@@ -57,7 +54,7 @@ def read_server_id(api_root: str) -> str:
         ) as response:
             server_id: str | None = response.headers.get("Zotero-Server-ID")
     except OSError as error:
-        raise ZoteroWriteError(f"Cannot reach Zotero's local API: {error}") from error
+        raise ZoteroWriteError(f"cannot reach Zotero's local API: {error}") from error
     if not server_id:
         raise ZoteroWriteError(
             "Zotero sent no Zotero-Server-ID; local writes need Zotero 10"
@@ -85,8 +82,7 @@ def authorize(api_root: str, server_id: str, app_name: str) -> tuple[str, bool]:
     Raises
     ------
     ZoteroWriteError
-        If the user denies the request (403), Zotero rate-limits it (429), or
-        the response has no key.
+        If Zotero refuses or rate-limits the request or returns no key.
     """
     request = urllib.request.Request(
         f"{api_root}local/authorize",
@@ -105,7 +101,7 @@ def authorize(api_root: str, server_id: str, app_name: str) -> tuple[str, bool]:
             429: "rate-limited; wait and retry",
         }
         reason = reasons.get(error.code, f"HTTP {error.code}")
-        raise ZoteroWriteError(f"Authorization {reason}") from error
+        raise ZoteroWriteError(f"authorization {reason}") from error
     key = granted.get("key") if isinstance(granted, dict) else None
     if not key:
         raise ZoteroWriteError("Zotero granted no key")
@@ -115,12 +111,19 @@ def authorize(api_root: str, server_id: str, app_name: str) -> tuple[str, bool]:
 class Writer:
     """Post batches of items, authorizing when Zotero asks for a key.
 
-    The key lives only in this object. A single-use key is dropped after each
-    write, and a reusable key is kept for the rest of the run.
+    Discard single-use keys after each write. Keep reusable keys for the
+    lifetime of this writer unless Zotero rejects them.
+
+    Parameters
+    ----------
+    api_root : str, optional
+        Local Zotero API URL ending in a slash.
+    app_name : str, optional
+        Name shown in Zotero's authorization dialog.
     """
 
     def __init__(
-        self, api_root: str = DEFAULT_API_ROOT, app_name: str = "Claude Code"
+        self, *, api_root: str = DEFAULT_API_ROOT, app_name: str = "Claude Code"
     ) -> None:
         self.api_root = api_root
         self.app_name = app_name
@@ -130,7 +133,22 @@ class Writer:
     def post_items(self, items: Sequence[object]) -> object:
         """Post one batch to `users/0/items` and return Zotero's response.
 
-        Re-authorizes once if Zotero rejects the key, then raises.
+        Request a new key once if Zotero rejects the first one.
+
+        Parameters
+        ----------
+        items : Sequence[object]
+            JSON-serializable Zotero items to write.
+
+        Returns
+        -------
+        object
+            Decoded JSON response from Zotero.
+
+        Raises
+        ------
+        ZoteroWriteError
+            If authorization or the write fails.
         """
         for attempt in range(2):
             server_id = read_server_id(self.api_root)
@@ -162,11 +180,22 @@ class Writer:
             if not self._is_reusable:
                 self._key = None
             return result
-        raise ZoteroWriteError("Unreachable")
+        raise ZoteroWriteError("unreachable")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    """Post each batch in a file and print the responses as JSON lines."""
+    """Post each batch in a file and print the responses as JSON lines.
+
+    Parameters
+    ----------
+    argv : Sequence[str] or None
+        Arguments to parse, or the command line when omitted.
+
+    Returns
+    -------
+    int
+        0 if all writes succeed, or 1 if any write fails.
+    """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("batches", help="JSON file holding an array of item arrays")
     parser.add_argument("--api-root", default=DEFAULT_API_ROOT)
@@ -174,7 +203,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     arguments = parser.parse_args(argv)
     with open(arguments.batches, encoding="utf-8") as handle:
         batches = json.load(handle)
-    writer = Writer(arguments.api_root, arguments.app_name)
+    writer = Writer(api_root=arguments.api_root, app_name=arguments.app_name)
     status = 0
     for batch in batches:
         try:

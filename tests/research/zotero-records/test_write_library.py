@@ -1,6 +1,7 @@
-"""Exercise the Zotero write helper against a local stub of Zotero's API."""
+"""Test the Zotero write helper against a local API stub."""
 
 import json
+import runpy
 import subprocess
 import sys
 import threading
@@ -25,6 +26,7 @@ class _Stub:
 
     def __init__(
         self,
+        *,
         remember: bool,
         authorize_status: int = 200,
         number_of_revoked_keys: int = 0,
@@ -163,7 +165,7 @@ def test_denied_authorization_fails_without_writing(tmp_path, make_stub):
     stub = make_stub(remember=True, authorize_status=403)
     result = _run(tmp_path, stub, [[_ATTACHMENT]])
     assert result.returncode == 1
-    assert "denied" in result.stderr
+    assert "error: authorization denied" in result.stderr
     assert stub.writes == []
 
 
@@ -171,3 +173,9 @@ def test_key_is_never_printed(tmp_path, make_stub):
     stub = make_stub(remember=True)
     result = _run(tmp_path, stub, [[_ATTACHMENT]])
     assert "key1" not in result.stdout + result.stderr
+
+
+def test_writer_requires_named_options() -> None:
+    writer = runpy.run_path(str(_SCRIPT))["Writer"]
+    with pytest.raises(TypeError, match="positional"):
+        writer("http://localhost/api/", "Test")
