@@ -31,6 +31,9 @@ programming, writing, and more.
 - [`collaborative-skill-writing`](skills/writing/collaborative-skill-writing/SKILL.md):
   On request, helps you turn a preference or observed failure into a focused
   skill and evaluate its effect.
+- [`decision-records`](skills/writing/decision-records/SKILL.md): Records a
+  finished project's lasting decisions, rejected alternatives, evidence, and
+  gaps so that its plan can be deleted.
 - [`technical-writing-guidelines`](skills/writing/technical-writing-guidelines/SKILL.md):
   Applies consistent style and wording when writing or reviewing documentation.
 
