@@ -1,0 +1,11 @@
+# Models that skills are expected to be evaluated on, one ID per line.
+# Update this list when the models you use change, then re-run
+# scripts/check_evaluated_models.py to see which skills need a new evaluation.
+# A skill counts as evaluated on a model only when a record compared its current
+# text against a run with no skill installed on that model.
+# Latest GPT-family model with a recorded skill evaluation (Sol, medium
+# reasoning), for example plans/evals/coding-review-2026-12-13/results.md.
+gpt-6.2-sol
+# Latest Claude-family model with recorded skill evaluations (high effort), for
+# example plans/evals/e-notation-2026-12-10/results.md.
+claude-opus-5-5

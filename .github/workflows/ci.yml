@@ -20,3 +20,5 @@ jobs:
         run: |
           uv python install 3.14
           uv run --no-project --python 3.14 --with pytest --with markdown-it-py==4.0.0 pytest -q tests
+      - name: Report skills missing evaluations on target models
+        run: python3 scripts/check_evaluated_models.py

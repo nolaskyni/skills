@@ -90,6 +90,16 @@ Record the host, model, and reasoning effort. If a skill or instruction doesn't
 beat the no-skill run on a target model, propose narrowing or removing it.
 Removing instructions is a valid change.
 
+`scripts/target-models.txt` lists the models that skills are expected to be
+evaluated on. A skill can record its evaluations in the optional
+`metadata.evaluated-models` field of its frontmatter, as space-separated model
+IDs, and the date of the latest one in `metadata.evaluated-on`. List a model
+only when an evaluation record compared the skill's current text against a run
+with no skill installed on that model. `evaluated-on` is the date of the latest
+such evaluation. Run `python3 scripts/check_evaluated_models.py` to list skills
+that lack a target model. The check reports by default and fails with
+`--strict`.
+
 For a behavior change, describe a realistic request and the observable result
 that would count as success. Check a nearby case where the skill should stay out
 of the way. Run model trials only within an authorized budget. Report structural
