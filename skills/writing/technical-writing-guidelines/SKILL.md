@@ -5,7 +5,7 @@ description:
   guides, and reference material. Use for requested prose review and drafting.
 ---
 
-# Technical writing
+# Technical writing guidelines
 
 Follow project style and any rules specific to the format. For code and
 docstrings, use the applicable language conventions. Use the

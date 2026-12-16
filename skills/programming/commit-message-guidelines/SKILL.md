@@ -5,7 +5,7 @@ description:
   Apply personal scope, attribution, and formatting rules.
 ---
 
-# Commit messages
+# Commit message guidelines
 
 Base the message on the intended changes. Inspect the staged changes for a
 normal commit. Use supplied context for motivation, tests, and issue resolution.
