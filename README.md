@@ -26,6 +26,12 @@ programming, writing, and more.
   reviews as you author a solution, with examples, incomplete scaffolds,
   concrete draft edits, and routine operations you explicitly request.
 
+### Research
+
+- [`paper-filing`](skills/research/paper-filing/SKILL.md): Names and files
+  paper PDFs as `(Author, Year) Title`, and checks that each has a verified
+  source and the right publication version.
+
 ### Writing
 
 - [`collaborative-skill-writing`](skills/writing/collaborative-skill-writing/SKILL.md):
