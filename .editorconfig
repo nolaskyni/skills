@@ -8,7 +8,19 @@ indent_size = 2
 insert_final_newline = true
 trim_trailing_whitespace = true
 
+[*.{py,pyi}]
+indent_size = 4
+max_line_length = 88
+
 [*.{json,jsonc,md,toml}]
+max_line_length = 80
+
+[{*.sh,*.bash,*.zsh,commit-msg}]
+max_line_length = 80
+
+[[shell]]
+binary_next_line = true
+switch_case_indent = true
 max_line_length = 80
 
 [skills/learning/*/assets/obsidian/*.md]
