@@ -40,8 +40,15 @@ Descriptions must be 1 to 1,024 characters. Describe what the skill does and
 when to use it so that an agent can identify relevant requests without reading
 its body. Include exclusions when similar requests need different behavior.
 
+Describe the outcome a skill must produce and how to recognize a good result.
+Prescribe a procedure or a required step only when an evaluation shows that
+agents fail without it. Record that evidence, with a link to the record in
+`plans/evals/`, in the skill's plan in `plans/`, not in the distributed
+`SKILL.md` file. When a script or test can check a rule, enforce the rule with
+one, as the commit-message-guidelines checker does, and keep prose for judgment.
+
 Keep the skill's purpose, core instructions, and directions to supporting files
-in `SKILL.md`. Add supporting files when they serve a specific need:
+in the `SKILL.md` file. Add supporting files when they serve a specific need:
 
 - Put detailed guidance that applies only to some tasks in `references/`.
 - Put templates, configuration files, and other files used in outputs in
@@ -52,19 +59,19 @@ Put tests for a skill's scripts in `tests/<category>/<skill-name>/` at the
 repository root, not in the skill's directory, so that installed copies don't
 include them.
 
-Explain in `SKILL.md` when to read or use each supporting file. Resolve paths to
-supporting files relative to the skill's directory, not the working directory.
+In the `SKILL.md` file, explain when to read or use each supporting file.
+Resolve paths to supporting files relative to the skill's directory.
 
-Follow the specification's size guidance: keep `SKILL.md` under 500 lines, and
-aim for fewer than 5,000 tokens in its instructions. Move detailed material into
-references that agents read when needed, while keeping the core workflow in
-`SKILL.md`.
+Keep the `SKILL.md` file under 500 lines and aim for fewer than 5,000 tokens in
+its instructions, as the specification recommends. Keep the core workflow in
+that file and move detailed material into references that agents read when
+needed.
 
 Use relative links to skills in repository-only documents, such as the root
-`AGENTS.md` and `README.md` files. In files distributed with a skill, refer to
-other skills by name in code font, as in `coding-standards`. A companion skill
-might be installed in a different directory. For each required companion skill,
-explain what it handles and what to do if it is unavailable.
+`AGENTS.md` file and `README.md` file. In files distributed with a skill, refer
+to other skills by name in code font, as in `coding-standards`. A companion
+skill might be installed in a different directory. For each required companion
+skill, explain what it handles and what to do if it is unavailable.
 
 ## Verify changes
 
@@ -76,6 +83,12 @@ When you add a skill or change its frontmatter or directory layout, run the
 [specification's validator](https://agentskills.io/specification#validation)
 with `skills-ref validate <skill-directory>`. If the validator is unavailable,
 report that specification validation did not run.
+
+When you add a skill, or when the models you target change, compare the skill
+against a run with no skill installed, not only against its previous version.
+Record the host, model, and reasoning effort. If a skill or instruction doesn't
+beat the no-skill run on a target model, propose narrowing or removing it.
+Removing instructions is a valid change.
 
 For a behavior change, describe a realistic request and the observable result
 that would count as success. Check a nearby case where the skill should stay out
@@ -102,5 +115,5 @@ Apply its attribution rules alongside the README's "AI usage" disclosure.
 When a commit changes one skill, use the skill's directory name as the scope,
 such as `docs(coding-standards): add Lua rules`. Use the same scope for a change
 to that skill's README catalog entry. Omit the scope when a commit spans
-multiple skills or changes only repository files, such as the `AGENTS.md` or
-`README.md` file or root configuration.
+multiple skills or changes only repository files, such as the `AGENTS.md` file,
+the `README.md` file, or root configuration.
