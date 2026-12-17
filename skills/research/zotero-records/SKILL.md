@@ -64,13 +64,13 @@ a to-do list.
 
 ## Authorizing writes
 
-Zotero 10 and later refuses a write without a `Zotero-Server-ID` header (HTTP
-428) and an API key, which the user grants in a dialog in Zotero's own window.
-[`scripts/write_library.py`](scripts/write_library.py) handles this. Give it a
-JSON file holding an array of batches, each an array of items, and run it with
-`uv run`. It reads the server ID, requests a key, waits for the user's answer,
-and posts each batch to `users/0/items`. Put every write for the request in one
-file, so one run needs one approval.
+Zotero 10 and later refuses a write without a `Zotero-Server-ID` header
+(HTTP 428) and an API key, which the user grants in a dialog in Zotero's own
+window. [`scripts/write_library.py`](scripts/write_library.py) handles this.
+Give it a JSON file holding an array of batches, each an array of items, and run
+it with `uv run`. It reads the server ID, requests a key, waits for the user's
+answer, and posts each batch to `users/0/items`. Put every write for the request
+in one file, so one run needs one approval.
 
 - Tell the user before the first write, so they can answer the dialog. "Allow"
   grants a key for one write, and "Always Allow" grants one for the run. A
