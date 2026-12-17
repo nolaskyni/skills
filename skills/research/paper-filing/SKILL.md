@@ -1,10 +1,10 @@
 ---
 name: paper-filing
 description:
-  Name, verify, and file scientific paper PDFs on disk as `(Author, Year) Title`,
-  and check that each has a verified source and the right publication version.
-  Use when importing, downloading, renaming, organizing, or auditing a PDF
-  library. Not for Zotero records or links, which `zotero-records` handles.
+  Name, verify, and file scientific paper PDFs on disk as `(Author, Year)
+  Title`, and check that each has a verified source and the right publication
+  version. Use when importing, downloading, renaming, organizing, or auditing a
+  PDF library. Not for Zotero records or links, which `zotero-records` handles.
 ---
 
 # Paper filing
@@ -67,8 +67,8 @@ catches names that break the rules above, files that aren't PDFs, names that
 differ only in case, and identical bytes under different names. It can't tell
 whether a title is in title case, whether a surname is the right one, whether
 two papers need longer labels to tell them apart, or whether a series heading
-was trimmed. Those need your judgment. A `series-heading`
-finding is a candidate only.
+was trimmed. Those need your judgment. A `series-heading` finding is a candidate
+only.
 
 ## Source and version
 
