@@ -67,3 +67,7 @@ human review.
 
 The `craft-coding` skill is based on
 [an article by Peter Bloem](https://peterbloem.nl/blog/craft-coding).
+
+## License
+
+The contents of this repository are available under the [MIT License](LICENSE).
