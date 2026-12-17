@@ -46,17 +46,67 @@ programming, writing, and more.
 - [`technical-writing-guidelines`](skills/writing/technical-writing-guidelines/SKILL.md):
   Applies consistent style and wording when writing or reviewing documentation.
 
-## Installation
+## Install the skills
 
-```shell
+Install the collection as a plugin, or install the skills alone. Use one
+installation method for each agent, so that each skill loads from one place.
+
+### Claude
+
+To install the plugin in Claude Code, run the following command:
+
+```text
+/plugin install nolaskyni-skills --marketplace nolaskyni/skills
+```
+
+To install it in the Claude desktop app, follow these steps:
+
+1. Open **Customize** and go to the **Plugins** tab.
+2. Click **Add**, then select **Add marketplace**.
+3. Enter `nolaskyni/skills`, and install nolaskyni Skills from the marketplace.
+
+### Codex and ChatGPT
+
+To install the plugin in Codex, follow these steps:
+
+1. Add the marketplace:
+
+   ```sh
+   codex plugin marketplace add nolaskyni/skills
+   ```
+
+2. Install the plugin:
+
+   ```sh
+   codex plugin add nolaskyni-skills@nolaskyni-skills
+   ```
+
+After you add the marketplace, the ChatGPT desktop app also lists it in its
+plugin directory.
+
+### Cursor
+
+To use the plugin in Cursor, copy a checkout of this repository to
+`~/.cursor/plugins/local/nolaskyni-skills/`, then reload the editor.
+
+### Other agents
+
+To install only the skills, run the following command:
+
+```sh
 npx skills add nolaskyni/skills
 ```
+
+## Use the skills
 
 After installation, name the skill in your request to the agent. For example:
 
 ```text
 Use the tutoring skill to help me build a study plan for linear algebra.
 ```
+
+In Claude Code, the plugin also provides each skill as a command with a prefix,
+such as `/nolaskyni-skills:tutoring`.
 
 ## AI usage
 
