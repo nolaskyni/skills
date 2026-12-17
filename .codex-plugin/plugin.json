@@ -11,5 +11,5 @@
     "./skills/research/",
     "./skills/writing/"
   ],
-  "interface": {"displayName": "nolaskyni Skills"}
+  "interface": {"displayName": "nolaskyni-skills"}
 }

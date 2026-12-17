@@ -1,6 +1,6 @@
 {
   "name": "nolaskyni-skills",
-  "interface": {"displayName": "nolaskyni Skills"},
+  "interface": {"displayName": "nolaskyni-skills"},
   "plugins": [
     {
       "name": "nolaskyni-skills",
