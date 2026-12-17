@@ -53,17 +53,20 @@ installation method for each agent, so that each skill loads from one place.
 
 ### Claude
 
-To install the plugin in Claude Code, run the following command:
+To install the plugin in Claude Code, run the following command in a terminal:
 
-```text
-/plugin install nolaskyni-skills --marketplace nolaskyni/skills
+```sh
+claude plugin install nolaskyni-skills --marketplace nolaskyni/skills
 ```
 
-To install it in the Claude desktop app, follow these steps:
+To install the plugin in the Claude desktop app, follow these steps:
 
-1. Open **Customize** and go to the **Plugins** tab.
-2. Click **Add**, then select **Add marketplace**.
-3. Enter `nolaskyni/skills`, and install nolaskyni Skills from the marketplace.
+1. In **Customize**, click the **Plugins** tab.
+2. Click **Add**.
+3. Select **Add marketplace**.
+4. Select **Add from a repository**.
+5. Enter `nolaskyni/skills`.
+6. Install the `nolaskyni-skills` plugin from the marketplace.
 
 ### Codex and ChatGPT
 
@@ -105,8 +108,8 @@ After installation, name the skill in your request to the agent. For example:
 Use the tutoring skill to help me build a study plan for linear algebra.
 ```
 
-In Claude Code, the plugin also provides each skill as a command with a prefix,
-such as `/nolaskyni-skills:tutoring`.
+If you installed the plugin in Claude Code, invoke a skill with the plugin's
+prefix, such as `/nolaskyni-skills:tutoring`.
 
 ## AI usage
 
