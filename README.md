@@ -28,9 +28,9 @@ programming, writing, and more.
 
 ### Research
 
-- [`paper-filing`](skills/research/paper-filing/SKILL.md): Names and files
-  paper PDFs as `(Author, Year) Title`, and checks that each has a verified
-  source and the right publication version.
+- [`paper-filing`](skills/research/paper-filing/SKILL.md): Names and files paper
+  PDFs as `(Author, Year) Title`, and checks that each has a verified source and
+  the right publication version.
 - [`zotero-records`](skills/research/zotero-records/SKILL.md): Links filed PDFs
   to their Zotero records and checks the library for duplicates, missing links,
   and differences from Crossref, without unrequested metadata changes.
