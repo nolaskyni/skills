@@ -81,8 +81,8 @@ the tools and commands to run.
 
 When you add a skill or change its frontmatter or directory layout, run the
 [specification's validator](https://agentskills.io/specification#validation)
-with `skills-ref validate <skill-directory>`. If the validator is unavailable,
-report that specification validation did not run.
+with `uvx --from skills-ref agentskills validate <skill-directory>`. If the
+validator is unavailable, report that specification validation did not run.
 
 When you add a skill, or when the models you target change, compare the skill
 against a run with no skill installed, not only against its previous version.
