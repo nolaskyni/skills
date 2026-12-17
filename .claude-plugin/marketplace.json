@@ -1,0 +1,14 @@
+{
+  "name": "nolaskyni-skills",
+  "owner": {
+    "name": "nolaskyni"
+  },
+  "description": "Agent Skills for learning, programming, research, and writing.",
+  "plugins": [
+    {
+      "name": "nolaskyni-skills",
+      "source": "./",
+      "description": "Agent Skills for learning, programming, research, and writing."
+    }
+  ]
+}

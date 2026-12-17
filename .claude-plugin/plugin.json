@@ -1,0 +1,14 @@
+{
+  "name": "nolaskyni-skills",
+  "version": "0.1.0",
+  "author": {"name": "nolaskyni"},
+  "license": "MIT",
+  "description": "Agent Skills for learning, programming, research, and writing.",
+  "repository": "https://github.com/nolaskyni/skills",
+  "skills": [
+    "./skills/learning/",
+    "./skills/programming/",
+    "./skills/research/",
+    "./skills/writing/"
+  ]
+}
